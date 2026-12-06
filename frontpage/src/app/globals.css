@@ -659,9 +659,9 @@ h6 {
 .magic-bento-card__label {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(255, 34, 34, 0.24);
-  background: rgba(255, 34, 34, 0.12);
-  color: rgba(255, 255, 255, 0.65);
+  border: var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--chip-fg);
   border-radius: 0;
   padding: 0.26rem 0.62rem;
   font-size: 0.72rem;
