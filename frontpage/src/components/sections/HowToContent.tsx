@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState, type AnimationEvent } from "react";
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -21,10 +22,35 @@ const stepReveal = {
     },
 };
 
+// Let the staggered entrance settle before the tour starts.
+const TOUR_START_DELAY_MS = 900;
+
 export default function HowToContent() {
     const t = useTranslations("howto");
     const release = useRelease();
     const steps = t.raw("steps") as Array<{ num: string; title: string; desc: string }>;
+
+    // Tour: phases 0..n-1 walk the steps, phase n spotlights the download button, then it loops.
+    // CSS animations are the clock (.howto-step-progress / .howto-cta in globals.css) and each phase
+    // advances on `animationend`, so hover-to-pause, background tabs and reduced motion need no extra code.
+    const ctaPhase = steps.length;
+    const [phase, setPhase] = useState(0);
+    const [running, setRunning] = useState(false);
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => setRunning(true), TOUR_START_DELAY_MS);
+        return () => window.clearTimeout(timer);
+    }, []);
+
+    const onStepProgressEnd = (e: AnimationEvent<HTMLSpanElement>) => {
+        if (e.animationName === "howto-step-progress") setPhase((p) => p + 1);
+    };
+
+    const onSpotlightEnd = (e: AnimationEvent<HTMLAnchorElement>) => {
+        if (e.animationName === "howto-cta-press") setPhase(0);
+    };
+
+    const stepState = (i: number) => (i < phase ? "is-done" : i === phase ? "is-current" : "is-upcoming");
 
     return (
         <main className="howto-page">
@@ -43,7 +69,7 @@ export default function HowToContent() {
 
                 {/* Steps */}
                 <motion.div
-                    className="howto-steps"
+                    className={`howto-steps${running ? " is-running" : ""}`}
                     variants={stepSequence}
                     initial="hidden"
                     whileInView="visible"
@@ -53,23 +79,18 @@ export default function HowToContent() {
                         <motion.div
                             key={i}
                             variants={stepReveal}
-                            className="howto-step-card"
+                            className={`howto-step-card ${stepState(i)}`}
+                            aria-current={i === phase ? "step" : undefined}
                         >
                             {/* Number */}
-                            <div
-                                className={`howto-step-number${i === 0 ? " is-current" : ""}`}
-                            >
-                                {step.num}
-                            </div>
+                            <div className="howto-step-number">{step.num}</div>
 
                             <div className="howto-step-copy">
-                                <h3>
-                                    {step.title}
-                                </h3>
-                                <p>
-                                    {step.desc}
-                                </p>
+                                <h3>{step.title}</h3>
+                                <p>{step.desc}</p>
                             </div>
+
+                            <span className="howto-step-progress" aria-hidden="true" onAnimationEnd={onStepProgressEnd} />
                         </motion.div>
                     ))}
                 </motion.div>
@@ -80,7 +101,7 @@ export default function HowToContent() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="howto-cta"
+                    className={`howto-cta${phase === ctaPhase ? " is-spotlit" : ""}`}
                 >
                     <a
                         href={release.windows_url ?? ""}
@@ -89,6 +110,7 @@ export default function HowToContent() {
                         data-umami-event="download_click"
                         data-umami-event-channel="howto"
                         className="btn btn-primary howto-download-button"
+                        onAnimationEnd={onSpotlightEnd}
                     >
                         <Download size={18} />
                         Baixar AnimeCaos
