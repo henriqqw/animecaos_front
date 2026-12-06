@@ -82,7 +82,7 @@ function CodeSection({ label, code, children }: { label: string; code: string; c
                 <p style={LABEL_STYLE}>{label}</p>
                 <CopyBtn text={code} />
             </div>
-            <div className="code-block" style={{ overflowX: "auto", whiteSpace: "pre" }}>{children}</div>
+            <div className="code-block" style={{ overflowX: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{children}</div>
         </div>
     );
 }
@@ -135,7 +135,7 @@ export default function DownloadContent() {
                     <h1 className="heading-lg download-page-title">{t("title")}</h1>
                 </motion.div>
 
-                {/* Platform cards — align-items: start so cards don't stretch to equal height */}
+                {/* Platform cards: one row of three; each card is a 5-row subgrid so its sections line up */}
                 <div className="download-platform-grid">
 
                     {/* === WINDOWS === */}
@@ -144,7 +144,6 @@ export default function DownloadContent() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="download-platform-card"
-                        style={{ padding: "2.5rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}
                     >
                         {/* Platform label */}
                         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
@@ -156,8 +155,8 @@ export default function DownloadContent() {
                             <span style={LABEL_STYLE}>Windows</span>
                         </div>
 
-                        {/* Title + subtitle — minHeight normalizes pill alignment across cards */}
-                        <div style={{ minHeight: "5rem" }}>
+                        {/* Title + subtitle */}
+                        <div>
                             <h2 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "0.4rem" }}>AnimeCaos.exe</h2>
                             <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>{t("sub")}</p>
                         </div>
@@ -182,19 +181,19 @@ export default function DownloadContent() {
                             </ul>
                         </div>
 
-                        {/* CTA */}
-                        <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                            <a
-                                href={release.windows_url ?? ""}
-                                id="download-exe-btn"
-                                data-umami-event="download_click"
-                                data-umami-event-channel="download_page"
-                                className="btn btn-primary"
-                                style={{ justifyContent: "center", padding: "0.9rem 1.5rem" }}
-                            >
-                                <Download size={18} />
-                                {t("btn")}
-                            </a>
+                        {/* CTA: primary button row, then note + GitHub row (rows line up across cards) */}
+                        <a
+                            href={release.windows_url ?? ""}
+                            id="download-exe-btn"
+                            data-umami-event="download_click"
+                            data-umami-event-channel="download_page"
+                            className="btn btn-primary"
+                            style={{ justifyContent: "center", padding: "0.9rem 1.5rem" }}
+                        >
+                            <Download size={18} />
+                            {t("btn")}
+                        </a>
+                        <div className="download-platform-actions">
                             <ReqBox text={t("note")} />
                             <a
                                 href={GITHUB_REPO}
@@ -215,7 +214,6 @@ export default function DownloadContent() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="download-platform-card"
-                        style={{ padding: "2.5rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}
                     >
                         {/* Platform label */}
                         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
@@ -226,7 +224,7 @@ export default function DownloadContent() {
                         </div>
 
                         {/* Title + subtitle */}
-                        <div style={{ minHeight: "5rem" }}>
+                        <div>
                             <h2 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "0.4rem" }}>{t("linux_title")}</h2>
                             <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>{t("linux_sub")}</p>
                         </div>
@@ -246,19 +244,19 @@ export default function DownloadContent() {
                             </CodeSection>
                         </div>
 
-                        {/* CTA */}
-                        <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                            <a
-                                href={release.linux_url ?? LINUX_DOWNLOAD_URL}
-                                id="download-appimage-btn"
-                                data-umami-event="download_click"
-                                data-umami-event-channel="download_page"
-                                className="btn btn-primary"
-                                style={{ justifyContent: "center", padding: "0.9rem 1.5rem" }}
-                            >
-                                <Download size={18} />
-                                {t("linux_btn")}
-                            </a>
+                        {/* CTA: primary button row, then note + GitHub row (rows line up across cards) */}
+                        <a
+                            href={release.linux_url ?? LINUX_DOWNLOAD_URL}
+                            id="download-appimage-btn"
+                            data-umami-event="download_click"
+                            data-umami-event-channel="download_page"
+                            className="btn btn-primary"
+                            style={{ justifyContent: "center", padding: "0.9rem 1.5rem" }}
+                        >
+                            <Download size={18} />
+                            {t("linux_btn")}
+                        </a>
+                        <div className="download-platform-actions">
                             <ReqBox text={t("linux_note")} />
                             <a
                                 href={GITHUB_REPO}
@@ -279,7 +277,6 @@ export default function DownloadContent() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
                         className="download-platform-card"
-                        style={{ padding: "2.5rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}
                     >
                         {/* Platform label */}
                         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
@@ -290,7 +287,7 @@ export default function DownloadContent() {
                         </div>
 
                         {/* Title + subtitle */}
-                        <div style={{ minHeight: "5rem" }}>
+                        <div>
                             <h2 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "0.4rem" }}>{t("mac_title")}</h2>
                             <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>{t("mac_sub")}</p>
                         </div>
@@ -305,7 +302,8 @@ export default function DownloadContent() {
                         {/* Commands */}
                         <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1.25rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
                             <CodeSection label={t("mac_install_label")} code={MAC_INSTALL}>
-                                <div><span className="cmd">git</span>{" clone https://github.com/henriqqw/animecaos.git"}</div>
+                                {/* <wbr> lets narrow cards wrap the URL at its slashes instead of mid-word */}
+                                <div><span className="cmd">git</span>{" clone https://github.com/"}<wbr />{"henriqqw/"}<wbr />{"animecaos.git"}</div>
                                 <div><span className="cmd">cd</span>{" animecaos"}</div>
                                 <div><span className="cmd">python3</span>{" -m venv venv"}</div>
                                 <div><span className="cmd">source</span>{" venv/bin/activate"}</div>
@@ -316,8 +314,9 @@ export default function DownloadContent() {
                             </CodeSection>
                         </div>
 
-                        {/* CTA */}
-                        <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                        {/* No direct download on macOS: an empty button row keeps the rows below aligned */}
+                        <div className="download-platform-spacer" aria-hidden="true" />
+                        <div className="download-platform-actions">
                             <ReqBox text={t("mac_note")} />
                             <a
                                 href={GITHUB_REPO}

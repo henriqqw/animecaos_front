@@ -5,18 +5,23 @@ import { Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+// Newest first.
 const TWITTER_POSTS: string[] = [
+    "https://x.com/getanimecaos/status/2113003500531863716",
     "https://x.com/getanimecaos/status/2112763834502926785",
     "https://x.com/getanimecaos/status/2046959792153932043",
     "https://x.com/getanimecaos/status/2045256971670970830",
     "https://x.com/getanimecaos/status/2033694315550040305",
     "https://x.com/getanimecaos/status/2033693067526525116",
-    "https://x.com/getanimecaos/status/2033691655862165784",
 ];
 
+// Newest first. Use the canonical /p/ or /reel/ permalink: embed.js appends "embed/" to it,
+// and the username-prefixed form (/getanimecaos/p/...) renders an empty 2px iframe.
 const INSTAGRAM_POSTS: string[] = [
-    "https://www.instagram.com/getanimecaos/p/DeuSNWRG_zG/",
-    "https://www.instagram.com/getanimecaos/p/Der7cJcGQhj/",
+    "https://www.instagram.com/reel/De-G7XBzQrc/",
+    "https://www.instagram.com/p/Dew83U7G6Ks/",
+    "https://www.instagram.com/p/DeuSNWRG_zG/",
+    "https://www.instagram.com/p/Der7cJcGQhj/",
 ];
 
 const TWITTER_TWEET_IDS: string[] = TWITTER_POSTS

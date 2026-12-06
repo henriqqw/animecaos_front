@@ -271,13 +271,13 @@ function StandaloneVisual() {
 }
 
 /* ── wiring ── */
-const ICONS: PixelIconName[] = ["tv", "zap", "database", "skip-forward", "download", "package"];
+const ICONS: PixelIconName[] = ["tv", "zap", "sync", "skip-forward", "download", "package"];
 const VISUALS = [HubVisual, PlayerVisual, AnilistVisual, AutoPlayVisual, DownloadVisual, StandaloneVisual];
 
 // render order: small cards first (hub, player, download, standalone), large last (anilist, autoplay)
 const ORDER = [0, 1, 4, 5, 2, 3];
 
-type FeatureItem = { title: string; desc: string };
+type FeatureItem = { title: string; desc: string; label?: string };
 
 export default function Features() {
     const t = useTranslations("features");
@@ -290,7 +290,7 @@ export default function Features() {
         return {
             title: item.title,
             description: item.desc,
-            label: item.title.split(" ")[0].toUpperCase(),
+            label: (item.label ?? item.title.split(" ")[0]).toUpperCase(),
             icon: iconName ? <PixelIcon name={iconName} size={18} /> : undefined,
             visual: Visual ? <Visual />          : undefined,
         };

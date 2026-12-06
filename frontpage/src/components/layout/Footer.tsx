@@ -93,35 +93,9 @@ export default function Footer({ locale }: FooterProps) {
                                     target={href.startsWith("mailto") ? undefined : "_blank"}
                                     rel="noopener noreferrer"
                                     aria-label={label}
-                                    style={{
-                                        width: 36,
-                                        height: 36,
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        border: "1px solid var(--border)",
-                                        borderRadius: 8,
-                                        color: "var(--text-muted)",
-                                        textDecoration: "none",
-                                        background: "var(--surface)",
-                                        transition: "all 0.2s ease",
-                                        outline: "1px solid transparent",
-                                        outlineOffset: "0px",
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        (e.currentTarget as HTMLElement).style.color = "var(--text)";
-                                        (e.currentTarget as HTMLElement).style.borderColor = "rgba(230, 63, 63, 0.35)";
-                                        (e.currentTarget as HTMLElement).style.outline = "1px solid rgba(230, 63, 63, 0.75)";
-                                        (e.currentTarget as HTMLElement).style.boxShadow = "0 0 0 3px rgba(230, 63, 63, 0.16)";
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        (e.currentTarget as HTMLElement).style.color = "var(--text-muted)";
-                                        (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-                                        (e.currentTarget as HTMLElement).style.outline = "1px solid transparent";
-                                        (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                                    }}
+                                    className="footer-social-link"
                                 >
-                                    <Icon size={15} />
+                                    <Icon size={16} />
                                 </a>
                             ))}
                         </div>
@@ -144,7 +118,7 @@ export default function Footer({ locale }: FooterProps) {
                         {t("made")}{" "}
                         <a href="https://caosdev.vercel.app" target="_blank" rel="noopener noreferrer"
                             style={{ color: "var(--accent)", textDecoration: "none" }}>
-                            caosdev
+                            @henriqqw
                         </a>
                     </p>
                     <p style={{ fontSize: "0.84rem", color: "var(--text-subtle)", maxWidth: 500, textAlign: "right", lineHeight: 1.4 }}>

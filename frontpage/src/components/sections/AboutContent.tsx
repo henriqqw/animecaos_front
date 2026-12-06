@@ -77,7 +77,7 @@ export default function AboutContent() {
 
                 <section className="about-stack-section" aria-labelledby="about-stack-title">
                     <div className="about-section-heading">
-                        <span className="about-section-index">// 01</span>
+                        <span className="about-section-index">{"// 01"}</span>
                         <h2 id="about-stack-title">{t("tech_title")}</h2>
                     </div>
                     <div className="about-stack-grid">
@@ -102,7 +102,7 @@ export default function AboutContent() {
 
                 <section className="about-capabilities-section" aria-labelledby="about-capabilities-title">
                     <div className="about-section-heading">
-                        <span className="about-section-index">// 02</span>
+                        <span className="about-section-index">{"// 02"}</span>
                         <h2 id="about-capabilities-title">{t("features_title")}</h2>
                     </div>
                     <div className="about-capability-grid">
@@ -135,7 +135,7 @@ export default function AboutContent() {
                 >
                     <div className="about-open-icon"><Github size={22} /></div>
                     <div className="about-open-copy">
-                        <span className="about-section-index">// 03 · OPEN SOURCE</span>
+                        <span className="about-section-index">{"// 03 · OPEN SOURCE"}</span>
                         <h2>{t("open_title")}</h2>
                         <p>{t("open_desc")}</p>
                     </div>

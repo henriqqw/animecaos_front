@@ -201,31 +201,9 @@ h6 {
   letter-spacing: 0.015em;
 }
 
+/* Solid fill on purpose: it also covers the fixed .grid-bg behind the hero */
 .hero-section {
-  background-color: #080b0f;
-  background-image:
-    linear-gradient(to bottom, #080b0f 0%, rgba(8, 11, 15, 0.84) 10%, transparent 32%, transparent 68%, rgba(8, 11, 15, 0.84) 90%, #080b0f 100%),
-    url('/hero-editorial-bg.webp?v=3');
-  background-size: 100% 100%, 100% auto;
-  background-position: center center, center 44%;
-  background-repeat: no-repeat, no-repeat;
-}
-
-.hero-background-overlay {
-  background:
-    radial-gradient(ellipse at center, rgba(6, 8, 12, 0.42) 0%, rgba(6, 8, 12, 0.58) 55%, rgba(6, 8, 12, 0.72) 100%),
-    linear-gradient(180deg, rgba(6, 8, 12, 0.36) 0%, rgba(6, 8, 12, 0.5) 100%);
-}
-
-.hero-background-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  opacity: 0.1;
-  mix-blend-mode: soft-light;
-  pointer-events: none;
+  background-color: var(--bg);
 }
 
 .pixel-window {
@@ -417,6 +395,33 @@ h6 {
   translate: 4px 0;
 }
 
+.footer-social-link {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d1117;
+  background: #ffffff;
+  border: 2px solid #0d1117;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  color: #ffffff;
+  background: var(--accent);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 #650b10;
+}
+
+.footer-social-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .nav-link {
   position: relative;
   font-family: var(--font-display);
@@ -597,11 +602,7 @@ h6 {
   padding: 1.25rem;
   border-radius: 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(140deg, rgba(11, 15, 24, 0.97) 0%, rgba(8, 11, 17, 0.91) 45%, rgba(8, 11, 17, 0.98) 100%);
-  background-size: 12px 12px, 12px 12px, auto;
+  background: var(--bg-2);
   overflow: hidden;
   transform: translateZ(0);
   transition: border-color 0.28s ease, box-shadow 0.28s ease;
@@ -1251,8 +1252,6 @@ h6 {
   }
 
   .hero-section {
-    background-size: cover;
-    background-position: 95% center;
     --hero-padding-top: 4rem;
     --hero-padding-bottom: 1.5rem;
   }
@@ -1284,12 +1283,6 @@ h6 {
     padding: 0.7rem 0.75rem;
     font-size: clamp(0.68rem, 2.7vw, 0.85rem);
     line-height: 1.5;
-  }
-
-  .hero-background-overlay {
-    background:
-      radial-gradient(ellipse at center, rgba(6, 8, 12, 0.5) 0%, rgba(6, 8, 12, 0.64) 55%, rgba(6, 8, 12, 0.76) 100%),
-      linear-gradient(180deg, rgba(6, 8, 12, 0.4) 0%, rgba(6, 8, 12, 0.54) 100%);
   }
 
   .features-magic-wrap {
@@ -1329,14 +1322,6 @@ h6 {
   }
 }
 
-@media (max-width: 1024px) {
-  .hero-section {
-    background-image: url('/hero-editorial-bg.webp?v=3');
-    background-size: cover;
-    background-position: 95% center;
-  }
-}
-
 @media (min-width: 769px) {
   .hide-desktop {
     display: none !important;
@@ -1359,7 +1344,7 @@ h6 {
   isolation: isolate;
   min-width: 0;
   overflow: hidden;
-  background: #090c10;
+  background: var(--bg-2);
   border: 1px solid rgba(244, 237, 223, 0.16);
   border-top: 3px solid var(--accent);
   border-radius: 0;
@@ -1367,23 +1352,6 @@ h6 {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   transition: transform 120ms steps(2, end), box-shadow 120ms steps(2, end), border-color 120ms steps(2, end);
-}
-
-.pixel-social-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(rgba(244, 237, 223, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 237, 223, 0.035) 1px, transparent 1px);
-  background-size: 8px 8px;
-  pointer-events: none;
-}
-
-.pixel-social-card > * {
-  position: relative;
-  z-index: 1;
 }
 
 .pixel-social-card:hover {
@@ -1414,11 +1382,7 @@ h6 {
   gap: clamp(2rem, 6vw, 5rem);
   padding: clamp(1.5rem, 5vw, 4rem);
   overflow: hidden;
-  background-color: #090c10;
-  background-image:
-    linear-gradient(rgba(244, 237, 223, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 237, 223, 0.035) 1px, transparent 1px);
-  background-size: 12px 12px;
+  background: var(--bg-2);
   border: 1px solid rgba(244, 237, 223, 0.18);
   border-top: 3px solid var(--accent);
   box-shadow: 6px 6px 0 #030405;
@@ -1590,7 +1554,7 @@ h6 {
   align-items: center;
   gap: 0.9rem;
   padding: 1.15rem;
-  background: #0b0f14;
+  background: var(--bg-2);
   border-right: 1px solid var(--border);
 }
 
@@ -1623,11 +1587,7 @@ h6 {
   min-width: 0;
   min-height: 205px;
   padding: 1.15rem;
-  background-color: #0a0e13;
-  background-image:
-    linear-gradient(rgba(244, 237, 223, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 237, 223, 0.025) 1px, transparent 1px);
-  background-size: 8px 8px;
+  background: var(--bg-2);
   border: 1px solid var(--border);
   box-shadow: 3px 3px 0 #030405;
 }
@@ -1708,20 +1668,22 @@ h6 {
 
 .download-platform-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* label, title, pills, content, button, note + GitHub: each card subgrids these rows so they line up */
+  grid-template-rows: repeat(6, auto);
   gap: 1rem;
 }
 
 .download-platform-card {
   position: relative;
   min-width: 0;
-  padding: clamp(1.2rem, 3vw, 2rem) !important;
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
+  padding: clamp(1.1rem, 2.2vw, 1.75rem) !important;
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 1.35rem;
   overflow: hidden;
-  background: #0a0e13;
+  background: var(--bg-2);
   border: 1px solid rgba(244, 237, 223, 0.17);
   border-top: 3px solid var(--accent);
   border-radius: 0;
@@ -1731,26 +1693,15 @@ h6 {
   transition: border-color 120ms steps(2, end), box-shadow 120ms steps(2, end);
 }
 
-.download-platform-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(rgba(244, 237, 223, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 237, 223, 0.025) 1px, transparent 1px);
-  background-size: 8px 8px;
-  pointer-events: none;
-}
-
-.download-platform-card > * { position: relative; z-index: 1; }
+.download-platform-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+.download-platform-actions > .download-requirement { flex: 1; }
 .download-platform-card:hover { border-color: rgba(255, 34, 34, 0.48); box-shadow: 6px 6px 0 #030405; }
 .download-platform-card h2 { font-family: var(--font-display); font-size: 1.2rem !important; line-height: 1.5; }
 .download-platform-card .feature-icon { border-radius: 0; box-shadow: 2px 2px 0 #030405; }
 .download-platform-card .btn { min-height: 44px; border-radius: 0; box-shadow: 3px 3px 0 #030405; }
 .download-platform-card .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #030405; }
-.download-platform-card .code-block { border-radius: 0; border: 1px solid rgba(244, 237, 223, 0.2); box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.35); }
-.download-platform-card .btn-ghost { background: #0d1117; }
+.download-platform-card .code-block { padding: 0.85rem 1rem; font-size: 0.8rem; border-radius: 0; border: 1px solid rgba(244, 237, 223, 0.2); box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.35); }
+.download-platform-card .btn-ghost { background: #161b22; }
 .download-requirement { color: var(--text-muted) !important; }
 
 .howto-page-header { max-width: 720px; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
@@ -1767,11 +1718,7 @@ h6 {
   align-items: flex-start;
   gap: 1.25rem;
   padding: clamp(1.1rem, 3vw, 1.75rem);
-  background-color: #0b0f14;
-  background-image:
-    linear-gradient(rgba(244, 237, 223, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 237, 223, 0.025) 1px, transparent 1px);
-  background-size: 8px 8px;
+  background: var(--bg-2);
   border: 1px solid var(--border);
   box-shadow: 3px 3px 0 #030405;
   transition: border-color 120ms steps(2, end), box-shadow 120ms steps(2, end);
@@ -1830,9 +1777,11 @@ h6 {
 .contact-social-handle { overflow: hidden; color: var(--text-muted); font-size: 0.75rem; text-overflow: ellipsis; white-space: nowrap; }
 .contact-social-desc { flex: 0 0 auto; color: var(--text-subtle); font-size: 0.68rem; text-align: right; }
 
-@media (max-width: 780px) {
-  .download-platform-grid { grid-template-columns: minmax(0, 1fr); }
-  .download-platform-card > div[style*="minHeight"] { min-height: 0 !important; }
+@media (max-width: 1024px) {
+  /* Stacked cards don't need shared rows: plain column, no macOS spacer */
+  .download-platform-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .download-platform-card { display: flex; flex-direction: column; gap: 1.35rem; grid-row: auto; }
+  .download-platform-spacer { display: none; }
 }
 
 @media (max-width: 560px) {
