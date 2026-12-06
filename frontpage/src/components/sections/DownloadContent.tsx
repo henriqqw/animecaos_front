@@ -5,19 +5,13 @@ import { motion } from "framer-motion";
 import { Download, Github, Check, Copy, AlertTriangle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRelease } from "@/lib/release/context";
+import { FALLBACK_RELEASE, formatInstallerSize } from "@/lib/release/types";
 
 const GITHUB_REPO = "https://github.com/henriqqw/AnimeCaos";
+const GITHUB_RELEASES = `${GITHUB_REPO}/releases`;
 
 const LINUX_DOWNLOAD_URL = "/api/download/linux";
-const LINUX_FALLBACK_FILENAME = "AnimeCaos-3.0.1-x86_64.AppImage";
-
-const MAC_INSTALL = `git clone https://github.com/henriqqw/animecaos.git
-cd animecaos
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt`;
-
-const MAC_RUN = `python3 main.py`;
+const LINUX_FALLBACK_FILENAME = FALLBACK_RELEASE.linux_filename ?? "AnimeCaos-x86_64.AppImage";
 
 const LABEL_STYLE: React.CSSProperties = {
     fontSize: "0.72rem",
@@ -163,7 +157,7 @@ export default function DownloadContent() {
 
                         {/* Spec pills */}
                         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                            {["~90MB", "Windows 10/11", "Standalone"].map(s => (
+                            {[formatInstallerSize(release.windows_size_bytes) ?? "~90MB", "Windows 10/11", "Standalone"].map(s => (
                                 <span key={s} style={PILL_STYLE}>{s}</span>
                             ))}
                         </div>
@@ -292,41 +286,29 @@ export default function DownloadContent() {
                             <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>{t("mac_sub")}</p>
                         </div>
 
-                        {/* Spec pills */}
+                        {/* Status pill */}
                         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                            {["macOS 12+", "Python 3.10+"].map(s => (
-                                <span key={s} style={PILL_STYLE}>{s}</span>
-                            ))}
+                            <span style={PILL_STYLE}>{t("mac_status")}</span>
                         </div>
 
-                        {/* Commands */}
-                        <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1.25rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
-                            <CodeSection label={t("mac_install_label")} code={MAC_INSTALL}>
-                                {/* <wbr> lets narrow cards wrap the URL at its slashes instead of mid-word */}
-                                <div><span className="cmd">git</span>{" clone https://github.com/"}<wbr />{"henriqqw/"}<wbr />{"animecaos.git"}</div>
-                                <div><span className="cmd">cd</span>{" animecaos"}</div>
-                                <div><span className="cmd">python3</span>{" -m venv venv"}</div>
-                                <div><span className="cmd">source</span>{" venv/bin/activate"}</div>
-                                <div><span className="cmd">pip</span>{" install -r requirements.txt"}</div>
-                            </CodeSection>
-                            <CodeSection label={t("mac_run_label")} code={MAC_RUN}>
-                                <div><span className="cmd">python3</span>{" main.py"}</div>
-                            </CodeSection>
+                        {/* Why there's no build: v3 (Go + Wails) ships for Windows and Linux only */}
+                        <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1.25rem" }}>
+                            <p style={{ color: "var(--text-muted)", fontSize: "0.875rem", lineHeight: 1.7 }}>{t("mac_body")}</p>
                         </div>
 
-                        {/* No direct download on macOS: an empty button row keeps the rows below aligned */}
+                        {/* No download on macOS: an empty button row keeps the rows below aligned */}
                         <div className="download-platform-spacer" aria-hidden="true" />
                         <div className="download-platform-actions">
                             <ReqBox text={t("mac_note")} />
                             <a
-                                href={GITHUB_REPO}
+                                href={GITHUB_RELEASES}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn btn-ghost"
                                 style={{ fontSize: "0.875rem", justifyContent: "center" }}
                             >
                                 <Github size={15} />
-                                Ver no GitHub
+                                {t("mac_btn")}
                             </a>
                         </div>
                     </motion.div>

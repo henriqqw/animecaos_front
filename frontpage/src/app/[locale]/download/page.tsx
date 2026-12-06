@@ -3,7 +3,7 @@ import Script from "next/script";
 import PageWrapper from "@/components/layout/PageWrapper";
 import DownloadContent from "@/components/sections/DownloadContent";
 import { buildLocalizedMetadata, SITE_URL, toAppLocale } from "@/lib/seo";
-import type { LatestRelease } from "@/app/api/github-downloads/route";
+import { getDisplayedRelease } from "@/lib/release/github";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const locale = toAppLocale((await params).locale);
@@ -19,42 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     });
 }
 
-async function getLatestRelease(): Promise<LatestRelease> {
-    const fallback: LatestRelease = {
-        tag: "v3.0.0",
-        version: "3.0.0",
-        windows_url: "/api/download/windows",
-        linux_filename: "AnimeCaos-3.0.1-x86_64.AppImage",
-        linux_url: "/api/download/linux",
-        changelog: [],
-    };
-    try {
-        const res = await fetch("https://api.github.com/repos/henriqqw/AnimeCaos/releases", {
-            headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-            next: { revalidate: 3600 },
-        });
-        if (!res.ok) return fallback;
-        const releases = await res.json();
-        const latest = releases.find((r: { prerelease: boolean }) => !r.prerelease);
-        if (!latest) return fallback;
-        const appImage = latest.assets?.find((a: { name: string }) => a.name.toLowerCase().endsWith(".appimage"));
-        return {
-            tag: latest.tag_name,
-            version: latest.tag_name.replace(/^v/, ""),
-            windows_url: "/api/download/windows",
-            linux_filename: appImage?.name ?? fallback.linux_filename,
-            linux_url: "/api/download/linux",
-            changelog: [],
-        };
-    } catch {
-        return fallback;
-    }
-}
-
 export default async function DownloadPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     const isPt = locale === "pt";
-    const latest = await getLatestRelease();
+    const latest = await getDisplayedRelease();
 
     const softwareJsonLd = {
         "@context": "https://schema.org",

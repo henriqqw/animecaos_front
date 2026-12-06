@@ -1,19 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { LatestRelease, DownloadsResponse, ReleaseChangelog } from "@/app/api/github-downloads/route";
-
-const FALLBACK_URL = "/api/download/windows";
-const FALLBACK_LINUX_URL = "/api/download/linux";
-
-const FALLBACK_RELEASE: LatestRelease = {
-  tag: "v3.0.0",
-  version: "3.0.0",
-  windows_url: FALLBACK_URL,
-  linux_filename: "AnimeCaos-3.0.1-x86_64.AppImage",
-  linux_url: FALLBACK_LINUX_URL,
-  changelog: [],
-};
+import { FALLBACK_RELEASE, type DownloadsResponse, type LatestRelease, type ReleaseChangelog } from "./types";
 
 const FALLBACK_CHANGELOGS: ReleaseChangelog[] = [
   {
@@ -82,8 +70,9 @@ const ReleaseContext = createContext<ReleaseContextValue>({
   changelogs: FALLBACK_CHANGELOGS,
 });
 
-export function ReleaseProvider({ children }: { children: ReactNode }) {
-  const [release, setRelease] = useState<LatestRelease>(FALLBACK_RELEASE);
+export function ReleaseProvider({ children, initialRelease }: { children: ReactNode; initialRelease?: LatestRelease }) {
+  // The layout resolves the release on the server, so the first render already has the real version.
+  const [release, setRelease] = useState<LatestRelease>(initialRelease ?? FALLBACK_RELEASE);
   const [changelogs, setChangelogs] = useState<ReleaseChangelog[]>(FALLBACK_CHANGELOGS);
 
   useEffect(() => {

@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { PT_HOME_DESCRIPTION } from "@/lib/seo";
 import { ReleaseProvider } from "@/lib/release/context";
+import { getDisplayedRelease } from "@/lib/release/github";
 
 function buildOrganizationJsonLd() {
   return {
@@ -35,10 +36,12 @@ function buildOrganizationJsonLd() {
 export default async function PtLayout({ children }: { children: React.ReactNode }) {
   const messages = await getMessages({ locale: "pt" });
   const organizationJsonLd = buildOrganizationJsonLd();
+  // Resolved on the server so the first paint already shows the current version.
+  const release = await getDisplayedRelease();
 
   return (
     <NextIntlClientProvider locale="pt" messages={messages}>
-      <ReleaseProvider>
+      <ReleaseProvider initialRelease={release}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

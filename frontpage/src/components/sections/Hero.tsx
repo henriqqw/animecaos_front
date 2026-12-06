@@ -287,8 +287,6 @@ export default function Hero({ locale }: HeroProps) {
                     >
                         <span>Windows</span>
                         <span style={{ opacity: 0.5 }}>·</span>
-                        <span>macOS</span>
-                        <span style={{ opacity: 0.5 }}>·</span>
                         <span>Linux</span>
                     </motion.div>
 

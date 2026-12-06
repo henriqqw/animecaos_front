@@ -3,7 +3,7 @@ import Script from "next/script";
 import PageWrapper from "@/components/layout/PageWrapper";
 import DownloadContent from "@/components/sections/DownloadContent";
 import { buildLocalizedMetadata, SITE_URL } from "@/lib/seo";
-import type { LatestRelease } from "@/app/api/github-downloads/route";
+import { getDisplayedRelease } from "@/lib/release/github";
 
 export const metadata: Metadata = buildLocalizedMetadata({
   locale: "pt",
@@ -12,40 +12,8 @@ export const metadata: Metadata = buildLocalizedMetadata({
   description: "Baixe o instalador completo do AnimeCaos para Windows, com o player e as ferramentas incluídos, sem dependências externas.",
 });
 
-async function getLatestRelease(): Promise<LatestRelease> {
-  const fallback: LatestRelease = {
-    tag: "v3.0.0",
-    version: "3.0.0",
-    windows_url: "/api/download/windows",
-    linux_filename: "AnimeCaos-3.0.1-x86_64.AppImage",
-    linux_url: "/api/download/linux",
-    changelog: [],
-  };
-  try {
-    const res = await fetch("https://api.github.com/repos/henriqqw/AnimeCaos/releases", {
-      headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return fallback;
-    const releases = await res.json();
-    const latest = releases.find((r: { prerelease: boolean }) => !r.prerelease);
-    if (!latest) return fallback;
-    const appImage = latest.assets?.find((a: { name: string }) => a.name.toLowerCase().endsWith(".appimage"));
-    return {
-      tag: latest.tag_name,
-      version: latest.tag_name.replace(/^v/, ""),
-      windows_url: "/api/download/windows",
-      linux_filename: appImage?.name ?? fallback.linux_filename,
-      linux_url: "/api/download/linux",
-      changelog: [],
-    };
-  } catch {
-    return fallback;
-  }
-}
-
 export default async function DownloadPage() {
-  const latest = await getLatestRelease();
+  const latest = await getDisplayedRelease();
 
   const softwareJsonLd = {
     "@context": "https://schema.org",

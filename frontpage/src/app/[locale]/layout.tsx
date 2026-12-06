@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { EN_HOME_DESCRIPTION, PT_HOME_DESCRIPTION } from "@/lib/seo";
 import { ReleaseProvider } from "@/lib/release/context";
+import { getDisplayedRelease } from "@/lib/release/github";
 import "../globals.css";
 
 const locales = ["en"] as const;
@@ -52,10 +53,12 @@ export default async function LocaleLayout({
   const appLocale = locale as (typeof locales)[number];
   const messages = await getMessages({ locale: appLocale });
   const organizationJsonLd = buildOrganizationJsonLd(appLocale);
+  // Resolved on the server so the first paint already shows the current version.
+  const release = await getDisplayedRelease();
 
   return (
     <NextIntlClientProvider locale={appLocale} messages={messages}>
-      <ReleaseProvider>
+      <ReleaseProvider initialRelease={release}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

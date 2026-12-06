@@ -3,7 +3,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import type { DownloadsResponse } from "@/app/api/github-downloads/route";
+import { useRelease } from "@/lib/release/context";
+import { formatInstallerSize, type DownloadsResponse } from "@/lib/release/types";
 
 type CountParts = {
     prefix: string;
@@ -57,6 +58,7 @@ function CountUp({ end, prefix = "", suffix = "" }: { end: number | null; prefix
 export default function Stats() {
     const t = useTranslations("stats");
     const [downloads, setDownloads] = useState<number | null>(null);
+    const release = useRelease();
 
     useEffect(() => {
         fetch("/api/github-downloads")
@@ -68,7 +70,7 @@ export default function Stats() {
     const items: Array<{ label: string; value: string }> = [
         { label: t("sources"), value: t("sources_val") },
         { label: t("zero_ads"), value: t("zero_ads_val") },
-        { label: t("size"), value: t("size_val") },
+        { label: t("size"), value: formatInstallerSize(release.windows_size_bytes) ?? t("size_val") },
         { label: t("open_source"), value: t("open_source_val") },
     ];
 

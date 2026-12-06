@@ -13,8 +13,11 @@ import {
     Radio,
     ShieldCheck,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import PixelWindow from "@/components/ui/PixelWindow";
+import { localizePath } from "@/lib/locale-paths";
+import { useRelease } from "@/lib/release/context";
 
 const STACK = [
     { icon: Code2, name: "Go", detailKey: "stack_go" },
@@ -32,6 +35,8 @@ const CAPABILITIES = [
 
 export default function AboutContent() {
     const t = useTranslations("about");
+    const locale = useLocale();
+    const release = useRelease();
 
     return (
         <main className="about-page">
@@ -44,14 +49,14 @@ export default function AboutContent() {
                     aria-labelledby="about-title"
                 >
                     <div className="about-hero-copy">
-                        <span className="about-kicker"><span /> {t("eyebrow")}</span>
+                        <span className="about-kicker"><span /> {t("eyebrow", { version: release.version })}</span>
                         <h1 id="about-title" className="about-title">{t("title")}</h1>
                         <p className="about-lead">{t("p1")}</p>
                         <p className="about-body">{t("p2")}</p>
                         <div className="about-hero-actions">
-                            <a className="btn btn-primary" href="https://github.com/henriqqw/AnimeCaos/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">
-                                <Download size={16} /> {t("release_btn")}
-                            </a>
+                            <Link className="btn btn-primary" href={localizePath(locale, "/download")}>
+                                <Download size={16} /> {t("release_btn", { version: release.tag })}
+                            </Link>
                             <a className="btn btn-ghost" href="https://github.com/henriqqw/AnimeCaos" target="_blank" rel="noopener noreferrer">
                                 <Github size={16} /> GitHub <ArrowUpRight size={14} />
                             </a>
@@ -63,7 +68,7 @@ export default function AboutContent() {
                         <div className="about-build-body">
                             <div className="about-build-meta">
                                 <p className="about-build-caption">{t("runtime_label")}</p>
-                                <span className="about-build-version">v3.0.0</span>
+                                <span className="about-build-version">{release.tag}</span>
                             </div>
                             <strong>Go <span>+</span> Wails 2</strong>
                             <div className="about-build-divider" />
