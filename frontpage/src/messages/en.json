@@ -191,7 +191,6 @@
     }
   },
   "screenshots": {
-    "label": "Preview",
     "title": "See the app in action",
     "sub": "The same features, with a layout made for each screen.",
     "switch_label": "Choose the app version",
@@ -291,15 +290,11 @@
     ]
   },
   "social": {
-    "label": "Community",
     "title": "Follow along",
     "sub": "Updates, releases and behind the scenes on Twitter and Instagram.",
-    "follow_now": "+follow now",
-    "open_x": "Open X profile",
-    "open_instagram": "Open Instagram profile",
+    "follow": "Follow on {network}",
     "prev": "Previous post",
-    "next": "Next post",
-    "post": "Post {n}"
+    "next": "Next post"
   },
   "footer": {
     "made": "Made with ☕ by",

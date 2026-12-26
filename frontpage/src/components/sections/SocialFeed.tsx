@@ -3,8 +3,7 @@
 import Script from "next/script";
 import { Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Mascot from "@/components/ui/Mascot";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 // Newest first.
 const TWITTER_POSTS: string[] = [
@@ -31,8 +30,7 @@ const TWITTER_TWEET_IDS: string[] = TWITTER_POSTS
 
 const TWITTER_HANDLE = "getanimecaos";
 const INSTAGRAM_HANDLE = "getanimecaos";
-const CARD_H = 610;
-// Instagram oEmbed accepts maxwidth between 320 and 658. Using the minimum keeps the full post visible in a fixed-height card.
+// Instagram oEmbed accepts maxwidth between 320 and 658. The minimum shows the most of each post in a fixed-height panel.
 const INSTAGRAM_EMBED_W = 320;
 
 type TwitterCreateTweet = (
@@ -61,75 +59,41 @@ type SocialWindow = Window & {
     };
 };
 
-const BTN: React.CSSProperties = {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: 28,
-    height: 28,
-    borderRadius: 0,
-    border: "1px solid rgba(255,34,34,0.35)",
-    background: "#101318",
-    color: "var(--text)",
-    cursor: "pointer",
-    transition: "all 0.2s",
-};
-
-const applyNavBtnHover = (button: HTMLButtonElement) => {
-    button.style.background = "var(--accent)";
-    button.style.borderColor = "var(--accent)";
-    button.style.color = "#fff";
-    button.style.transform = "translate(-1px, -1px)";
-    button.style.boxShadow = "2px 2px 0 rgba(110, 12, 18, 0.8)";
-};
-
-const resetNavBtnHover = (button: HTMLButtonElement) => {
-    button.style.background = "#101318";
-    button.style.borderColor = "rgba(255,34,34,0.35)";
-    button.style.color = "var(--text)";
-    button.style.transform = "translate(0, 0)";
-    button.style.boxShadow = "none";
-};
-
-const SOCIAL_ICON_LINK: React.CSSProperties = {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: 30,
-    height: 30,
-    border: "none",
-    background: "transparent",
-    color: "var(--text-muted)",
-    textDecoration: "none",
-    transition: "color 0.2s ease, transform 0.2s ease",
-};
-
-const SOCIAL_TEXT_LINK: React.CSSProperties = {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "0.25rem",
-    fontFamily: "var(--font-display)",
-    fontSize: "clamp(0.86rem, 1vw, 1rem)",
-    fontWeight: 600,
-    color: "var(--text-muted)",
-    letterSpacing: "0.02em",
-    textDecoration: "none",
-    transition: "color 0.2s ease, opacity 0.2s ease",
-};
-
-const VIEWPORT: React.CSSProperties = {
-    flex: 1,
-    position: "relative",
-    overflow: "hidden",
-    borderRadius: 0,
-    border: "1px solid rgba(244,237,223,0.16)",
-    background: "#070a0e",
-};
+/** One manga panel: network name and arrows on top, the current post, and the follow button. */
+function NetworkPanel({ name, icon, href, index, total, onGo, children }: {
+    name: string;
+    icon: ReactNode;
+    href: string;
+    index: number;
+    total: number;
+    onGo: (index: number) => void;
+    children: ReactNode;
+}) {
+    const t = useTranslations("social");
+    return (
+        <div className="manga-panel manga-network">
+            <div className="manga-network-bar">
+                {icon}
+                <h3>{name}</h3>
+                <span aria-live="polite">{index + 1}/{total}</span>
+                <button type="button" onClick={() => onGo(index - 1)} aria-label={`${t("prev")} (${name})`}>
+                    <ChevronLeft size={20} />
+                </button>
+                <button type="button" onClick={() => onGo(index + 1)} aria-label={`${t("next")} (${name})`}>
+                    <ChevronRight size={20} />
+                </button>
+            </div>
+            <div className="manga-network-view">{children}</div>
+            <a className="manga-network-follow" href={href} target="_blank" rel="noopener noreferrer">
+                {t("follow", { network: name })}
+            </a>
+        </div>
+    );
+}
 
 export default function SocialFeed() {
     const t = useTranslations("social");
     const twitterSlidesRef = useRef<(HTMLDivElement | null)[]>([]);
-    const instagramSlidesRef = useRef<(HTMLDivElement | null)[]>([]);
 
     const [twIdx, setTwIdx] = useState(0);
     const [igIdx, setIgIdx] = useState(0);
@@ -173,14 +137,13 @@ export default function SocialFeed() {
             if (!tweetId || !slot || !createTweet || slot.dataset.rendered === "1") return;
 
             try {
-                const containerWidth = slot.parentElement?.clientWidth ?? slot.clientWidth;
                 slot.innerHTML = "";
                 const tweetElement = await createTweet(tweetId, slot, {
                     align: "center",
                     theme: "dark",
                     dnt: true,
                     conversation: "none",
-                    width: Math.max(250, Math.floor(containerWidth)),
+                    width: Math.max(250, slot.clientWidth),
                     cards: "hidden",
                 });
                 if (tweetElement) {
@@ -260,294 +223,55 @@ export default function SocialFeed() {
     const goInstagram = (i: number) => setIgIdx((i + instagramTotal) % instagramTotal);
 
     return (
-        <section style={{ padding: "5rem 0" }}>
-            <div className="container">
-                <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-                    <p style={{ fontSize: "0.8rem", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: "0.75rem" }}>
-                        {t("label")}
-                    </p>
-                    <h2 style={{ fontSize: "clamp(1.6rem,4vw,2.4rem)", fontWeight: 800, letterSpacing: "-0.03em", color: "var(--text)", marginBottom: "0.75rem" }}>
-                        {t("title")}
-                    </h2>
-                    <p style={{ color: "var(--text-muted)", fontSize: "1rem", maxWidth: 480, margin: "0 auto" }}>
-                        {t("sub")}
-                    </p>
+        <section className="manga-section">
+            <div className="container manga-page">
+                <div className="manga-panel manga-title">
+                    <h2 className="heading-poster">{t("title")}</h2>
+                    <p>{t("sub")}</p>
                 </div>
 
-                <Mascot name="wink" size={190} className="social-mascot" />
-                <div className="social-grid" style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
-                    <div className="pixel-social-card" style={{ padding: "1.25rem", height: CARD_H, display: "flex", flexDirection: "column" }}>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem", flexShrink: 0 }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", minWidth: 0 }}>
-                                <a
-                                    href={`https://x.com/${TWITTER_HANDLE}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={t("open_x")}
-                                    style={SOCIAL_ICON_LINK}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.color = "var(--accent)";
-                                        e.currentTarget.style.transform = "scale(1.08)";
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.color = "var(--text-muted)";
-                                        e.currentTarget.style.transform = "scale(1)";
-                                    }}
-                                >
-                                    <Twitter size={23} strokeWidth={2} />
-                                </a>
-                                <a
-                                    href={`https://x.com/${TWITTER_HANDLE}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`@${TWITTER_HANDLE} ${t("follow_now")}`}
-                                    style={SOCIAL_TEXT_LINK}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.color = "var(--text)";
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.color = "var(--text-muted)";
-                                    }}
-                                >
-                                    <span>@{TWITTER_HANDLE}</span>
-                                    <span style={{ color: "var(--accent)" }}>{t("follow_now")}</span>
-                                </a>
-                            </div>
-                            {twitterTotal > 1 && (
-                                <div style={{ display: "flex", gap: "0.35rem" }}>
-                                    <button
-                                        style={BTN}
-                                        onClick={() => goTwitter(twIdx - 1)}
-                                        onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
-                                        onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label={t("prev")}
-                                    >
-                                        <ChevronLeft size={14} />
-                                    </button>
-                                    <button
-                                        style={BTN}
-                                        onClick={() => goTwitter(twIdx + 1)}
-                                        onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
-                                        onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label={t("next")}
-                                    >
-                                        <ChevronRight size={14} />
-                                    </button>
-                                </div>
-                            )}
+                <NetworkPanel
+                    name="Twitter"
+                    icon={<Twitter size={22} aria-hidden="true" />}
+                    href={`https://x.com/${TWITTER_HANDLE}`}
+                    index={twIdx}
+                    total={twitterTotal}
+                    onGo={goTwitter}
+                >
+                    {TWITTER_TWEET_IDS.map((tweetId, i) => (
+                        <div key={tweetId} className={`manga-slide${i === twIdx ? " is-active" : ""}`}>
+                            <div className="manga-tweet" ref={(el) => { twitterSlidesRef.current[i] = el; }} />
                         </div>
+                    ))}
+                </NetworkPanel>
 
-                        <div style={VIEWPORT}>
-                            {TWITTER_TWEET_IDS.map((tweetId, i) => (
-                                <div
-                                    key={tweetId}
-                                    data-twitter-slide="true"
-                                    style={{
-                                        position: "absolute",
-                                        inset: 0,
-                                        overflow: "hidden",
-                                        opacity: i === twIdx ? 1 : 0,
-                                        pointerEvents: i === twIdx ? "auto" : "none",
-                                        transition: "opacity 0.3s ease",
-                                        scrollbarWidth: "none",
-                                        padding: "0.5rem",
-                                        display: "flex",
-                                        justifyContent: "center",
-                                        alignItems: "center",
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            height: "100%",
-                                            aspectRatio: "1 / 1",
-                                            maxWidth: "100%",
-                                            display: "flex",
-                                            justifyContent: "center",
-                                            alignItems: "center",
-                                            overflow: "hidden",
-                                        }}
-                                    >
-                                        <div
-                                            ref={(el) => {
-                                                twitterSlidesRef.current[i] = el;
-                                            }}
-                                            style={{
-                                                width: "100%",
-                                                height: "100%",
-                                                display: "flex",
-                                                justifyContent: "center",
-                                                alignItems: "center",
-                                                overflow: "hidden",
-                                            }}
-                                        />
-                                    </div>
-                                </div>
-                            ))}
+                <NetworkPanel
+                    name="Instagram"
+                    icon={<Instagram size={22} aria-hidden="true" />}
+                    href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
+                    index={igIdx}
+                    total={instagramTotal}
+                    onGo={goInstagram}
+                >
+                    {INSTAGRAM_POSTS.map((url, i) => (
+                        <div key={url} className={`manga-slide${i === igIdx ? " is-active" : ""}`}>
+                            <blockquote
+                                className="instagram-media"
+                                data-instgrm-permalink={url}
+                                data-instgrm-version="14"
+                                style={{ margin: 0, width: "100%", maxWidth: INSTAGRAM_EMBED_W }}
+                            />
                         </div>
-
-                        {twitterTotal > 1 && (
-                            <div style={{ display: "flex", justifyContent: "center", gap: "0.4rem", marginTop: "0.75rem", flexShrink: 0 }}>
-                                {TWITTER_TWEET_IDS.map((_, i) => (
-                                    <button
-                                        key={i}
-                                        onClick={() => goTwitter(i)}
-                                        aria-label={t("post", { n: i + 1 })}
-                                        style={{
-                                            width: i === twIdx ? 18 : 6,
-                                            height: 6,
-                                            borderRadius: 0,
-                                            background: i === twIdx ? "var(--accent)" : "rgba(244,237,223,0.24)",
-                                            border: "none",
-                                            cursor: "pointer",
-                                            padding: 0,
-                                            transition: "all 0.25s ease",
-                                        }}
-                                    />
-                                ))}
-                            </div>
-                        )}
-
-                        <Script
-                            src="https://platform.twitter.com/widgets.js"
-                            strategy="afterInteractive"
-                            onLoad={() => {
-                                void renderTwitterTweet(twIdx);
-                            }}
-                        />
-                    </div>
-
-                    <div className="pixel-social-card" style={{ padding: "1.25rem", height: CARD_H, display: "flex", flexDirection: "column" }}>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem", flexShrink: 0 }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", minWidth: 0 }}>
-                                <a
-                                    href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={t("open_instagram")}
-                                    style={SOCIAL_ICON_LINK}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.color = "var(--accent)";
-                                        e.currentTarget.style.transform = "scale(1.08)";
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.color = "var(--text-muted)";
-                                        e.currentTarget.style.transform = "scale(1)";
-                                    }}
-                                >
-                                    <Instagram size={23} strokeWidth={2} />
-                                </a>
-                                <a
-                                    href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`@${INSTAGRAM_HANDLE} ${t("follow_now")}`}
-                                    style={SOCIAL_TEXT_LINK}
-                                    onMouseEnter={(e) => {
-                                        e.currentTarget.style.color = "var(--text)";
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        e.currentTarget.style.color = "var(--text-muted)";
-                                    }}
-                                >
-                                    <span>@{INSTAGRAM_HANDLE}</span>
-                                    <span style={{ color: "var(--accent)" }}>{t("follow_now")}</span>
-                                </a>
-                            </div>
-                            {instagramTotal > 1 && (
-                                <div style={{ display: "flex", gap: "0.35rem" }}>
-                                    <button
-                                        style={BTN}
-                                        onClick={() => goInstagram(igIdx - 1)}
-                                        onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
-                                        onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label={t("prev")}
-                                    >
-                                        <ChevronLeft size={14} />
-                                    </button>
-                                    <button
-                                        style={BTN}
-                                        onClick={() => goInstagram(igIdx + 1)}
-                                        onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
-                                        onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label={t("next")}
-                                    >
-                                        <ChevronRight size={14} />
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-
-                        <div style={VIEWPORT}>
-                            {INSTAGRAM_POSTS.map((url, i) => (
-                                <div
-                                    key={url}
-                                    data-instagram-slide="true"
-                                    style={{
-                                        position: "absolute",
-                                        inset: 0,
-                                        overflow: "hidden",
-                                        opacity: i === igIdx ? 1 : 0,
-                                        pointerEvents: i === igIdx ? "auto" : "none",
-                                        transition: "opacity 0.3s ease",
-                                        padding: "0.5rem",
-                                        display: "flex",
-                                        justifyContent: "center",
-                                    }}
-                                >
-                                    <div
-                                        ref={(el) => {
-                                            instagramSlidesRef.current[i] = el;
-                                        }}
-                                        style={{
-                                            minHeight: "100%",
-                                            width: "100%",
-                                            display: "flex",
-                                            justifyContent: "center",
-                                        }}
-                                    >
-                                        <blockquote
-                                            className="instagram-media"
-                                            data-instgrm-permalink={url}
-                                            data-instgrm-version="14"
-                                            style={{ margin: 0, width: "100%", maxWidth: INSTAGRAM_EMBED_W }}
-                                        />
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        {instagramTotal > 1 && (
-                            <div style={{ display: "flex", justifyContent: "center", gap: "0.4rem", marginTop: "0.75rem", flexShrink: 0 }}>
-                                {INSTAGRAM_POSTS.map((_, i) => (
-                                    <button
-                                        key={i}
-                                        onClick={() => goInstagram(i)}
-                                        aria-label={t("post", { n: i + 1 })}
-                                        style={{
-                                            width: i === igIdx ? 18 : 6,
-                                            height: 6,
-                                            borderRadius: 0,
-                                            background: i === igIdx ? "var(--accent)" : "rgba(244,237,223,0.24)",
-                                            border: "none",
-                                            cursor: "pointer",
-                                            padding: 0,
-                                            transition: "all 0.25s ease",
-                                        }}
-                                    />
-                                ))}
-                            </div>
-                        )}
-
-                        <Script
-                            src="https://www.instagram.com/embed.js"
-                            strategy="afterInteractive"
-                            onLoad={() => {
-                                (window as SocialWindow).instgrm?.Embeds?.process();
-                            }}
-                        />
-                    </div>
-                </div>
+                    ))}
+                </NetworkPanel>
             </div>
+
+            <Script
+                src="https://platform.twitter.com/widgets.js"
+                strategy="afterInteractive"
+                onLoad={() => void renderTwitterTweet(twIdx)}
+            />
+            <Script src="https://www.instagram.com/embed.js" strategy="afterInteractive" onLoad={processInstagramEmbeds} />
         </section>
     );
 }

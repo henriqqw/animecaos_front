@@ -71,7 +71,7 @@ export default function Stats() {
         <section className="bill">
             <div className="container bill-inner">
                 <div className="bill-copy">
-                    <h2>{t("title")}</h2>
+                    <h2 className="heading-poster">{t("title")}</h2>
                     <p>{t("sub")}</p>
                 </div>
                 <div className="bill-paper">

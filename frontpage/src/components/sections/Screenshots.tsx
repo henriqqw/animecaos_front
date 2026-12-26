@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, Monitor, Pause, Play, Smartphone } from "lucide-react";
@@ -8,8 +8,6 @@ import { useTranslations } from "next-intl";
 import Lightbox from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/styles.css";
-import Mascot from "@/components/ui/Mascot";
-import PixelWindow from "@/components/ui/PixelWindow";
 import { useDeviceKind, usePrefersReducedMotion, type DeviceKind } from "@/lib/device";
 
 const AUTOPLAY_MS = 5000;
@@ -40,6 +38,23 @@ const DEVICES = [
     { kind: "desktop", icon: Monitor },
 ] as const;
 
+/** Desktop window mockup. The captures carry their own title bar, which .app-window-view crops away. */
+function AppWindow({ title, children }: { title: string; children: ReactNode }) {
+    return (
+        <span className="app-window">
+            <span className="app-window-bar">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/icon1.webp" alt="" width={16} height={16} />
+                <span>{title}</span>
+                <svg aria-hidden="true" viewBox="0 0 88 10" fill="none" stroke="currentColor">
+                    <path d="M0 5.5h10M39.5.5h9v9h-9zM78 0l10 10M88 0 78 10" />
+                </svg>
+            </span>
+            <span className="app-window-view">{children}</span>
+        </span>
+    );
+}
+
 export default function Screenshots() {
     const t = useTranslations("screenshots");
     const detected = useDeviceKind();
@@ -50,8 +65,7 @@ export default function Screenshots() {
         <section className="section shots" id="screenshots">
             <div className="container">
                 <div className="shots-header">
-                    <p className="shots-label">{t("label")}</p>
-                    <h2 className="heading-md">{t("title")}</h2>
+                    <h2 className="heading-poster">{t("title")}</h2>
                     <p className="shots-sub">{t("sub")}</p>
 
                     <div className="shots-switch" role="group" aria-label={t("switch_label")}>
@@ -188,9 +202,9 @@ function Gallery({ device }: { device: DeviceKind }) {
                             }}
                         >
                             {device === "desktop" ? (
-                                <PixelWindow title={`AnimeCaos - ${copy[i].name}`}>{image}</PixelWindow>
+                                <AppWindow title={`AnimeCaos - ${copy[i].name}`}>{image}</AppWindow>
                             ) : (
-                                <span className="phone"><span className="phone-body">{image}</span></span>
+                                <span className="phone"><span className="phone-screen">{image}</span></span>
                             )}
                         </button>
                     );
@@ -199,7 +213,6 @@ function Gallery({ device }: { device: DeviceKind }) {
 
             <div className="container">
                 <div className="shots-panel">
-                    <Mascot name="mini" size={120} className="shots-mascot" />
                     <button type="button" className="shots-nav" aria-label={t("prev")} onClick={() => choose(active - 1)}>
                         <ChevronLeft size={20} />
                     </button>

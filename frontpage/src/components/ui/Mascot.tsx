@@ -6,7 +6,6 @@ const MASCOTS = {
     curious: [634, 640],
     heart: [640, 638],
     kiss: [596, 640],
-    mini: [439, 640],
     phone: [627, 640],
     reading: [640, 635],
     startup: [478, 640],

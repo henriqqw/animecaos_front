@@ -191,7 +191,6 @@
     }
   },
   "screenshots": {
-    "label": "Preview",
     "title": "Veja o app em ação",
     "sub": "As mesmas funções, em um layout próprio para cada tela.",
     "switch_label": "Escolha a versão do app",
@@ -291,15 +290,11 @@
     ]
   },
   "social": {
-    "label": "Comunidade",
     "title": "Acompanhe",
     "sub": "Novidades, releases e bastidores no Twitter e Instagram.",
-    "follow_now": "+seguir agora",
-    "open_x": "Abrir perfil no X",
-    "open_instagram": "Abrir perfil no Instagram",
+    "follow": "Seguir no {network}",
     "prev": "Post anterior",
-    "next": "Próximo post",
-    "post": "Post {n}"
+    "next": "Próximo post"
   },
   "footer": {
     "made": "Feito com ☕ por",
