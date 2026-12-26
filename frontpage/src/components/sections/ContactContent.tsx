@@ -1,135 +1,65 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, Twitter, Mail, MessageCircle, Instagram, Linkedin, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { DiscordGlyph, XGlyph } from "@/components/ui/BrandIcons";
 import Mascot from "@/components/ui/Mascot";
+import "./pages.css";
+
+const ISSUES = "github.com/henriqqw/animecaos/issues";
 
 const SOCIALS = [
-    {
-        icon: Github,
-        label: "GitHub",
-        handle: "@henriqqw",
-        href: "https://github.com/henriqqw",
-        descKey: "github",
-    },
-    {
-        icon: Twitter,
-        label: "Twitter / X",
-        handle: "@getanimecaos",
-        href: "https://x.com/getanimecaos",
-        descKey: "x",
-    },
-    {
-        icon: MessageCircle,
-        label: "Discord",
-        handle: "chaosphory",
-        href: "https://discord.com/users/chaosphory",
-        descKey: "discord",
-    },
-    {
-        icon: Instagram,
-        label: "Instagram",
-        handle: "@getanimecaos",
-        href: "https://www.instagram.com/getanimecaos/",
-        descKey: "instagram",
-    },
-    {
-        icon: Linkedin,
-        label: "LinkedIn",
-        handle: "henrique-lanzoni",
-        href: "https://www.linkedin.com/in/henrique-lanzoni-ab0828371/",
-        descKey: "linkedin",
-    },
-    {
-        icon: Mail,
-        label: "Email",
-        handle: "lanzonicmpny13@gmail.com",
-        href: "mailto:lanzonicmpny13@gmail.com",
-        descKey: "email",
-    },
+    { icon: Github, label: "GitHub", handle: "@henriqqw", href: "https://github.com/henriqqw", descKey: "github" },
+    { icon: XGlyph, label: "Twitter / X", handle: "@getanimecaos", href: "https://x.com/getanimecaos", descKey: "x" },
+    { icon: DiscordGlyph, label: "Discord", handle: "chaosphory", href: "https://discord.com/users/chaosphory", descKey: "discord" },
+    { icon: Instagram, label: "Instagram", handle: "@getanimecaos", href: "https://www.instagram.com/getanimecaos/", descKey: "instagram" },
+    { icon: Linkedin, label: "LinkedIn", handle: "henrique-lanzoni", href: "https://www.linkedin.com/in/henrique-lanzoni-ab0828371/", descKey: "linkedin" },
+    { icon: Mail, label: "Email", handle: "lanzonicmpny13@gmail.com", href: "mailto:lanzonicmpny13@gmail.com", descKey: "email" },
 ] as const;
 
 export default function ContactContent() {
     const t = useTranslations("contact");
 
     return (
-        <div className="contact-page">
-            <div className="container">
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="contact-page-header"
-                >
-                    <span className="about-kicker"><span /> GET IN TOUCH</span>
-                    <h1 className="heading-lg">{t("title")}</h1>
-                    <p>{t("sub")}</p>
-                </motion.div>
-
-                {/* GitHub CTA */}
-                <motion.a
-                    href="https://github.com/henriqqw/animecaos/issues"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    id="github-issue-btn"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.15 }}
-                    className="contact-issue-card"
-                >
-                    <div className="contact-issue-main">
-                        <Mascot name="bug" size={130} className="contact-mascot" />
-                        <div>
-                            <p style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "0.2rem" }}>{t("issue")}</p>
-                            <p style={{ fontSize: "0.83rem", color: "var(--text-muted)" }}>
-                                github.com/henriqqw/animecaos/issues
-                            </p>
+        <>
+            <section className="hero poster" aria-labelledby="contact-title">
+                <div className="container hero-inner">
+                    <div className="hero-copy">
+                        <h1 id="contact-title" className="hero-title">{t("title")}</h1>
+                        <p className="hero-sub">{t("sub")}</p>
+                        <div className="hero-actions">
+                            <a href={`https://${ISSUES}`} target="_blank" rel="noopener noreferrer" id="github-issue-btn" className="btn btn-primary">
+                                <Github size={20} aria-hidden="true" />
+                                {t("issue")}
+                            </a>
                         </div>
+                        <p className="poster-note">{ISSUES}</p>
                     </div>
-                    <ExternalLink size={18} style={{ color: "var(--text-muted)" }} />
-                </motion.a>
-
-                {/* Social grid */}
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                    className="contact-links-heading"
-                >
-                    {t("links_title")}
-                </motion.p>
-
-                <div className="contact-social-grid">
-                    {SOCIALS.map(({ icon: Icon, label, handle, href, descKey }, i) => (
-                        <motion.a
-                            key={i}
-                            href={href}
-                            target={href.startsWith("mailto") ? undefined : "_blank"}
-                            rel="noopener noreferrer"
-                            initial={{ opacity: 0, y: 16 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.07 }}
-                            className="contact-social-card"
-                        >
-                            <div className="contact-social-icon">
-                                <Icon size={18} />
-                            </div>
-                            <div className="contact-social-copy">
-                                <p className="contact-social-label">{label}</p>
-                                <p className="contact-social-handle">
-                                    {handle}
-                                </p>
-                            </div>
-                            <p className="contact-social-desc">
-                                {t(`socials.${descKey}`)}
-                            </p>
-                        </motion.a>
-                    ))}
+                    <Mascot name="bug" size={700} sizes="(max-width: 768px) 360px, min(54vw, 700px)" eager className="hero-mascot" />
                 </div>
-            </div>
-        </div>
+            </section>
+
+            <section className="ledger" aria-labelledby="contact-links">
+                <div className="container">
+                    <h2 id="contact-links">{t("links_title")}</h2>
+                    <ul>
+                        {SOCIALS.map(({ icon: Icon, label, handle, href, descKey }) => (
+                            <li key={label}>
+                                <a
+                                    className="ledger-row ledger-link"
+                                    href={href}
+                                    target={href.startsWith("mailto") ? undefined : "_blank"}
+                                    rel="noopener noreferrer"
+                                >
+                                    <span className="ledger-icon"><Icon size={30} aria-hidden="true" /></span>
+                                    <strong>{label}</strong>
+                                    <span className="ledger-handle">{handle}</span>
+                                    <small>{t(`socials.${descKey}`)}</small>
+                                    <ArrowUpRight className="ledger-arrow" size={30} strokeWidth={3} aria-hidden="true" />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+        </>
     );
 }

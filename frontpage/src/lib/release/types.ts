@@ -8,6 +8,8 @@ export interface LatestRelease {
   windows_size_bytes: number | null;
   linux_filename: string | null;
   linux_url: string | null;
+  /** Linux AppImage size in bytes, when GitHub reports it. */
+  linux_size_bytes: number | null;
   android_url: string | null;
   /** Android APK size in bytes, when GitHub reports it. */
   android_size_bytes: number | null;
@@ -39,6 +41,7 @@ export const FALLBACK_RELEASE: LatestRelease = {
   windows_size_bytes: null,
   linux_filename: "AnimeCaos-3.4.0-x86_64.AppImage",
   linux_url: "/api/download/linux",
+  linux_size_bytes: null,
   android_url: "/api/download/android",
   android_size_bytes: null,
   changelog: [],

@@ -87,6 +87,7 @@ export function toLatestRelease(release: GithubRelease, changelog: string[] = []
     windows_size_bytes: findWindowsInstaller(release)?.size ?? null,
     linux_filename: findLinuxAppImage(release)?.name ?? null,
     linux_url: "/api/download/linux",
+    linux_size_bytes: findLinuxAppImage(release)?.size ?? null,
     android_url: "/api/download/android",
     android_size_bytes: findAndroidApk(release)?.size ?? null,
     changelog,

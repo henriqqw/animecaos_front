@@ -79,11 +79,10 @@
   },
   "download": {
     "title": "Escolha onde assistir.",
-    "sub": "Instalador completo, com player e componentes incluídos.",
+    "lead": "O mesmo AnimeCaos no computador e no celular. É grátis e não tem anúncio.",
     "btn": "Baixar para Windows",
-    "version": "Versão",
+    "sub": "Instalador completo, com player e componentes incluídos.",
     "note": "Não precisa instalar Python, MPV ou FFmpeg. O instalador já traz tudo.",
-    "includes_title": "O que vem no pacote",
     "includes": [
       "Player MPV integrado",
       "Downloads de animes e mangás",
@@ -91,25 +90,15 @@
       "Discord Rich Presence",
       "Busca em 3+ fontes brasileiras"
     ],
-    "linux_title": "AnimeCaos para Linux",
     "linux_sub": "Um AppImage para distribuições x86_64.",
-    "linux_btn": "Baixar para Linux",
-    "linux_run_label": "Executar",
     "linux_note": "Dê permissão de execução ao AppImage antes de abrir.",
-    "mac_title": "AnimeCaos para macOS",
     "mac_sub": "Ainda não há build oficial para macOS na versão 3.",
     "mac_status": "Sem build oficial",
-    "mac_body": "Hoje o AnimeCaos sai para Windows x64, Linux x86_64 e Android. As instruções antigas com Python eram da versão anterior, que fica em Legacy/ e não é mantida.",
     "mac_note": "Acompanhe as releases no GitHub para saber quando houver suporte a macOS.",
     "mac_btn": "Ver releases",
-    "lead": "O mesmo AnimeCaos no computador e no celular. É grátis e não tem anúncio.",
-    "win_title": "AnimeCaos para Windows",
-    "android_badge": "Novo",
-    "android_title": "AnimeCaos para Android",
     "android_sub": "O app inteiro no celular, com player nativo e tudo que você baixou offline.",
     "android_os": "Android 8 ou superior",
     "android_btn": "Baixar APK para Android",
-    "android_steps_title": "Como instalar",
     "android_steps": [
       "Abra esta página no celular e baixe o APK.",
       "Toque no arquivo e permita a instalação de apps dessa fonte.",
@@ -118,7 +107,15 @@
     "android_note": "O APK é distribuído aqui e no GitHub, não na Play Store. Por isso o Android pede sua permissão na primeira instalação.",
     "github_btn": "Ver no GitHub",
     "copy": "Copiar",
-    "copied": "Copiado!"
+    "copied": "Copiado!",
+    "also": "{version}, também para Android e Linux",
+    "also_touch": "{version}, também para Windows e Linux",
+    "all_title": "Todas as versões",
+    "get": "Baixar",
+    "get_apk": "Baixar APK",
+    "android_how": "Como instalar no Android",
+    "linux_how": "Como abrir no Linux",
+    "includes_title": "O que vem no pacote"
   },
   "about": {
     "title": "A locadora de anime que cabe no seu bolso.",
@@ -198,33 +195,31 @@
     "sub": "Quatro passos, no computador ou no celular.",
     "steps": [
       {
-        "num": "01",
         "title": "Baixe o AnimeCaos",
         "desc": "No Windows, rode o instalador. No Linux, dê permissão ao AppImage. No Android, baixe o APK e permita a instalação de apps dessa fonte."
       },
       {
-        "num": "02",
         "title": "Pesquise um anime",
         "desc": "Digite o nome no campo de busca. O app procura nas fontes disponíveis e junta os resultados."
       },
       {
-        "num": "03",
         "title": "Selecione o episódio",
         "desc": "Escolha a temporada, o episódio e se quer dublado ou legendado. Conecte o AniList ou o MyAnimeList se quiser guardar seu progresso lá."
       },
       {
-        "num": "04",
         "title": "Assista ou baixe",
         "desc": "Toque em Assistir para abrir o player ou em Baixar para ver depois, sem internet."
       }
     ],
-    "cta": "Baixar AnimeCaos"
+    "cta": "Baixar AnimeCaos",
+    "greeting": "Primeira vez aqui? Escolha um passo que eu mostro como faz.",
+    "steps_label": "Passos"
   },
   "contact": {
     "title": "Fale com a gente",
     "sub": "Bug? Sugestão? Quer contribuir? Chega junto.",
     "issue": "Abrir uma Issue no GitHub",
-    "links_title": "Links",
+    "links_title": "Onde encontrar",
     "socials": {
       "github": "Código e projetos",
       "x": "Novidades e posts",

@@ -459,20 +459,6 @@ h6 {
   transform: translateY(-2px);
 }
 
-.feature-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-dim);
-  border: 1px solid rgba(255, 34, 34, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.65);
-  margin-bottom: 1rem;
-  flex-shrink: 0;
-}
-
 /* ─── Features: a pixel desktop ───────────────────────────────────── */
 /* The bottom border is the floor the mascot stands on */
 .section.desk { padding: 5.5rem 0 0; border-bottom: 6px solid #30050a; background: radial-gradient(#7d1118 1.5px, transparent 1.6px) 0 0 / 8px 8px, #650b10; }
@@ -548,27 +534,6 @@ h6 {
   line-height: 1;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
-}
-
-/* ─── Code Block ─────────────────────────────────────────────────── */
-.code-block {
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
-  font-family: 'Fira Code', 'Consolas', monospace;
-  font-size: 0.875rem;
-  color: #c9d1d9;
-  overflow-x: auto;
-  line-height: 1.7;
-}
-
-.code-block .comment {
-  color: #6e7681;
-}
-
-.code-block .cmd {
-  color: #58a6ff;
 }
 
 /* ─── Divider ─────────────────────────────────────────────────────── */
@@ -726,11 +691,6 @@ h6 {
 /* :where keeps this at zero specificity, so each placement sets its own width */
 :where(.mascot) { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }
 
-.howto-stage { position: relative; }
-.howto-mascot { position: absolute; right: 2.5rem; bottom: 100%; width: 180px; }
-.contact-mascot { width: 104px; flex: 0 0 104px; margin: -0.5rem 0; }
-.download-mac-mascot { width: 130px; margin: 1.5rem auto 0; }
-
 .not-found { position: relative; z-index: 1; min-height: 100dvh; padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.85rem; text-align: center; color: var(--text); }
 .not-found .mascot { width: min(240px, 60vw); }
 .not-found-code { color: var(--accent); font-family: var(--font-display); font-size: 3.5rem; line-height: 1; }
@@ -757,10 +717,10 @@ h6 {
 .ask-stage .mascot.is-active { visibility: visible; }
 
 .ask-options { display: grid; gap: 10px; padding-bottom: 24px; }
-.ask-options button { min-height: 50px; padding: 0.6rem 1.1rem; color: #f4eddf; background: #0b0d11; border: 3px solid #f4eddf; border-radius: 0; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.2; text-align: left; cursor: pointer; }
-.ask-options button:hover { background: #650b10; }
+.ask-options :is(button, a) { min-height: 50px; padding: 0.6rem 1.1rem; color: #f4eddf; background: #0b0d11; border: 3px solid #f4eddf; border-radius: 0; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.2; text-align: left; cursor: pointer; }
+.ask-options :is(button, a):hover { background: #650b10; }
 .ask-options button[aria-pressed="true"] { color: #fff; background: #d11414; }
-.ask-options button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ask-options :is(button, a):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .ask-box { position: relative; z-index: 2; grid-column: 1 / -1; display: grid; margin: 0 4px; color: #0b0d11; background: #f4eddf; border: 5px solid #0b0d11; box-shadow: 0 0 0 4px #e01717; scroll-margin: 110px 0 24px; }
 .ask-answer { grid-area: 1 / 1; padding: 2.1rem 2rem 1.6rem; font-size: 1.25rem; line-height: 1.5; }
@@ -910,286 +870,6 @@ h6 {
   .manga-page { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-inline: 14px; }
   .manga-panel { border-width: 5px; }
   .manga-title { flex-direction: column; align-items: flex-start; padding: 1.25rem; }
-}
-
-.about-kicker {
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 1.25rem;
-  padding: 0.45rem 0.65rem;
-  background: rgba(255, 34, 34, 0.08);
-  border: 1px solid rgba(255, 34, 34, 0.45);
-}
-
-.about-kicker > span {
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 34, 34, 0.15);
-}
-
-/* Shared pixel treatment for the secondary pages */
-.download-page,
-.howto-page,
-.contact-page {
-  position: relative;
-  z-index: 1;
-  padding: clamp(6.5rem, 11vw, 9rem) 0 6rem;
-}
-
-.download-page-header { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.download-page-title { margin-top: 0.6rem; }
-.download-page-header > p { margin-top: 0.85rem; color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.7; }
-.download-platform-card--android { scroll-margin-top: 6rem; }
-.download-android-intro { padding-right: 150px; min-height: 108px; }
-.download-android-mascot { position: absolute; top: 1rem; right: 1rem; width: 150px; }
-.download-new { padding: 0.15rem 0.5rem; color: #fff; background: #e01717; font-family: var(--font-display); font-size: 0.72rem; }
-.download-steps { display: flex; flex-direction: column; gap: 0.7rem; list-style: none; counter-reset: step; }
-.download-steps li { display: flex; gap: 0.7rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.55; counter-increment: step; }
-.download-steps li::before { content: counter(step); width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; color: #0d1117; background: var(--text); font-family: var(--font-display); font-size: 0.75rem; }
-
-.download-platform-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* label, title, pills, content, button, note + GitHub: each card subgrids these rows so they line up */
-  gap: 1rem;
-}
-
-.download-platform-card {
-  position: relative;
-  min-width: 0;
-  padding: clamp(1.1rem, 2.2vw, 1.75rem) !important;
-  display: grid;
-  grid-row: span 6;
-  grid-template-rows: subgrid;
-  row-gap: 1.35rem;
-  overflow: hidden;
-  background: var(--bg-2);
-  border: 1px solid rgba(244, 237, 223, 0.17);
-  border-top: 3px solid var(--accent);
-  border-radius: 0;
-  box-shadow: 4px 4px 0 #030405;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  transition: border-color 120ms steps(2, end), box-shadow 120ms steps(2, end);
-}
-
-.download-platform-actions { display: flex; flex-direction: column; gap: 0.75rem; }
-.download-platform-actions > .download-requirement { flex: 1; }
-.download-platform-card:hover { border-color: rgba(255, 34, 34, 0.48); box-shadow: 6px 6px 0 #030405; }
-.download-platform-card h2 { font-family: var(--font-display); font-size: 1.2rem !important; line-height: 1.5; }
-.download-platform-card .feature-icon { color: var(--chip-fg); background: var(--chip-bg); border: var(--chip-border); border-radius: var(--chip-radius); box-shadow: none; }
-.download-platform-card .btn { min-height: 44px; border-radius: 0; box-shadow: 3px 3px 0 #030405; }
-.download-platform-card .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #030405; }
-.download-platform-card .code-block { padding: 0.85rem 1rem; font-size: 0.8rem; border-radius: 0; border: 1px solid rgba(244, 237, 223, 0.2); box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.35); }
-.download-platform-card .btn-ghost { background: #161b22; }
-.download-requirement { color: var(--text-muted) !important; }
-
-.howto-page-header { max-width: 720px; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.howto-page-header h1 { margin: 0.65rem 0 0.85rem; }
-.howto-page-header > p { color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.7; }
-
-.howto-steps { display: flex; flex-direction: column; gap: 0.65rem; }
-
-.howto-step-card {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: clamp(1.1rem, 3vw, 1.75rem);
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  box-shadow: 3px 3px 0 #030405;
-  transition: border-color 120ms steps(2, end), box-shadow 120ms steps(2, end);
-}
-
-.howto-step-card:hover { border-color: rgba(255, 34, 34, 0.45); box-shadow: 5px 5px 0 #030405; }
-.howto-step-number { position: relative; z-index: 1; width: 46px; height: 46px; display: grid; flex: 0 0 46px; place-items: center; color: var(--text-muted); background: #10151c; border: 1px solid rgba(244, 237, 223, 0.22); box-shadow: 2px 2px 0 #030405; font-family: var(--font-display); font-size: 0.72rem; }
-.howto-step-copy { min-width: 0; padding-top: 0.1rem; }
-.howto-step-copy h3 { margin-bottom: 0.45rem; font-family: var(--font-display); font-size: clamp(0.95rem, 1.7vw, 1.1rem); line-height: 1.5; }
-.howto-step-copy p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
-.howto-cta { margin-top: 2rem; }
-.howto-download-button { min-height: 48px; padding: 0.9rem 2rem; border-radius: 0; box-shadow: 4px 4px 0 #030405; }
-.howto-download-button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #030405; }
-
-/* ── How-to tour: walks the steps, then spotlights the download button, in a loop ── */
-.howto-page {
-  --howto-step-ms: 2600ms;
-  --howto-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* The accent frame lives on its own layer so the tour can fade it smoothly
-   while the card's hover keeps its snappy pixel transition. */
-.howto-step-card::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border: 1px solid rgba(255, 34, 34, 0.5);
-  opacity: 0;
-  transition: opacity 500ms var(--howto-ease);
-  pointer-events: none;
-}
-
-.howto-step-card.is-current::after { opacity: 1; }
-
-.howto-step-number {
-  transition:
-    color 450ms var(--howto-ease),
-    background-color 450ms var(--howto-ease),
-    border-color 450ms var(--howto-ease),
-    box-shadow 450ms var(--howto-ease);
-}
-
-.howto-step-card.is-current .howto-step-number { color: #fff; background: var(--accent); border-color: #ff7777; box-shadow: 2px 2px 0 #650b10; }
-.howto-step-card.is-done .howto-step-number { color: #ff7777; border-color: rgba(255, 34, 34, 0.55); }
-
-.howto-step-copy { transition: opacity 600ms var(--howto-ease); }
-.howto-steps.is-running .howto-step-card:not(.is-current) .howto-step-copy { opacity: 0.55; }
-
-/* Doubles as the tour's clock: its animationend advances to the next step. */
-.howto-step-progress {
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  bottom: -1px;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  opacity: 0;
-  transition: opacity 450ms var(--howto-ease);
-  pointer-events: none;
-}
-
-.howto-steps.is-running .howto-step-card.is-current .howto-step-progress {
-  opacity: 1;
-  animation: howto-step-progress var(--howto-step-ms) linear both;
-}
-
-/* Reading a step pauses the tour. */
-.howto-steps:hover .howto-step-progress { animation-play-state: paused; }
-
-@keyframes howto-step-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-/* Spotlight: the button lifts, gets "pressed" into its shadow and the arrow drops, like a download starting. */
-.howto-cta.is-spotlit .howto-download-button {
-  animation: howto-cta-press var(--howto-step-ms) var(--howto-ease) both;
-}
-
-.howto-cta.is-spotlit .howto-download-button svg {
-  animation: howto-cta-arrow var(--howto-step-ms) var(--howto-ease) both;
-}
-
-@keyframes howto-cta-press {
-  0% { transform: translate(0, 0); box-shadow: 4px 4px 0 #030405; }
-  16%, 46% { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #650b10; }
-  54% { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #650b10; }
-  66%, 82% { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #650b10; }
-  100% { transform: translate(0, 0); box-shadow: 4px 4px 0 #030405; }
-}
-
-@keyframes howto-cta-arrow {
-  0%, 54% { transform: translateY(0); }
-  64% { transform: translateY(3px); }
-  74% { transform: translateY(-1px); }
-  82%, 100% { transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* The walkthrough itself is only color and opacity, so it keeps running; the button
-     drops its positional motion (lift, press, arrow) for a static ring-and-shadow highlight.
-     Same keyframe names, so the same animationend still closes the loop. */
-  .howto-cta.is-spotlit .howto-download-button { outline: 2px solid transparent; outline-offset: 3px; }
-
-  @keyframes howto-cta-press {
-    0%, 100% { box-shadow: 4px 4px 0 #030405; outline-color: transparent; }
-    16%, 82% { box-shadow: 4px 4px 0 #650b10; outline-color: rgba(255, 255, 255, 0.9); }
-  }
-
-  @keyframes howto-cta-arrow {
-    from, to { transform: none; }
-  }
-}
-
-.contact-page-header { max-width: 680px; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.contact-page-header h1 { margin: 0.65rem 0 0.85rem; }
-.contact-page-header > p { color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.7; }
-
-.contact-issue-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2.25rem;
-  padding: clamp(1.1rem, 3vw, 1.75rem);
-  color: var(--text);
-  background: #0b0f14;
-  border: 1px solid rgba(244, 237, 223, 0.18);
-  border-left: 3px solid var(--accent);
-  box-shadow: 4px 4px 0 #030405;
-  text-decoration: none;
-  transition: transform 120ms steps(2, end), border-color 120ms steps(2, end), box-shadow 120ms steps(2, end);
-}
-
-.contact-issue-card:hover { transform: translate(-2px, -2px); border-color: rgba(255, 34, 34, 0.55); box-shadow: 6px 6px 0 #030405; }
-.contact-issue-main { display: flex; align-items: center; gap: 1rem; min-width: 0; }
-.contact-issue-main > div:last-child { min-width: 0; }
-.contact-issue-icon,
-.contact-social-icon { width: 44px; height: 44px; display: grid; flex: 0 0 44px; place-items: center; color: var(--chip-fg); background: var(--chip-bg); border: var(--chip-border); border-radius: var(--chip-radius); transition: color 0.2s ease, background-color 0.2s ease; }
-.contact-issue-card:hover .contact-issue-icon,
-.contact-social-card:hover .contact-social-icon { color: #fff; background: var(--accent); }
-.contact-issue-main p:first-child { margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 0.9rem !important; }
-.contact-issue-main p:last-child { color: var(--text-muted); font-size: 0.78rem !important; overflow-wrap: anywhere; }
-.contact-issue-card > svg { flex: 0 0 auto; color: var(--text-muted) !important; }
-.contact-links-heading { margin-bottom: 0.9rem; color: var(--text-subtle); font-family: var(--font-display); font-size: 0.72rem; }
-
-.contact-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--border); }
-.contact-social-card { min-width: 0; min-height: 88px; display: flex; align-items: center; gap: 0.85rem; padding: 1rem; color: var(--text); background: #0b0f14; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); text-decoration: none; transition: background 120ms steps(2, end), box-shadow 120ms steps(2, end); }
-.contact-social-card:nth-child(2n) { border-right: 0; }
-.contact-social-card:nth-last-child(-n + 2) { border-bottom: 0; }
-.contact-social-card:hover { z-index: 1; background: #11171f; box-shadow: inset 3px 0 0 var(--accent); }
-.contact-social-icon { width: 40px; height: 40px; flex-basis: 40px; }
-.contact-social-copy { flex: 1; min-width: 0; }
-.contact-social-label { font-family: var(--font-display); font-size: 0.78rem; line-height: 1.5; }
-.contact-social-handle { overflow: hidden; color: var(--text-muted); font-size: 0.75rem; text-overflow: ellipsis; white-space: nowrap; }
-.contact-social-desc { flex: 0 0 auto; color: var(--text-subtle); font-size: 0.68rem; text-align: right; }
-
-/* On a phone or tablet the APK is the download that matters */
-@media (max-width: 1024px) and (pointer: coarse) {
-  .download-platform-card--android { order: -1; }
-}
-
-@media (max-width: 1024px) {
-  /* Stacked cards don't need shared rows: plain column, no macOS spacer */
-  .download-platform-grid { grid-template-columns: minmax(0, 1fr); }
-  .download-platform-card { display: flex; flex-direction: column; gap: 1.35rem; grid-row: auto; }
-  .download-platform-spacer { display: none; }
-}
-
-@media (max-width: 560px) {
-  .download-page,
-  .howto-page,
-  .contact-page { padding-top: 6.5rem; padding-bottom: 4rem; }
-  .howto-page-header, .contact-page-header { margin-bottom: 2rem; }
-  .howto-step-card { gap: 0.85rem; padding: 1rem; }
-  .howto-step-number { width: 40px; height: 40px; flex-basis: 40px; }
-  .contact-social-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-social-card,
-  .contact-social-card:nth-child(2n),
-  .contact-social-card:nth-last-child(-n + 2) { border-right: 0; border-bottom: 1px solid var(--border); }
-  .contact-social-card:last-child { border-bottom: 0; }
-  .contact-social-desc { display: none; }
 }
 
 /* The navbar sits over the red half of the hero, so its controls carry their own dark ground */

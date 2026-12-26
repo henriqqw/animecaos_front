@@ -79,11 +79,10 @@
   },
   "download": {
     "title": "Pick where you watch.",
-    "sub": "A complete installer with the player and components included.",
+    "lead": "The same AnimeCaos on your computer and your phone. Free, with no ads.",
     "btn": "Download for Windows",
-    "version": "Version",
+    "sub": "A complete installer with the player and components included.",
     "note": "No need to install Python, MPV or FFmpeg. The installer has everything.",
-    "includes_title": "What's included",
     "includes": [
       "Integrated MPV player",
       "Anime and manga downloads",
@@ -91,25 +90,15 @@
       "Discord Rich Presence",
       "Search across 3+ Brazilian sources"
     ],
-    "linux_title": "AnimeCaos for Linux",
     "linux_sub": "An AppImage for x86_64 distributions.",
-    "linux_btn": "Download for Linux",
-    "linux_run_label": "Run",
     "linux_note": "Make the AppImage executable before opening it.",
-    "mac_title": "AnimeCaos for macOS",
     "mac_sub": "There's no official macOS build for version 3 yet.",
     "mac_status": "No official build",
-    "mac_body": "Today AnimeCaos ships for Windows x64, Linux x86_64 and Android. The old Python instructions belonged to the previous version, which lives in Legacy/ and isn't maintained.",
     "mac_note": "Follow the GitHub releases to know when macOS support lands.",
     "mac_btn": "See releases",
-    "lead": "The same AnimeCaos on your computer and your phone. Free, with no ads.",
-    "win_title": "AnimeCaos for Windows",
-    "android_badge": "New",
-    "android_title": "AnimeCaos for Android",
     "android_sub": "The whole app on your phone, with a native player and your offline downloads.",
     "android_os": "Android 8 or later",
     "android_btn": "Download APK for Android",
-    "android_steps_title": "How to install",
     "android_steps": [
       "Open this page on your phone and download the APK.",
       "Tap the file and allow installs from this source.",
@@ -118,7 +107,15 @@
     "android_note": "The APK is distributed here and on GitHub, not on the Play Store. That's why Android asks for your permission on the first install.",
     "github_btn": "View on GitHub",
     "copy": "Copy",
-    "copied": "Copied!"
+    "copied": "Copied!",
+    "also": "{version}, also for Android and Linux",
+    "also_touch": "{version}, also for Windows and Linux",
+    "all_title": "All versions",
+    "get": "Download",
+    "get_apk": "Download APK",
+    "android_how": "How to install on Android",
+    "linux_how": "How to open it on Linux",
+    "includes_title": "What's included"
   },
   "about": {
     "title": "The anime rental store that fits in your pocket.",
@@ -198,33 +195,31 @@
     "sub": "Four steps, on your computer or your phone.",
     "steps": [
       {
-        "num": "01",
         "title": "Download AnimeCaos",
         "desc": "On Windows, run the installer. On Linux, make the AppImage executable. On Android, download the APK and allow installs from this source."
       },
       {
-        "num": "02",
         "title": "Search for an anime",
         "desc": "Type the name in the search box. The app checks the available sources and puts the results together."
       },
       {
-        "num": "03",
         "title": "Select the episode",
         "desc": "Choose the season, the episode and dubbed or subbed. Connect AniList or MyAnimeList if you want your progress saved there."
       },
       {
-        "num": "04",
         "title": "Watch or download",
         "desc": "Tap Watch to open the player, or Download to watch later without internet."
       }
     ],
-    "cta": "Download AnimeCaos"
+    "cta": "Download AnimeCaos",
+    "greeting": "First time here? Pick a step and I'll show you how it's done.",
+    "steps_label": "Steps"
   },
   "contact": {
     "title": "Get in touch",
     "sub": "Bug? Suggestion? Want to contribute? Come along.",
     "issue": "Open an Issue on GitHub",
-    "links_title": "Links",
+    "links_title": "Where to find us",
     "socials": {
       "github": "Code and projects",
       "x": "News and posts",
