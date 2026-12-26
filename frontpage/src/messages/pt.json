@@ -10,22 +10,12 @@
     "menu": "Menu"
   },
   "hero": {
-    "badge": "Open Source",
     "headline1": "AnimeCaos",
     "headline2": "Streaming de Anime",
-    "headline3": "",
     "sub": "Encontre, assista e baixe animes no computador e, agora, também no Android. Leia mangás e leve sua lista do AniList e do MyAnimeList junto.",
     "cta_download": "Baixar AnimeCaos",
     "cta_github": "Ver no GitHub",
-    "cta_version": "Última versão",
-    "new_android": "Novo: AnimeCaos para Android",
-    "terminal": [
-      "-> Pesquisando: attack on titan",
-      "✓ Fontes verificadas",
-      "✓ Capa AniList carregada",
-      "✓ Dublado e legendado",
-      "-> Reproduzindo EP 01..."
-    ]
+    "platforms": "Windows, Linux e Android · {version}"
   },
   "features": {
     "title": "Tudo que você precisa. Nada que você não precisa.",
@@ -80,15 +70,20 @@
     }
   },
   "stats": {
-    "sources": "Fontes BR",
+    "sources": "Fontes brasileiras",
     "sources_val": "3+",
-    "zero_ads": "Zero Anúncios",
+    "zero_ads": "Anúncios",
     "zero_ads_val": "0",
     "open_source": "Open Source",
     "open_source_val": "100%",
     "downloads": "Downloads",
     "platforms": "Plataformas",
-    "platforms_val": "3"
+    "platforms_val": "3",
+    "title": "Confere a conta.",
+    "sub": "Baixe, assista e não pague nada por isso.",
+    "receipt_note": "Windows, Linux e Android",
+    "total": "Total",
+    "total_val": "Grátis"
   },
   "download": {
     "title": "Escolha onde assistir.",
@@ -323,8 +318,7 @@
   },
   "window": {
     "minimize": "Minimizar janela",
-    "close": "Fechar janela",
-    "reopen": "Reabrir janela"
+    "close": "Fechar janela"
   },
   "ask": {
     "title": "Pergunta que eu respondo.",

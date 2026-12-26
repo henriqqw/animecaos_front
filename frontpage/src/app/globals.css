@@ -162,13 +162,6 @@ h6 {
   letter-spacing: 0.01em;
 }
 
-.heading-xl {
-  font-size: clamp(3rem, 8vw, 7rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: 0.015em;
-}
-
 .heading-lg {
   font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 700;
@@ -199,17 +192,6 @@ h6 {
   display: block;
   width: 112px;
   height: auto;
-}
-
-.hero-variable-line {
-  display: inline-block;
-  white-space: nowrap;
-  letter-spacing: 0.015em;
-}
-
-/* Solid fill on purpose: it also covers the fixed .grid-bg behind the hero */
-.hero-section {
-  background-color: var(--bg);
 }
 
 .pixel-window {
@@ -302,88 +284,12 @@ h6 {
   border-color: #4c4c4c #fff #fff #4c4c4c;
 }
 
-.pixel-window .code-block {
-  margin: 0;
-  padding: 0.85rem 1.1rem;
-  background: #050607;
-  border: 2px solid;
-  border-color: #3d3d3d #f2f2f2 #f2f2f2 #3d3d3d;
-  border-radius: 0;
-  font-family: var(--font);
-}
 
 .pixel-window__minimized-body {
   height: 18px;
   background: #a9a9a9;
   border: 2px solid;
   border-color: #555 #f1f1f1 #f1f1f1 #555;
-}
-
-@media (max-height: 880px) and (min-width: 769px) {
-  .hero-section {
-    --hero-padding-top: 2rem;
-    --hero-padding-bottom: 1rem;
-  }
-
-  .hero-content {
-    --hero-content-gap: 0.7rem;
-    --hero-sub-max-width: 760px;
-    --hero-window-max-width: 620px;
-    --hero-window-margin-top: 0;
-  }
-
-  .hero-content .heading-xl {
-    font-size: clamp(2.5rem, 5.2vw, 4.3rem);
-  }
-
-  .hero-content > p {
-    font-size: 1rem !important;
-    line-height: 1.42 !important;
-  }
-
-  .hero-content .btn {
-    padding: 0.65rem 1.3rem !important;
-    font-size: 0.9rem !important;
-  }
-
-  .pixel-window .code-block {
-    padding: 0.55rem 0.8rem;
-    line-height: 1.35;
-  }
-
-  .pixel-window .code-block > div {
-    min-height: 1.4em !important;
-  }
-}
-
-@media (max-height: 700px) and (min-width: 769px) {
-  .hero-section {
-    --hero-padding-top: 3rem;
-    --hero-padding-bottom: 1.25rem;
-  }
-
-  .hero-content {
-    --hero-content-gap: 0.8rem;
-    --hero-sub-max-width: 720px;
-    --hero-window-max-width: 620px;
-  }
-
-  .hero-content .heading-xl {
-    font-size: clamp(2.4rem, 5.5vw, 4.6rem);
-  }
-
-  .pixel-window .code-block {
-    padding: 0.6rem 0.9rem;
-    line-height: 1.45;
-  }
-}
-
-.hero-variable-line-main {
-  color: #f4eddf;
-}
-
-.hero-variable-line-accent {
-  color: #FF2222;
 }
 
 .footer-nav-link {
@@ -837,13 +743,6 @@ h6 {
 /* :where keeps this at zero specificity, so each placement sets its own width */
 :where(.mascot) { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }
 
-.hero-news { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 38px; padding: 0.3rem 0.9rem; color: var(--text); background: #12161c; border: 1px solid rgba(255, 34, 34, 0.55); box-shadow: 3px 3px 0 #650b10; font-size: 0.85rem; text-decoration: none; }
-.hero-news:hover { background: #e01717; }
-/* Her cut-out ends in a straight line, so she looks out from behind the window */
-.hero-window { position: relative; padding-top: 74px; }
-.hero-mascot { position: absolute; right: clamp(0.75rem, 5vw, 3.5rem); top: -46px; width: 140px; }
-.hero-window .pixel-window { position: relative; }
-
 .howto-stage { position: relative; }
 .howto-mascot { position: absolute; right: 2.5rem; bottom: 100%; width: 180px; }
 .about-build-window { position: relative; }
@@ -864,8 +763,6 @@ h6 {
 .not-found-actions { margin-top: 0.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 
 @media (max-width: 768px) {
-  .hero-window { padding-top: 62px; }
-  .hero-mascot { width: 104px; top: -24px; right: 0.75rem; }
   .howto-mascot { width: 104px; right: 0.25rem; }
   .howto-page-header > p { padding-right: 116px; min-height: 5.2em; }
   .contact-mascot { width: 84px; flex-basis: 84px; }
@@ -966,22 +863,6 @@ h6 {
     padding: 5rem 0;
   }
 
-  .hero-section {
-    --hero-padding-top: 4rem;
-    --hero-padding-bottom: 1.5rem;
-  }
-
-  .hero-content {
-    --hero-content-gap: 0.85rem;
-    --hero-sub-max-width: 100%;
-    --hero-window-max-width: 100%;
-    --hero-window-margin-top: 0;
-  }
-
-  .hero-content .heading-xl {
-    font-size: clamp(2rem, 8vw, 3.2rem);
-  }
-
   .pixel-window {
     padding: 4px;
   }
@@ -994,38 +875,12 @@ h6 {
     font-size: 0.72rem;
   }
 
-  .pixel-window .code-block {
-    padding: 0.7rem 0.75rem;
-    font-size: clamp(0.68rem, 2.7vw, 0.85rem);
-    line-height: 1.5;
-  }
-
-  .hero-variable-line {
-    white-space: normal;
-    text-wrap: balance;
-  }
-
   .hide-mobile {
     display: none !important;
   }
 
   .mobile-menu-btn {
     display: flex;
-  }
-}
-
-@media (max-width: 768px) and (max-height: 720px) {
-  .hero-section {
-    --hero-padding-top: 4rem;
-    --hero-padding-bottom: 1.5rem;
-  }
-
-  .hero-content {
-    --hero-content-gap: 0.9rem;
-  }
-
-  .hero-content .heading-xl {
-    font-size: clamp(2rem, 8vw, 3.2rem);
   }
 }
 
@@ -1626,4 +1481,73 @@ h6 {
   .contact-social-card:nth-last-child(-n + 2) { border-right: 0; border-bottom: 1px solid var(--border); }
   .contact-social-card:last-child { border-bottom: 0; }
   .contact-social-desc { display: none; }
+}
+
+/* The navbar sits over the red half of the hero, so its controls carry their own dark ground */
+.nav-solid { background: #0d1117; }
+.nav-solid.btn:hover { background: #1b212a; }
+.nav-download { box-shadow: 0 0 0 3px #0d1117; }
+
+/* ─── Hero ────────────────────────────────────────────────────────── */
+/* Opaque on purpose: it also covers the fixed .grid-bg behind it */
+.hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; background: var(--bg); }
+.hero::before { content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 47%; background: #e01717 radial-gradient(#b80f15 2.5px, transparent 2.7px) 0 0 / 12px 12px; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+.hero-inner { display: flex; align-items: center; min-height: clamp(620px, 100svh, 900px); padding-top: 6rem; padding-bottom: 3rem; }
+.hero-copy { position: relative; z-index: 1; width: 47%; display: grid; justify-items: start; gap: 1.5rem; }
+.hero-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.3rem, 7.4vw, 6rem); line-height: 0.95; color: var(--text); }
+.hero-title span { display: block; margin-top: 0.9rem; font-size: 0.52em; line-height: 1.1; color: var(--accent); }
+.hero-sub { max-width: 540px; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.6; color: var(--text); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-actions .btn { min-height: 56px; border-radius: 0; font-size: 1.2rem; }
+.hero-actions .btn-primary { background: #d11414; box-shadow: 5px 5px 0 #000; }
+.hero-actions .btn-primary:hover { background: #a80d14; }
+.hero-actions .btn-ghost { background: #0b0d11; border: 3px solid var(--text); backdrop-filter: none; }
+.hero-actions .btn-ghost:hover { background: var(--text); color: #0b0d11; }
+.hero-platforms { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.95rem; color: var(--text); text-decoration: none; }
+.hero-platforms:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Bounded by both axes, so she never reaches the copy or the navbar */
+.hero-mascot { position: absolute; bottom: 0; right: max(-20px, calc(50vw - 780px)); width: min(60vw, 96svh, 860px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mascot { animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes hero-rise { from { transform: translateY(14%); } }
+}
+
+@media (max-width: 768px) {
+  .hero::before { top: auto; width: 100%; height: calc(min(100vw - 3rem, 380px) * 0.869); clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%); }
+  .hero-inner { display: block; min-height: 0; padding-top: 7rem; padding-bottom: 0; }
+  .hero-copy { width: auto; gap: 1.1rem; }
+  .hero-actions { width: 100%; flex-direction: column; }
+  .hero-actions .btn { justify-content: center; }
+  .hero-mascot { position: relative; right: auto; width: min(100%, 380px); margin: 0.5rem auto 0; }
+}
+
+/* ─── Bill (numbers as a receipt) ─────────────────────────────────── */
+.bill { position: relative; z-index: 1; overflow: hidden; padding: 5rem 0; background: #650b10; }
+.bill-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 3.5rem; align-items: center; }
+.bill-copy h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.1; color: #fff; text-shadow: 5px 5px 0 #30050a; text-wrap: balance; }
+.bill-copy p { max-width: 440px; margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.6; color: var(--text); text-wrap: balance; }
+.bill-paper {
+  padding: 2.75rem 2.1rem 3rem; color: #0b0d11; background: #f4eddf; transform: rotate(2deg);
+  /* Clear outer pixel row: without it the rotated mask leaves a hairline */
+  border-block: 1px solid transparent; background-clip: padding-box;
+  /* Torn edges: a row of triangles along the top and another along the bottom */
+  --teeth: #0000, #000 1deg 89deg, #0000 90deg;
+  mask: conic-gradient(from 135deg at top, var(--teeth)) top / 24px 51% repeat-x, conic-gradient(from -45deg at bottom, var(--teeth)) bottom / 24px 51% repeat-x;
+}
+.bill-shop { font-family: var(--font-display); font-size: 2.4rem; line-height: 1.1; text-align: center; }
+.bill-note { margin: 0.25rem 0 1.1rem; font-size: 0.95rem; text-align: center; }
+.bill-paper dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-top: 2px dashed #0b0d11; font-size: 1.1rem; }
+.bill-paper dd { font-family: var(--font-display); font-size: 2.35rem; line-height: 1; }
+.bill-paper dl > .bill-total { padding: 1rem 0 0; border-top: 5px solid #0b0d11; font-family: var(--font-display); font-size: 2.1rem; }
+.bill-paper .bill-total dd { font-size: 3.3rem; color: #c01016; }
+
+@media (max-width: 768px) {
+  .bill { padding: 3.5rem 0; }
+  .bill-inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .bill-copy { text-align: center; }
+  .bill-copy p { margin: 0.75rem auto 0; font-size: 1rem; }
+  .bill-paper { padding: 2.25rem 1.35rem 2.5rem; transform: none; }
+  .bill-paper dl > div { font-size: 1rem; }
+  .bill-paper .bill-total dd { font-size: 2.8rem; }
 }

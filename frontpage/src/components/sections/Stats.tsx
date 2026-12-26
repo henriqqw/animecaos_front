@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { usePrefersReducedMotion } from "@/lib/device";
 import { useTotalDownloads } from "@/lib/release/context";
 
 type CountParts = {
@@ -25,9 +26,10 @@ function CountUp({ end, prefix = "", suffix = "" }: { end: number | null; prefix
     const [count, setCount] = useState(0);
     const ref = useRef<HTMLSpanElement>(null);
     const inView = useInView(ref, { once: true });
+    const reducedMotion = usePrefersReducedMotion();
 
     useEffect(() => {
-        if (!inView || end === null) return;
+        if (!inView || end === null || reducedMotion) return;
         if (end <= 0) return;
 
         const duration = 2100;
@@ -45,13 +47,13 @@ function CountUp({ end, prefix = "", suffix = "" }: { end: number | null; prefix
 
         frame = requestAnimationFrame(animate);
         return () => cancelAnimationFrame(frame);
-    }, [inView, end]);
+    }, [inView, end, reducedMotion]);
 
     if (end === null) {
         return <span ref={ref} style={{ opacity: 0.3 }}>—</span>;
     }
 
-    return <span ref={ref}>{prefix}{count}{suffix}</span>;
+    return <span ref={ref}>{prefix}{reducedMotion ? end : count}{suffix}</span>;
 }
 
 export default function Stats() {
@@ -66,81 +68,35 @@ export default function Stats() {
     ];
 
     return (
-        <section style={{ position: "relative", zIndex: 1, padding: "4rem 0" }}>
-            <div className="container">
-                <div className="divider" style={{ marginBottom: "3rem" }} />
-                <div
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-                        gap: "2rem",
-                    }}
-                >
-                    {items.map((item, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.1, duration: 0.5 }}
-                            style={{ textAlign: "center" }}
-                        >
-                            <div
-                                style={{
-                                    fontFamily: "var(--font-display)",
-                                    fontSize: "clamp(2.5rem, 5vw, 3.5rem)",
-                                    fontWeight: 900,
-                                    letterSpacing: "-0.04em",
-                                    color: "var(--text)",
-                                    lineHeight: 1,
-                                    marginBottom: "0.4rem",
-                                }}
-                            >
-                                {(() => {
-                                    const parsed = parseCountValue(item.value);
-                                    if (!parsed) return item.value;
-                                    return (
-                                        <CountUp
-                                            end={parsed.end}
-                                            prefix={parsed.prefix}
-                                            suffix={parsed.suffix}
-                                        />
-                                    );
-                                })()}
-                            </div>
-                            <p style={{ fontFamily: "var(--font-display)", fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 500 }}>
-                                {item.label}
-                            </p>
-                        </motion.div>
-                    ))}
-
-                    {/* Downloads stat — live from GitHub releases */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: items.length * 0.1, duration: 0.5 }}
-                        style={{ textAlign: "center" }}
-                    >
-                        <div
-                            style={{
-                                fontFamily: "var(--font-display)",
-                                fontSize: "clamp(2.5rem, 5vw, 3.5rem)",
-                                fontWeight: 900,
-                                letterSpacing: "-0.04em",
-                                color: "var(--text)",
-                                lineHeight: 1,
-                                marginBottom: "0.4rem",
-                            }}
-                        >
-                            <CountUp end={downloads} suffix="+" />
-                        </div>
-                        <p style={{ fontFamily: "var(--font-display)", fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 500 }}>
-                            {t("downloads")}
-                        </p>
-                    </motion.div>
+        <section className="bill">
+            <div className="container bill-inner">
+                <div className="bill-copy">
+                    <h2>{t("title")}</h2>
+                    <p>{t("sub")}</p>
                 </div>
-                <div className="divider" style={{ marginTop: "3rem" }} />
+                <div className="bill-paper">
+                    <p className="bill-shop">AnimeCaos</p>
+                    <p className="bill-note">{t("receipt_note")}</p>
+                    <dl>
+                        {items.map(({ label, value }) => {
+                            const parsed = parseCountValue(value);
+                            return (
+                                <div key={label}>
+                                    <dt>{label}</dt>
+                                    <dd>{parsed ? <CountUp {...parsed} /> : value}</dd>
+                                </div>
+                            );
+                        })}
+                        <div>
+                            <dt>{t("downloads")}</dt>
+                            <dd><CountUp end={downloads} suffix="+" /></dd>
+                        </div>
+                        <div className="bill-total">
+                            <dt>{t("total")}</dt>
+                            <dd>{t("total_val")}</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
         </section>
     );

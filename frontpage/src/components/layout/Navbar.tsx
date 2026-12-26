@@ -121,7 +121,7 @@ export default function Navbar({ locale }: NavbarProps) {
                     >
                         {/* Bubble pill */}
                         <div
-                            className="glass"
+                            className="glass nav-solid"
                             style={{
                                 display: "flex",
                                 alignItems: "center",
@@ -161,6 +161,7 @@ export default function Navbar({ locale }: NavbarProps) {
                         {/* Locale toggle */}
                         <Link
                             href={otherPath}
+                            className="nav-solid"
                             style={{
                                 padding: "0.35rem 0.75rem",
                                 borderRadius: "100px",
@@ -169,8 +170,6 @@ export default function Navbar({ locale }: NavbarProps) {
                                 color: "var(--text-muted)",
                                 textDecoration: "none",
                                 border: "1px solid var(--border)",
-                                background: "var(--surface)",
-                                backdropFilter: "blur(10px)",
                                 transition: "all 0.2s ease",
                                 textTransform: "uppercase",
                                 letterSpacing: "0.05em",
@@ -183,7 +182,7 @@ export default function Navbar({ locale }: NavbarProps) {
                             href={GITHUB}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-ghost nav-github"
+                            className="btn btn-ghost nav-github nav-solid"
                             style={{ padding: "0.45rem 0.9rem", fontSize: "1rem" }}
                         >
                             <Github size={15} />
@@ -194,7 +193,7 @@ export default function Navbar({ locale }: NavbarProps) {
                             href={downloadPath}
                             id="nav-download-btn"
                             data-umami-event="navbar_download_page"
-                            className="btn btn-primary"
+                            className="btn btn-primary nav-download"
                             style={{ padding: "0.45rem 0.9rem", fontSize: "1rem" }}
                         >
                             <Download size={15} />

@@ -10,22 +10,12 @@
     "menu": "Menu"
   },
   "hero": {
-    "badge": "Open Source",
     "headline1": "AnimeCaos",
     "headline2": "Anime Streaming",
-    "headline3": "",
     "sub": "Find, watch and download anime on your computer and now on Android too. Read manga and bring your AniList and MyAnimeList lists along.",
     "cta_download": "Download AnimeCaos",
     "cta_github": "View on GitHub",
-    "cta_version": "Latest release",
-    "new_android": "New: AnimeCaos for Android",
-    "terminal": [
-      "-> Searching: attack on titan",
-      "✓ Sources checked",
-      "✓ AniList cover loaded",
-      "✓ Dubbed and subbed",
-      "-> Playing EP 01..."
-    ]
+    "platforms": "Windows, Linux and Android · {version}"
   },
   "features": {
     "title": "Everything you need. Nothing you don't.",
@@ -80,15 +70,20 @@
     }
   },
   "stats": {
-    "sources": "BR Sources",
+    "sources": "Brazilian sources",
     "sources_val": "3+",
-    "zero_ads": "Zero Ads",
+    "zero_ads": "Ads",
     "zero_ads_val": "0",
     "open_source": "Open Source",
     "open_source_val": "100%",
     "downloads": "Downloads",
     "platforms": "Platforms",
-    "platforms_val": "3"
+    "platforms_val": "3",
+    "title": "Check the bill.",
+    "sub": "Download it, watch, and don't pay a thing.",
+    "receipt_note": "Windows, Linux and Android",
+    "total": "Total",
+    "total_val": "Free"
   },
   "download": {
     "title": "Pick where you watch.",
@@ -323,8 +318,7 @@
   },
   "window": {
     "minimize": "Minimize window",
-    "close": "Close window",
-    "reopen": "Reopen window"
+    "close": "Close window"
   },
   "ask": {
     "title": "Ask me anything.",
