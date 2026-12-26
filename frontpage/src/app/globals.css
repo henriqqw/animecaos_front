@@ -850,7 +850,11 @@ h6 {
 .about-mascot { width: min(230px, 62%); margin: 0 auto -6px; }
 .about-open-mascot { width: 104px; flex: 0 0 104px; }
 .contact-mascot { width: 104px; flex: 0 0 104px; margin: -0.5rem 0; }
-.social-mascot { width: 130px; margin: -1rem auto -6px; }
+.social-mascot { width: 190px; margin: 0 auto -5px; }
+/* Two columns: sit on the first card instead of over the gap between them */
+@media (min-width: 769px) {
+  .social-mascot { margin-left: calc(25% - 95px); }
+}
 .download-mac-mascot { width: 130px; margin: 1.5rem auto 0; }
 
 .not-found { position: relative; z-index: 1; min-height: 100dvh; padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.85rem; text-align: center; color: var(--text); }

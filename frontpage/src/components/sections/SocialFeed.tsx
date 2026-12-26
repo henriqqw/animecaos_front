@@ -274,7 +274,7 @@ export default function SocialFeed() {
                     </p>
                 </div>
 
-                <Mascot name="kiss" size={150} className="social-mascot" />
+                <Mascot name="wink" size={190} className="social-mascot" />
                 <div className="social-grid" style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
                     <div className="pixel-social-card" style={{ padding: "1.25rem", height: CARD_H, display: "flex", flexDirection: "column" }}>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem", flexShrink: 0 }}>
