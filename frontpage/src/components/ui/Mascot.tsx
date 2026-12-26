@@ -3,7 +3,7 @@ import Image from "next/image";
 /** Intrinsic sizes of the files in public/mascot (trimmed to the artwork). */
 const MASCOTS = {
     bug: [635, 640],
-    curious: [634, 640],
+    wondering: [634, 640],
     heart: [640, 638],
     kiss: [596, 640],
     phone: [627, 640],

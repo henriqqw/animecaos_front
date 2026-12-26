@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { BrandIcon, type BrandName } from "@/components/ui/BrandIcons";
-import Mascot from "@/components/ui/Mascot";
 import PixelWindow from "@/components/ui/PixelWindow";
 
 const WINDOWS = ["hub", "player", "download", "install", "accounts", "next"] as const;
@@ -83,7 +82,6 @@ export default function Features() {
                             </motion.article>
                         );
                     })}
-                    <Mascot name="startup" size={200} className="desk-mascot" />
                 </div>
             </div>
         </section>

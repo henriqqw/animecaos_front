@@ -1,254 +1,145 @@
-/* About page: a rental store. TV on its cabinet, tapes on the shelf below, then the counter. */
-.store {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='4' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .16  0 0 0 0 .05  0 .5 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --crepe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42 .035' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .19  0 0 0 0 .05  0 .85 0 0 -.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --marker: var(--font-marker), cursive;
-  position: relative;
-  z-index: 1;
-  color: #f4eddf;
-}
-.store h1, .store h2, .store h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; text-wrap: balance; }
-.store h2 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
-.store-copy { display: grid; gap: 1.5rem; }
-.store-copy h1 { font-size: clamp(2.5rem, 5.2vw, 4.4rem); color: #fff; }
-.store-copy p { max-width: 50ch; font-size: 1.1rem; line-height: 1.65; }
-.store .btn-ghost { background: #0b0d11; border: 0; backdrop-filter: none; }
-.store .btn-ghost:hover { background: #1a1d23; }
+/* About: AnimeCaos as a boxed game. Front cover, back cover, open case, spines on a shelf. */
+.box { position: relative; z-index: 1; --ink: #0b0d11; --paper: #f4eddf; --dots: radial-gradient(rgba(0, 0, 0, 0.2) 2px, transparent 2.3px) 0 0 / 12px 12px; --plastic: linear-gradient(135deg, #34373d, #17191c 22%, #0f1113 78%, #24262b); }
+.box h1, .box h2, .box h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+.box section > .container > h2, .box-heading h2, .box-copy h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.1; }
+.box-copy { display: grid; justify-items: start; gap: 1.5rem; }
+.box-copy p { max-width: 54ch; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.65; }
 
-/* ─── TV against the wall ─── */
-.store-front {
-  padding-top: 8.5rem;
-  background:
-    radial-gradient(52rem 34rem at 76% 62%, rgba(224, 34, 28, 0.42), transparent 70%),
-    linear-gradient(#1c0306, #3a060b);
-}
-.store-front-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 3rem; align-items: end; }
-.store-front .store-copy { align-self: center; padding-bottom: 3.5rem; }
-.tv { display: block; width: 100%; height: auto; }
-.tv-tracking { animation: tv-tracking 7s linear infinite; }
-.tv-clock { animation: tv-clock 1.6s steps(1) infinite; }
-@keyframes tv-tracking { to { transform: translateY(380px); } }
-@keyframes tv-clock { 50% { opacity: 0.12; } }
+/* ─── The disc, printed in the brand red ──────────────────────────── */
+.disc { container-type: inline-size; position: relative; aspect-ratio: 1; border-radius: 50%; color: #fff; background: conic-gradient(from 20deg, rgba(255, 255, 255, 0.34), transparent 12% 24%, rgba(255, 255, 255, 0.16) 32%, transparent 42% 56%, rgba(255, 255, 255, 0.3) 64%, transparent 74% 88%, rgba(255, 255, 255, 0.34)), var(--dots), #c51217; box-shadow: inset 0 0 0 1.5cqw #d9dce1, inset 0 0 0 2cqw #7d8188, 0 14px 26px rgba(0, 0, 0, 0.5); }
+.disc img { position: absolute; top: 11%; left: 27%; width: 46%; height: auto; }
+.disc span { position: absolute; bottom: 15%; left: 0; width: 100%; font-family: var(--font-display); font-size: clamp(1rem, 9cqw, 2.1rem); line-height: 1; text-align: center; }
+.disc i { position: absolute; inset: 39%; border-radius: 50%; background: radial-gradient(circle, var(--hole, #0b0d11) 0 33%, #eceef1 34% 40%, #a7abb2 41% 66%, #e4e6ea 67% 70%, rgba(255, 255, 255, 0.35) 71%); }
 
-/* A plank seen from the front: worn top edge, face with grain, dark underside */
-.store-top {
-  position: relative;
-  height: 44px;
-  background: linear-gradient(#b57a4c 0 3px, #8a5530 3px 10px, transparent 10px), var(--grain), linear-gradient(#6b3d20, #55301a);
-  box-shadow: 0 1px 0 #1d0f07, 0 18px 26px rgba(0, 0, 0, 0.55);
-  z-index: 1;
+/* ─── Front cover ─────────────────────────────────────────────────── */
+.box-front { overflow: hidden; background: radial-gradient(46rem 40rem at 74% 52%, #7d1118, transparent 72%), var(--bg); }
+.box-front-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 3rem; align-items: center; padding-top: 8.5rem; padding-bottom: 5.5rem; }
+.box-front h1 { font-size: clamp(2.8rem, 5.6vw, 4.6rem); line-height: 1.1; color: #fff; }
+.game { position: relative; padding-right: 26%; }
+.game > .disc { position: absolute; right: 0; top: 50%; width: 70%; translate: 0 -50%; --hole: #5d0d12; }
+.game-case { position: relative; padding: 2.2% 2.2% 2.2% 6.5%; border-radius: 6px 12px 12px 6px; background: linear-gradient(90deg, #000 0, #3b3e45 1.2%, #17191c 3.6%, #050506 5%, transparent 5.4%), var(--plastic); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 30px 50px rgba(0, 0, 0, 0.6); }
+.game-cover { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; aspect-ratio: 129 / 183; overflow: hidden; border-radius: 3px; background: var(--ink); }
+/* The clear sleeve over the print */
+.game-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 26%, transparent 26.3% 64%, rgba(255, 255, 255, 0.07) 64.3% 78%, transparent 78.3%); }
+.game-band, .game-foot { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; font-family: var(--font-display); font-size: 1.35rem; line-height: 1; color: #fff; }
+.game-art { position: relative; overflow: hidden; background: var(--dots), linear-gradient(#e01717, #a90d12); }
+.game-logo { position: absolute; top: 5%; left: 14%; z-index: 1; width: 72%; height: auto; filter: drop-shadow(0 4px 0 #650b10); }
+.game-art .mascot { position: absolute; left: -9%; bottom: -6%; width: 118%; max-width: none; }
+.game-foot { color: var(--ink); background: var(--paper); }
+.game-foot .brand-row { display: flex; gap: 0.8rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .game > .disc { animation: disc-out 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes disc-out { from { transform: translateX(-34%) rotate(-70deg); } }
 }
 
-/* ─── Tapes in the cabinet ─── */
-.store-shelf { padding-top: 4.5rem; background: linear-gradient(rgba(0, 0, 0, 0.6), transparent 9rem), var(--grain), #24140c; }
-.store-shelf h2 { color: #fff; margin-bottom: 2.75rem; }
-.tapes { margin: 0; padding: 0; list-style: none; }
-.tapes li { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 2.75rem; align-items: center; }
-.tape-note h3 { font-size: 1.35rem; color: #fff; }
-.tape-note h3 span { margin-left: 0.6rem; color: #d9a77e; }
-.tape-note p { margin-top: 0.15rem; font-size: 0.95rem; line-height: 1.45; }
+/* ─── Back cover: what the app does ───────────────────────────────── */
+.box-back { padding: 5.5rem 0; background: radial-gradient(#7d1118 1.5px, transparent 1.6px) 0 0 / 8px 8px, #650b10; }
+.box-back h2 { color: #fff; }
+.back-case { margin-top: 2.25rem; padding: 14px; border-radius: 14px; background: var(--plastic); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 26px 40px rgba(0, 0, 0, 0.45); }
+.back-sheet { border-radius: 4px; color: var(--ink); background: var(--paper); }
+.back-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 2.5rem; padding: 2.5rem; list-style: none; }
+.back-shot { display: flex; align-items: center; justify-content: space-evenly; aspect-ratio: 3 / 2; overflow: hidden; border: 4px solid var(--ink); background: #141414; }
+/* Phone screenshots, cropped to the title and its main button */
+.back-shot > img[src*="screenshots"], .back-shot > img[srcset*="screenshots"] { width: 100%; height: 100%; object-fit: cover; object-position: 50% 21.4%; }
+.back-shot--integrations { background: #fff; }
+.back-shot--distribution { color: #fff; background: var(--dots), #d11414; }
+.back-features h3 { margin: 1.1rem 0 0.4rem; font-size: 2.1rem; line-height: 1.15; }
+.back-features p { max-width: 56ch; font-size: 1.05rem; line-height: 1.6; }
+.back-foot { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.5rem 2.5rem; border-top: 4px solid var(--ink); }
+.back-foot dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+.back-foot dt { font-size: 0.95rem; }
+.back-foot dd { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.2; }
+.back-code { flex: none; padding: 0.6rem 0.8rem 0.4rem; font-size: 0.85rem; text-align: center; background: #fff; }
+.back-code i { display: block; width: 170px; height: 48px; margin-bottom: 0.25rem; background: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 5px, #000 5px 9px, transparent 9px 11px, #000 11px 12px, transparent 12px 16px, #000 16px 19px, transparent 19px 21px); }
 
-/* The spine of a VHS, close to its real 7:1 proportion. Sizes follow its width. */
-.tape {
-  container-type: inline-size;
-  position: relative;
-  aspect-ratio: 7 / 1;
-  border-radius: 3px;
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0 2px, rgba(255, 255, 255, 0.07) 2px 3px, transparent 3px 6px) 1.2% 50% / 6% 74% no-repeat,
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0 2px, rgba(255, 255, 255, 0.07) 2px 3px, transparent 3px 6px) 98.8% 50% / 6% 74% no-repeat,
-    linear-gradient(#54565b 0 1px, #2b2d30 2px, #1c1d20 30%, #141517 82%, #050506);
-  box-shadow: 0 2px 0 #000;
-}
-.tape-sticker {
-  position: absolute;
-  inset: 13% 9%;
-  border-radius: 2px;
-  background: var(--paper), linear-gradient(90deg, var(--stripe, #b51216) 0 5%, transparent 5%), repeating-linear-gradient(transparent 0 30%, rgba(30, 40, 90, 0.22) 30% 32%), #e4dcc6;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
-}
-/* Drop shadow on the parent: clip-path would cut the strip's own */
-.tape-strip { position: absolute; top: 14%; left: 13%; width: 61%; height: 70%; rotate: var(--tilt, -0.8deg); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5)); }
-.tape-strip--small { left: auto; right: 6%; top: 18%; width: 17%; height: 62%; rotate: 2.2deg; }
-.tape-strip > span {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 5cqw 0 4cqw;
-  background: var(--crepe), linear-gradient(rgba(255, 255, 255, 0.25), transparent 22% 80%, rgba(90, 60, 10, 0.22)), var(--tone, #dcc590);
-  clip-path: polygon(2.6% 1.0%, 18.4% 0.5%, 34.2% 2.0%, 50.0% 0.2%, 65.8% 1.6%, 81.6% 1.1%, 97.4% 0.2%, 97.6% 5.6%, 99.9% 16.7%, 97.8% 27.8%, 99.8% 38.9%, 98.5% 50.0%, 98.9% 61.1%, 97.0% 72.2%, 99.7% 83.3%, 98.2% 94.4%, 97.4% 98.1%, 81.6% 97.2%, 65.8% 98.3%, 50.0% 98.8%, 34.2% 97.1%, 18.4% 99.9%, 2.6% 97.4%, 1.9% 94.4%, 0.2% 83.3%, 1.5% 72.2%, 0.3% 61.1%, 3.0% 50.0%, 0.2% 38.9%, 2.5% 27.8%, 0.7% 16.7%, 2.1% 5.6%);
-  color: var(--ink, #17161b);
-  font-family: var(--marker);
-  font-size: 5.1cqw;
-  line-height: 1;
-  white-space: nowrap;
-}
-.tape-strip--small > span { justify-content: center; padding: 0; font-size: 4.3cqw; clip-path: polygon(8.0% 1.6%, 22.0% 0.2%, 36.0% 0.2%, 50.0% 0.6%, 64.0% 2.0%, 78.0% 1.3%, 92.0% 0.9%, 92.3% 7.1%, 96.4% 21.4%, 94.1% 35.7%, 93.6% 50.0%, 91.5% 64.3%, 98.0% 78.6%, 92.3% 92.9%, 92.0% 98.4%, 78.0% 97.4%, 64.0% 97.8%, 50.0% 99.1%, 36.0% 97.1%, 22.0% 99.6%, 8.0% 98.7%, 8.8% 92.9%, 0.5% 78.6%, 7.1% 64.3%, 0.1% 50.0%, 8.3% 35.7%, 2.4% 21.4%, 7.7% 7.1%); }
-.tape-strip s { position: relative; margin-right: 2cqw; text-decoration: none; opacity: 0.85; }
-.tape-strip s::after { content: ""; position: absolute; inset: 34% -5% 30%; background: linear-gradient(currentColor 0 0) 0 22% / 100% 13% no-repeat, linear-gradient(currentColor 0 0) 0 78% / 94% 15% no-repeat; rotate: -4deg; }
+/* ─── Open case: booklet on one side, disc on the other ───────────── */
+.box-inside { padding: 5.5rem 0; color: var(--ink); background: var(--paper); }
+.box-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 1rem 3rem; align-items: end; }
+.box-heading p { font-size: 1.05rem; line-height: 1.6; }
+.open-case { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 2.25rem; padding: 14px; border-radius: 14px; background: linear-gradient(90deg, transparent calc(50% - 9px), #000 calc(50% - 8px), #3d4047 50%, #000 calc(50% + 8px), transparent calc(50% + 9px)), var(--plastic); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 26px 36px -6px rgba(50, 25, 5, 0.5); }
+.open-side { display: grid; align-items: center; min-width: 0; padding: 1.5rem; border-radius: 6px; background: #0a0b0d; box-shadow: inset 0 3px 10px #000, 0 1px 0 rgba(255, 255, 255, 0.12); }
+.open-side--disc { justify-items: center; }
+.open-side--disc .disc { width: min(100%, 440px); --hole: #0a0b0d; }
+.booklet { align-self: stretch; display: flex; flex-direction: column; border-radius: 2px; color: var(--ink); background: #fffaf0; box-shadow: 3px 3px 0 #cfc6b3, 6px 6px 0 #a69d8b; }
+.booklet-head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; color: #fff; background: #d11414; font-family: var(--font-display); font-size: 1.5rem; }
+.booklet-head img { width: 92px; height: auto; }
+.booklet dl { flex: 1; display: grid; padding: 0.5rem 1.25rem; }
+.booklet dl > div { display: grid; align-content: center; padding: 0.7rem 0; }
+.booklet dl > div + div { border-top: 2px solid #ddd3bf; }
+.booklet dt { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.2; }
+.booklet dd { font-size: 1rem; line-height: 1.5; }
 
-/* No two tapes were stored or labelled the same way */
-.tape--1 { margin-left: 2.2%; margin-right: -2.2%; --ink: #b30f14; --tone: #ead9ab; --tilt: 0.5deg; }
-.tape--1 .tape-strip:not(.tape-strip--small) { width: 42%; left: 16%; }
-.tape--2 { --stripe: #17161b; --tilt: -1.1deg; --tone: #d6bd84; }
-.tape--2 .tape-strip:not(.tape-strip--small) { left: 11%; width: 65%; }
-.tape--3 { margin-left: 1.3%; margin-right: -1.3%; --ink: #1d2f78; --tilt: 0.9deg; }
-.tape--3 .tape-strip:not(.tape-strip--small) { width: 46%; left: 15%; }
-.tape--3 .tape-strip--small > span, .tape--5 .tape-strip--small > span { background: var(--paper), #efe9da; }
-.tape--4 .tape-strip:not(.tape-strip--small) { width: 50%; }
-.tape--4 { margin-left: -0.6%; margin-right: 0.6%; --tilt: -0.5deg; --tone: #e2cd9a; }
-.tape--5 .tape-strip:not(.tape-strip--small) { width: 65%; left: 11%; }
-.tape--5 { margin-left: 1.9%; margin-right: -1.9%; --stripe: #650b10; --tilt: 1deg; --tone: #cfb67c; }
-.tape--5 .tape-strip:not(.tape-strip--small) > span, .tape--3 .tape-strip:not(.tape-strip--small) > span { clip-path: polygon(2.6% 2.6%, 18.4% 0.9%, 34.2% 2.1%, 50.0% 1.8%, 65.8% 1.7%, 81.6% 1.4%, 97.4% 2.5%, 96.7% 5.6%, 98.8% 16.7%, 97.3% 27.8%, 99.8% 38.9%, 97.2% 50.0%, 98.3% 61.1%, 96.6% 72.2%, 97.9% 83.3%, 98.1% 94.4%, 97.4% 98.8%, 81.6% 98.0%, 65.8% 99.9%, 50.0% 98.6%, 34.2% 99.5%, 18.4% 99.6%, 2.6% 99.8%, 2.9% 94.4%, 0.1% 83.3%, 1.8% 72.2%, 0.4% 61.1%, 3.1% 50.0%, 0.1% 38.9%, 2.2% 27.8%, 0.6% 16.7%, 3.1% 5.6%); }
-.tape--6 { --ink: #1d2f78; --stripe: #17161b; --tilt: -1.3deg; --tone: #c7ad74; }
-.tape--6 .tape-strip:not(.tape-strip--small) > span, .tape--2 .tape-strip:not(.tape-strip--small) > span { clip-path: polygon(2.6% 2.5%, 18.4% 2.6%, 34.2% 0.8%, 50.0% 1.2%, 65.8% 1.1%, 81.6% 2.7%, 97.4% 2.9%, 98.4% 5.6%, 99.5% 16.7%, 98.2% 27.8%, 99.4% 38.9%, 97.7% 50.0%, 98.5% 61.1%, 98.2% 72.2%, 100.0% 83.3%, 97.8% 94.4%, 97.4% 98.9%, 81.6% 98.3%, 65.8% 97.1%, 50.0% 97.9%, 34.2% 98.5%, 18.4% 98.1%, 2.6% 98.0%, 1.4% 94.4%, 0.9% 83.3%, 2.9% 72.2%, 0.9% 61.1%, 3.0% 50.0%, 0.4% 38.9%, 2.1% 27.8%, 0.1% 16.7%, 2.6% 5.6%); }
+/* ─── Shelf: every release is a spine ─────────────────────────────── */
+.box-shelf { padding: 5.5rem 0; color: var(--paper); background: var(--bg); }
+.box-shelf h2 { color: #fff; }
+.box-shelf ol { display: grid; margin-top: 2.25rem; list-style: none; }
+.box-shelf li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.25rem; align-items: center; }
+.spine { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; min-height: 92px; margin-bottom: 4px; border-radius: 5px; color: #fff; background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 6%, transparent 40%, rgba(0, 0, 0, 0.5)), #1b1d21; box-shadow: 0 3px 5px #000; }
+.spine-logo { align-self: stretch; display: grid; place-items: center; margin: 7px 0 7px 9px; background: var(--print, #d11414); }
+.spine-logo img { width: 72px; height: auto; }
+.spine-title { padding: 0.5rem 1.1rem; font-size: clamp(1.35rem, 2.3vw, 1.85rem); line-height: 1.1; }
+.spine-version { padding-right: 1.25rem; font-size: 1.5rem; color: #ffb3ad; }
+.box-shelf li:nth-child(even) { --print: #650b10; }
+/* Not quite lined up, as on a real pile */
+.box-shelf li:nth-child(3n + 2) .spine { margin-inline: 12px -12px; }
+.box-shelf li:nth-child(4) .spine { margin-inline: 5px -5px; }
+.spine-note time { display: block; margin-bottom: 0.2rem; font-size: 0.95rem; color: #ffb3ad; }
+.spine-note p { max-width: 56ch; line-height: 1.55; }
 
-/* ─── The cassette, face up ─── */
-.store-inside { padding: 6rem 0; color: #14120f; background: var(--paper), #eee5d3; }
-.store-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 1rem 3rem; align-items: end; margin-bottom: 2.75rem; }
-.store-heading p { font-size: 1.05rem; line-height: 1.6; }
-.cassette {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 2.5fr) 1fr;
-  gap: 1.75rem;
-  align-items: center;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 2.5rem 2.25rem 0;
-  border-radius: 12px;
-  background: var(--paper), linear-gradient(#3a3c40, #232529 3%, #1b1c1f 70%, #131417);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 2px #0a0b0c, 0 3px 0 #060607, 0 28px 34px -8px rgba(50, 30, 10, 0.5);
-}
-.cassette > i { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(45deg, transparent 44%, #000 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #000 44% 56%, transparent 56%), radial-gradient(circle at 35% 30%, #85888f, #33363b 70%); }
-.cassette > i:nth-of-type(1) { top: 14px; left: 14px; }
-.cassette > i:nth-of-type(2) { top: 14px; right: 14px; }
-.cassette > i:nth-of-type(3) { bottom: 70px; left: 14px; }
-.cassette > i:nth-of-type(4) { bottom: 70px; right: 14px; }
-.cassette-window { overflow: hidden; border-radius: 8px; padding: 10px; background: linear-gradient(125deg, rgba(255, 255, 255, 0.16), transparent 38%), #08090a; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255, 255, 255, 0.14); }
-.cassette-window svg { display: block; width: 100%; }
-.reel-hub { transform-origin: 100px 100px; animation: reel 9s linear infinite; }
-@keyframes reel { to { transform: rotate(-360deg); } }
-.cassette-label { border-radius: 4px; overflow: hidden; color: #1a1712; background: var(--paper), #efe8d6; box-shadow: 0 1px 2px #000; }
-.cassette-label > p { display: flex; justify-content: space-between; padding: 0.6rem 1.25rem; color: #fff; background: #c01016; font-family: var(--font-display); font-size: 1.35rem; }
-.cassette-label dl { margin: 0; padding: 0.35rem 1.25rem 1rem; }
-.cassette-label dl > div { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; align-items: end; padding: 0.7rem 0 0.35rem; border-bottom: 1.5px solid #8b93b8; }
-.cassette-label dt { color: #1d2f78; font-family: var(--marker); font-size: 1.4rem; line-height: 1.1; }
-.cassette-label dd { margin: 0; font-size: 0.85rem; line-height: 1.4; }
-.cassette-door { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; height: 56px; margin: 0 -2.25rem; padding: 0 2.5rem; border-top: 2px solid #08090a; border-radius: 0 0 12px 12px; background: linear-gradient(rgba(255, 255, 255, 0.1), transparent 4px); }
-.cassette-door span { padding: 0.3rem 0.75rem; color: #14120f; background: var(--paper), #f0cf4a; font-family: var(--font-display); font-size: 1rem; rotate: -1.5deg; }
+/* ─── Open source: the memory card ────────────────────────────────── */
+.box-open { overflow: hidden; padding: 5.5rem 0; color: #fff; background: var(--dots), #c01016; }
+.box-open-inner { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 5rem; align-items: center; }
+.memory { container-type: inline-size; position: relative; width: 100%; rotate: -5deg; }
+.memory svg { display: block; filter: drop-shadow(0 18px 16px rgba(60, 0, 0, 0.55)); }
+.memory span { position: absolute; top: 49%; left: 12%; width: 76%; height: 14%; display: grid; place-items: center; color: var(--ink); font-family: var(--font-display); font-size: 8.8cqw; line-height: 1; }
+.box-open .btn-primary { background: var(--ink); box-shadow: 5px 5px 0 #650b10; }
+.box-open .btn-primary:hover { background: #650b10; box-shadow: 5px 5px 0 var(--ink); }
 
-/* ─── Covers on a slat wall ─── */
-.store-wall { padding: 6rem 0; background: linear-gradient(#b91317 0 0) 0 0 / 100% var(--plain, 13.5rem) no-repeat, repeating-linear-gradient(#b91317 0 78px, #8f0c10 78px 80px, #6d090c 80px 86px, #cf2a2c 86px 88px); }
-.store-wall h2 { color: #fff; margin-bottom: 3rem; }
-.covers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; }
-.covers li > p { margin-top: 1.25rem; padding: 0.9rem 1rem; color: #14120f; background: #f4eddf; font-size: 0.92rem; line-height: 1.55; box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35); }
-.covers li { display: grid; grid-template-rows: auto 1fr; }
-/* A clamshell case: soft plastic rim, hinge on the left, light from above */
-.cover {
-  position: relative;
-  display: grid;
-  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-  aspect-ratio: 10 / 16.5;
-  padding: 7px 7px 7px 20px;
-  border-radius: 5px 8px 8px 5px;
-  background: linear-gradient(90deg, #b9b6ae, #f3f1ea 5px 13px, #a8a59c 15px 17px, #ebe8df 18px);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3), 0 14px 18px rgba(40, 0, 2, 0.5);
+@media (max-width: 1023px) {
+  .box-front-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 2rem; }
+  .box-open-inner { grid-template-columns: 230px minmax(0, 1fr); gap: 3rem; }
+  .back-features { gap: 2.25rem 1.75rem; padding: 1.75rem; }
+  .back-foot { padding: 1.25rem 1.75rem; }
+  .back-foot dl { gap: 0.75rem 2rem; }
+  .box-heading { grid-template-columns: minmax(0, 1fr); }
+  .spine { grid-template-columns: 84px minmax(0, 1fr) auto; }
+  .spine-logo img { width: 58px; }
+  /* Room for the longer notes next to a narrower spine */
+  .box-shelf li { padding: 0.35rem 0; }
 }
-.cover::after { content: ""; position: absolute; inset: 7px 7px 7px 20px; pointer-events: none; background: linear-gradient(112deg, rgba(255, 255, 255, 0.24), transparent 26% 62%, rgba(255, 255, 255, 0.09) 62% 72%, transparent 72%); }
-.cover-art { min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; color: #fff; background: #0b0d11; }
-.cover-art img[src*="screenshots"], .cover-art img[srcset] { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: 50% 25%; }
-.cover-art > :is(svg, img:not([srcset])) { width: 38% !important; height: 25% !important; }
-.cover h3 { min-height: 4.6rem; padding: 0.75rem 0.85rem; display: flex; align-items: center; color: #fff; background: #0b0d11; font-size: 1.45rem; }
-.cover--manga h3 { color: #14120f; background: #f4eddf; }
-.cover--integrations .cover-art { background: #f4eddf; }
-.cover--integrations h3 { background: #650b10; }
-.cover--distribution .cover-art { background: #650b10; }
-.cover--distribution h3 { color: #14120f; background: #f4eddf; }
 
-/* ─── Membership card on the counter ─── */
-.store-counter { padding: 6.5rem 0 7rem; background: radial-gradient(60rem 30rem at 25% 40%, rgba(255, 190, 120, 0.13), transparent 70%), var(--grain), #2b180e; }
-.store-counter-inner { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 4.5rem; align-items: center; }
-.store-counter h2 { color: #fff; }
-.member {
-  position: relative;
-  display: grid;
-  grid-template-columns: 34% minmax(0, 1fr);
-  gap: 0 1.5rem;
-  overflow: hidden;
-  border-radius: 14px;
-  color: #14120f;
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.55), transparent 30%), var(--paper), #efe7d5;
-  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.14), 0 22px 30px rgba(0, 0, 0, 0.55);
-  rotate: -2deg;
-}
-.member-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.4rem; color: #fff; background: #c01016; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; }
-.member-head img { width: 84px; height: auto; }
-.member-photo { align-self: start; margin: 1.4rem 0 0 1.4rem; aspect-ratio: 3 / 4; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(#9fb0bd, #c9d3da); border: 6px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); rotate: -1.2deg; }
-.member-photo img { width: 128%; max-width: none; flex: none; }
-.member dl { margin: 0; padding: 1.1rem 1.4rem 0 0; }
-.member dl > div { padding-top: 0.95rem; border-bottom: 1.5px solid #14120f; }
-.member dt { font-size: 0.78rem; line-height: 1.3; }
-.member dd { margin: 0; color: #1d2f78; font-family: var(--marker); font-size: 1.6rem; line-height: 1.3; }
-.member-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; margin-top: 1.1rem; padding: 0 1.4rem 1.2rem; font-size: 0.85rem; }
-.member-foot i { width: 190px; height: 34px; background: repeating-linear-gradient(90deg, #14120f 0 2px, transparent 2px 5px, #14120f 5px 6px, transparent 6px 8px, #14120f 8px 12px, transparent 12px 14px, #14120f 14px 15px, transparent 15px 19px); }
-.member-stamp { position: absolute; right: 1.6rem; bottom: 1.1rem; padding: 0.3rem 0.7rem; border: 3px solid #c01016; color: #c01016; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; opacity: 0.82; mix-blend-mode: multiply; rotate: -9deg; }
-
-@media (max-width: 1000px) {
-  /* The pile stays whole: every tape first, then every note */
-  .tapes { display: flex; flex-direction: column; }
-  .tapes li { display: contents; }
-  .tape { aspect-ratio: 6 / 1; }
-  .tape-strip:not(.tape-strip--small) > span { font-size: 5.3cqw; }
-  .tape-note { order: 1; padding: 0.9rem 0; border-bottom: 1px solid rgba(217, 167, 126, 0.3); }
-  .tapes li:first-child .tape-note { margin-top: 1.5rem; }
-  .tapes li:last-child .tape-note { border: 0; margin-bottom: 2rem; }
-  .cassette { grid-template-columns: 1fr 1fr; }
-  .cassette-label { order: -1; grid-column: 1 / -1; }
-  .cassette-window { justify-self: end; width: min(100%, 210px); }
-  .cassette-window ~ .cassette-window { justify-self: start; }
-  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .covers li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; align-items: center; }
-  .covers li > p { margin: 0; }
-  .cover h3 { font-size: 1.1rem; }
-  .store-counter-inner { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; max-width: 660px; }
-}
-@media (max-width: 768px) {
-  .store-front { padding-top: 7rem; }
-  .store-front-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .store-front .store-copy { padding-bottom: 0; }
-  .store .hero-actions { flex-direction: column; align-items: stretch; }
-  .store .hero-actions .btn { justify-content: center; }
-  .store-top { height: 32px; }
-  .store-shelf { padding-top: 3.25rem; }
-  .store-shelf h2 { margin-bottom: 1.75rem; }
-  .store-inside, .store-wall { padding: 3.75rem 0; }
-  .store-heading { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.75rem; }
-  .cassette { padding: 2.1rem 0.9rem 0; gap: 0.9rem; }
-  .cassette-door { margin: 0 -0.9rem; padding: 0 1rem; }
-  .cassette > i:nth-of-type(n + 3) { display: none; }
-  .cassette-label dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
-  .store-wall { --plain: 9.5rem; }
-  .store-wall h2 { font-size: 1.75rem; margin-bottom: 2.25rem; }
-  .store-counter { padding: 4.25rem 0 4.5rem; }
-  .member { gap: 0 1rem; }
-  .member-head { padding: 0.6rem 0.9rem; font-size: 1.2rem; }
-  .member-head img { width: 62px; }
-  .member-photo { margin: 1rem 0 0 0.9rem; border-width: 4px; }
-  .member dl { padding: 0.35rem 0.9rem 0 0; }
-  .member dl > div { padding-top: 0.6rem; }
-  .member dd { font-size: 1.2rem; }
-  .member-foot { padding: 0 0.9rem 1rem; }
-  .member-foot i { width: 96px; }
-  .member-foot span { display: none; }
-  .member-stamp { right: 0.9rem; font-size: 1.05rem; }
-}
-@media (max-width: 620px) {
-  .covers { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .covers li { grid-template-columns: 42% minmax(0, 1fr); gap: 0; }
-  .cover h3 { min-height: 3.6rem; padding: 0.5rem; font-size: clamp(0.8rem, 4.2vw, 1.05rem); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tv-tracking, .tv-clock, .reel-hub { animation: none; }
+@media (max-width: 767px) {
+  .box-front-inner { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-top: 7rem; padding-bottom: 3.75rem; }
+  .game { width: min(100%, 420px); margin-inline: auto; }
+  .game-band, .game-foot { padding: 0.6rem 0.75rem; font-size: 1.15rem; }
+  .box-back, .box-inside, .box-shelf, .box-open { padding: 3.75rem 0; }
+  /* The case reaches almost to the edges: more room for the screenshots */
+  .box-back > .container, .box-inside > .container { padding-inline: 0.75rem; }
+  .box-back h2, .box-heading { padding-inline: 0.75rem; }
+  .back-case, .open-case { margin-top: 1.5rem; padding: 8px; border-radius: 10px; }
+  .back-features { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding: 1rem; }
+  .back-features h3 { font-size: 1.9rem; }
+  .back-features p { font-size: 1rem; }
+  .back-shot--integrations, .back-shot--distribution { aspect-ratio: 5 / 2; }
+  .back-shot > :not([src*="screenshots"]) { max-width: 24%; }
+  .back-foot { flex-direction: column; align-items: stretch; padding: 1.25rem 1rem; }
+  .back-foot dl { display: grid; gap: 0; }
+  .back-foot dl > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 0.55rem 0; }
+  .back-foot dl > div + div { border-top: 2px solid #d8cdb6; }
+  .back-foot dd { font-size: 1.3rem; text-align: right; }
+  .back-code { align-self: center; }
+  .open-case { grid-template-columns: minmax(0, 1fr); gap: 12px; background: var(--plastic); }
+  .open-side { padding: 1rem; }
+  .open-side--disc { order: -1; }
+  .open-side--disc .disc { width: min(100%, 300px); }
+  .box-shelf li { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .box-shelf li + li { margin-top: 1.75rem; }
+  .box-shelf li:nth-child(n) .spine { min-height: 72px; margin: 0; grid-template-columns: 74px minmax(0, 1fr) auto; }
+  .spine-logo { margin: 6px 0 6px 7px; }
+  .spine-logo img { width: 52px; }
+  .spine-title { padding-inline: 0.8rem 0.5rem; }
+  .spine-version { padding-right: 0.8rem; font-size: 1.25rem; }
+  .box-open-inner { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .memory { width: 200px; margin-inline: auto; }
 }

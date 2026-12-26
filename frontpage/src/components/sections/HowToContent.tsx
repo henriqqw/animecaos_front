@@ -49,7 +49,7 @@ export default function HowToContent() {
 
                     <div className="ask-scene">
                         <div className="ask-stage">
-                            <Mascot name="curious" size={390} eager className="is-active" />
+                            <Mascot name="wondering" size={390} eager className="is-active" />
                         </div>
                         <nav className="ask-options" aria-label={t("steps_label")}>
                             {steps.map((step, i) => (

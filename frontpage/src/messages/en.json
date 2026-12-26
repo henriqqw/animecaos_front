@@ -118,15 +118,15 @@
     "includes_title": "What's included"
   },
   "about": {
-    "title": "The anime rental store that fits in your pocket.",
+    "title": "Your anime collection in a single app.",
     "p1": "AnimeCaos is an app to discover and watch anime, organize your library and read manga on your computer and on Android.",
     "release_btn": "Download {version}",
-    "tech_title": "What's on the tape",
+    "tech_title": "What's on the disc",
     "stack_go": "Backend and core features",
     "stack_wails": "Windows and Linux app",
     "stack_frontend": "Application interface",
     "stack_media": "Media playback and processing",
-    "features_title": "Walk the aisles",
+    "features_title": "On the back of the box",
     "anime_title": "Anime",
     "anime_desc": "Search across sources, seasons, dubbed and subbed episodes, My List, history and downloads.",
     "manga_title": "Manga",
@@ -139,53 +139,50 @@
     "open_desc": "The repository is public on GitHub, with both the desktop and Android apps. The Android version was started by @Deathfindyou. Issues, contributions and forks are welcome.",
     "repo_link_label": "Open the repository",
     "stack_android": "Android app and player",
-    "tapes_title": "The tapes that tell the story",
     "tech_sub": "The same Go core runs on your computer and on Android. What changes is the screen around it.",
-    "rewind": "Please rewind",
-    "card_title": "Membership card",
-    "card_name": "Member",
-    "card_name_val": "Anyone",
-    "card_fee": "Monthly fee",
-    "card_fee_val": "Free",
-    "card_fine": "Late fee",
-    "card_fine_val": "No such thing",
-    "open_heading": "The counter is open.",
-    "tapes": [
+    "open_heading": "The code is open.",
+    "history_title": "The full collection",
+    "spec_price": "Price",
+    "spec_price_val": "Free",
+    "spec_ads": "Ads",
+    "spec_ads_val": "None",
+    "spec_platforms": "Platforms",
+    "spec_platforms_val": "Windows, Linux and Android",
+    "versions": [
       {
         "version": "v3.4",
         "date": "December 26, 2026",
-        "label": "Android!!",
+        "label": "Android",
         "note": "The app reaches phones with the same Go core. @Deathfindyou started this version."
       },
       {
         "version": "v3.3",
         "date": "December 15, 2026",
-        "label": "Backup (do not erase)",
+        "label": "Backup and import",
         "note": "Imports your lists and takes your data to another computer."
       },
       {
         "version": "v3.1",
         "date": "December 6, 2026",
-        "label": "lighter",
+        "label": "Lighter",
         "note": "A whole version just for performance, based on reports of freezes."
       },
       {
         "version": "v3.0",
         "date": "October 21, 2026",
-        "old": "Python",
-        "label": "Go",
+        "label": "Go replaces Python",
         "note": "The app is rebuilt in Go. The Python code stays in Legacy/ and leaves the distributed app."
       },
       {
         "version": "v2.0",
         "date": "August 5, 2026",
-        "label": "My List + AniList",
+        "label": "My List and AniList",
         "note": "My List, AniList sync and Discord presence arrive."
       },
       {
         "version": "v0.1",
         "date": "March 7, 2026",
-        "label": "AnimeCaos - pilot",
+        "label": "The pilot",
         "note": "The first version, written in Python and for computers only."
       }
     ]

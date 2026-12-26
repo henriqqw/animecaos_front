@@ -8,7 +8,7 @@ import Mascot, { type MascotName } from "@/components/ui/Mascot";
 import { localizePath } from "@/lib/locale-paths";
 
 const QUESTIONS = [
-    { id: "find", mascot: "curious" },
+    { id: "find", mascot: "wondering" },
     { id: "ads", mascot: "wink" },
     { id: "offline", mascot: "reading" },
     { id: "devices", mascot: "phone" },
