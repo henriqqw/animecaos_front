@@ -967,7 +967,7 @@ html:has(.nav-menu[open]) { overflow: hidden; }
   .inside > .container { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 2.5rem; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .start, .inside { padding: 3.75rem 0; }
   .start .btn, .inside .btn { width: 100%; justify-content: center; }
   .inside > .container { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
