@@ -47,7 +47,6 @@ export default async function SiteDocument({ locale, children }: { locale: AppLo
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ReleaseProvider initialRelease={release}>
             <JsonLd data={buildOrganizationJsonLd(locale)} />
-            <div className="grid-bg" aria-hidden="true" />
             {children}
           </ReleaseProvider>
         </NextIntlClientProvider>

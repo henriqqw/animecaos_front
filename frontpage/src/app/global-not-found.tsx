@@ -13,7 +13,6 @@ export default function GlobalNotFound() {
   return (
     <html lang="pt-BR">
       <body>
-        <div className="grid-bg" aria-hidden="true" />
         <main className="not-found">
           <Mascot name="terrified" size={280} />
           <p className="not-found-code">404</p>

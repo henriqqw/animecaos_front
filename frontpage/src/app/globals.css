@@ -67,26 +67,6 @@ body {
   background-color: var(--bg);
 }
 
-/* ─── Grid Background ────────────────────────────────────────────── */
-.grid-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 10%, black 40%, transparent 100%);
-}
-
-.grid-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 34, 34, 0.06) 0%, transparent 70%);
-}
-
 /* ─── Glass Utilities ────────────────────────────────────────────── */
 .glass {
   background: var(--glass-bg);
@@ -1489,7 +1469,6 @@ h6 {
 .nav-download { box-shadow: 0 0 0 3px #0d1117; }
 
 /* ─── Hero ────────────────────────────────────────────────────────── */
-/* Opaque on purpose: it also covers the fixed .grid-bg behind it */
 .hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; background: var(--bg); }
 .hero::before { content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 47%; background: #e01717 radial-gradient(#b80f15 2.5px, transparent 2.7px) 0 0 / 12px 12px; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
 .hero-inner { display: flex; align-items: center; min-height: clamp(620px, 100svh, 900px); padding-top: 6rem; padding-bottom: 3rem; }
