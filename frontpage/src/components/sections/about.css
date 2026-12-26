@@ -46,20 +46,43 @@
 .booklet dt { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.2; }
 .booklet dd { font-size: 1rem; line-height: 1.5; }
 
-/* ─── Shelf: every release is a spine ─────────────────────────────── */
+/* ─── Shelf: every release is a PS2 spine (horizontal) ───────────── */
 .box-shelf { padding: 5.5rem 0; color: var(--paper); background: var(--bg); }
 .box-shelf h2 { color: #fff; }
-.box-shelf ol { display: grid; margin-top: 2.25rem; list-style: none; }
+.box-shelf ol { display: grid; gap: 6px; margin-top: 2.25rem; list-style: none; }
 .box-shelf li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.25rem; align-items: center; }
-.spine { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; min-height: 92px; margin-bottom: 4px; border-radius: 5px; color: #fff; background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 6%, transparent 40%, rgba(0, 0, 0, 0.5)), #1b1d21; box-shadow: 0 3px 5px #000; }
-.spine-logo { align-self: stretch; display: grid; place-items: center; margin: 7px 0 7px 9px; background: var(--print, #d11414); }
-.spine-logo img { width: 72px; height: auto; }
-.spine-title { padding: 0.5rem 1.1rem; font-size: clamp(1.35rem, 2.3vw, 1.85rem); line-height: 1.1; }
-.spine-version { padding-right: 1.25rem; font-size: 1.5rem; color: #ffb3ad; }
-.box-shelf li:nth-child(even) { --print: #650b10; }
-/* Not quite lined up, as on a real pile */
-.box-shelf li:nth-child(3n + 2) .spine { margin-inline: 12px -12px; }
-.box-shelf li:nth-child(4) .spine { margin-inline: 5px -5px; }
+/* The spine: a horizontal PS2 DVD case seen from the side */
+.spine {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  min-height: 78px; overflow: hidden; border-radius: 4px; color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 6%, transparent 25%, transparent 75%, rgba(0,0,0,0.3) 94%, rgba(0,0,0,0.5) 100%),
+    var(--case, #1e2024);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.3),
+    inset 0 -1px 0 rgba(0,0,0,0.6),
+    0 3px 6px rgba(0,0,0,0.5);
+}
+/* Left plastic edge */
+.spine::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 6px; background: linear-gradient(90deg, rgba(255,255,255,0.08), transparent); border-radius: 4px 0 0 4px; }
+/* Right plastic edge */
+.spine::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 5px; background: linear-gradient(270deg, rgba(0,0,0,0.25), transparent); }
+/* Red label block at left — like the PS2 header strip */
+.spine-logo { align-self: stretch; display: grid; place-items: center; width: 92px; margin: 5px 0 5px 8px; background: var(--print, #d11414); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25), 2px 0 0 rgba(0,0,0,0.2); }
+.spine-logo img { width: 64px; height: auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4)); }
+/* Title — the printed label area */
+.spine-title { padding: 0.4rem 1rem; font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.1; text-shadow: 0 2px 4px rgba(0,0,0,0.6); }
+/* Version badge — like the serial/rating area */
+.spine-version { margin: 5px 10px 5px 0; padding: 0.3rem 0.8rem; font-family: var(--font-mono, monospace); font-size: 1rem; letter-spacing: 0.04em; color: var(--ver, #ffb3ad); background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 3px; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+/* Alternate colors */
+.box-shelf li:nth-child(odd) { --case: #22252a; }
+.box-shelf li:nth-child(even) { --case: #191b1f; --print: #650b10; }
+.box-shelf li:nth-child(3) { --case: #1f2127; }
+.box-shelf li:nth-child(5) { --case: #262930; --print: #d11414; }
+/* Not perfectly aligned — like a real pile */
+.box-shelf li:nth-child(3n + 2) .spine { margin-inline: 10px -10px; }
+.box-shelf li:nth-child(4) .spine { margin-inline: 4px -4px; }
+.box-shelf li:nth-child(5) .spine { margin-inline: -5px 5px; }
 .spine-note time { display: block; margin-bottom: 0.2rem; font-size: 0.95rem; color: #ffb3ad; }
 .spine-note p { max-width: 56ch; line-height: 1.55; }
 
@@ -79,10 +102,10 @@
   .back-foot { padding: 1.25rem 1.75rem; }
   .back-foot dl { gap: 0.75rem 2rem; }
   .box-heading { grid-template-columns: minmax(0, 1fr); }
-  .spine { grid-template-columns: 84px minmax(0, 1fr) auto; }
-  .spine-logo img { width: 58px; }
-  /* Room for the longer notes next to a narrower spine */
-  .box-shelf li { padding: 0.35rem 0; }
+  .spine { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .spine-logo { width: 78px; }
+  .spine-logo img { width: 54px; }
+  .box-shelf li { padding: 0; }
 }
 
 @media (max-width: 767px) {
@@ -108,12 +131,12 @@
   .open-side--disc { order: -1; }
   .open-side--disc .disc { width: min(100%, 300px); }
   .box-shelf li { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-  .box-shelf li + li { margin-top: 1.75rem; }
-  .box-shelf li:nth-child(n) .spine { min-height: 72px; margin: 0; grid-template-columns: 74px minmax(0, 1fr) auto; }
-  .spine-logo { margin: 6px 0 6px 7px; }
-  .spine-logo img { width: 52px; }
-  .spine-title { padding-inline: 0.8rem 0.5rem; }
-  .spine-version { padding-right: 0.8rem; font-size: 1.25rem; }
+  .box-shelf li + li { margin-top: 0.25rem; }
+  .box-shelf li:nth-child(n) .spine { min-height: 64px; margin: 0; }
+  .spine-logo { width: 66px; margin: 4px 0 4px 6px; }
+  .spine-logo img { width: 46px; }
+  .spine-title { padding: 0.3rem 0.6rem; }
+  .spine-version { font-size: 0.85rem; margin-right: 8px; padding: 0.2rem 0.6rem; }
   .box-open-inner { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
   .memory { width: 200px; margin-inline: auto; }
 }
