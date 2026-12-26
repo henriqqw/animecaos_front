@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { setRequestLocale } from "next-intl/server";
+import JsonLd from "@/components/layout/JsonLd";
 import PageWrapper from "@/components/layout/PageWrapper";
 import DownloadContent from "@/components/sections/DownloadContent";
 import { buildLocalizedMetadata, SITE_URL, toAppLocale } from "@/lib/seo";
@@ -14,13 +15,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         pathname: "/download",
         title: isPt ? "Download do AnimeCaos" : "AnimeCaos Download",
         description: isPt
-            ? "Baixe o instalador completo do AnimeCaos para Windows, com o player e as ferramentas incluídos, sem dependências externas."
-            : "Download the complete AnimeCaos Windows installer with the player and tools included, with no external dependencies.",
+            ? "Baixe o AnimeCaos para Windows, Linux e Android. Instalador completo, AppImage e APK oficiais, grátis e sem anúncios."
+            : "Download AnimeCaos for Windows, Linux and Android. Official installer, AppImage and APK, free and with no ads.",
     });
 }
 
 export default async function DownloadPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
+    setRequestLocale(locale);
     const isPt = locale === "pt";
     const latest = await getDisplayedRelease();
 
@@ -28,24 +30,20 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "AnimeCaos",
-        operatingSystem: "Windows",
+        operatingSystem: "Windows, Linux, Android",
         applicationCategory: "MultimediaApplication",
         softwareVersion: latest.version,
-        downloadUrl: `${SITE_URL}/api/download/windows`,
+        downloadUrl: `${SITE_URL}/en/download`,
         offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
         description: isPt
-            ? "App desktop open source para animes, com trackers AniList e MyAnimeList, Discord Rich Presence e instalador completo para Windows."
-            : "Open-source desktop anime app with AniList and MyAnimeList trackers, Discord Rich Presence and a complete Windows installer.",
+            ? "App open source para assistir e baixar animes e ler mangás no Windows, no Linux e no Android, com AniList e MyAnimeList."
+            : "Open-source app to watch and download anime and read manga on Windows, Linux and Android, with AniList and MyAnimeList.",
         publisher: { "@type": "Organization", name: "caosdev", url: "https://caosdev.vercel.app" },
     };
 
     return (
         <PageWrapper locale={locale}>
-            <Script
-                id="software-ld"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
-            />
+            <JsonLd data={softwareJsonLd} />
             <DownloadContent />
         </PageWrapper>
     );

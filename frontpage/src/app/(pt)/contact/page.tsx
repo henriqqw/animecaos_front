@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import PageWrapper from "@/components/layout/PageWrapper";
 import ContactContent from "@/components/sections/ContactContent";
 import { buildLocalizedMetadata } from "@/lib/seo";
@@ -11,6 +12,7 @@ export const metadata: Metadata = buildLocalizedMetadata({
 });
 
 export default function ContactPage() {
+  setRequestLocale("pt");
   return (
     <PageWrapper locale="pt">
       <ContactContent />

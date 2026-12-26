@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Mascot from "@/components/ui/Mascot";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Newest first.
@@ -273,7 +274,8 @@ export default function SocialFeed() {
                     </p>
                 </div>
 
-                <div className="social-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
+                <Mascot name="kiss" size={150} className="social-mascot" />
+                <div className="social-grid" style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
                     <div className="pixel-social-card" style={{ padding: "1.25rem", height: CARD_H, display: "flex", flexDirection: "column" }}>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem", flexShrink: 0 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", minWidth: 0 }}>
@@ -281,7 +283,7 @@ export default function SocialFeed() {
                                     href={`https://x.com/${TWITTER_HANDLE}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label="Abrir perfil no X"
+                                    aria-label={t("open_x")}
                                     style={SOCIAL_ICON_LINK}
                                     onMouseEnter={(e) => {
                                         e.currentTarget.style.color = "var(--accent)";
@@ -298,7 +300,7 @@ export default function SocialFeed() {
                                     href={`https://x.com/${TWITTER_HANDLE}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label="Seguir perfil no X"
+                                    aria-label={`@${TWITTER_HANDLE} ${t("follow_now")}`}
                                     style={SOCIAL_TEXT_LINK}
                                     onMouseEnter={(e) => {
                                         e.currentTarget.style.color = "var(--text)";
@@ -318,7 +320,7 @@ export default function SocialFeed() {
                                         onClick={() => goTwitter(twIdx - 1)}
                                         onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
                                         onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label="Previous tweet"
+                                        aria-label={t("prev")}
                                     >
                                         <ChevronLeft size={14} />
                                     </button>
@@ -327,7 +329,7 @@ export default function SocialFeed() {
                                         onClick={() => goTwitter(twIdx + 1)}
                                         onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
                                         onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label="Next tweet"
+                                        aria-label={t("next")}
                                     >
                                         <ChevronRight size={14} />
                                     </button>
@@ -389,7 +391,7 @@ export default function SocialFeed() {
                                     <button
                                         key={i}
                                         onClick={() => goTwitter(i)}
-                                        aria-label={`Tweet ${i + 1}`}
+                                        aria-label={t("post", { n: i + 1 })}
                                         style={{
                                             width: i === twIdx ? 18 : 6,
                                             height: 6,
@@ -421,7 +423,7 @@ export default function SocialFeed() {
                                     href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label="Abrir perfil no Instagram"
+                                    aria-label={t("open_instagram")}
                                     style={SOCIAL_ICON_LINK}
                                     onMouseEnter={(e) => {
                                         e.currentTarget.style.color = "var(--accent)";
@@ -438,7 +440,7 @@ export default function SocialFeed() {
                                     href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label="Seguir perfil no Instagram"
+                                    aria-label={`@${INSTAGRAM_HANDLE} ${t("follow_now")}`}
                                     style={SOCIAL_TEXT_LINK}
                                     onMouseEnter={(e) => {
                                         e.currentTarget.style.color = "var(--text)";
@@ -458,7 +460,7 @@ export default function SocialFeed() {
                                         onClick={() => goInstagram(igIdx - 1)}
                                         onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
                                         onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label="Previous"
+                                        aria-label={t("prev")}
                                     >
                                         <ChevronLeft size={14} />
                                     </button>
@@ -467,7 +469,7 @@ export default function SocialFeed() {
                                         onClick={() => goInstagram(igIdx + 1)}
                                         onMouseEnter={(e) => applyNavBtnHover(e.currentTarget)}
                                         onMouseLeave={(e) => resetNavBtnHover(e.currentTarget)}
-                                        aria-label="Next"
+                                        aria-label={t("next")}
                                     >
                                         <ChevronRight size={14} />
                                     </button>
@@ -520,7 +522,7 @@ export default function SocialFeed() {
                                     <button
                                         key={i}
                                         onClick={() => goInstagram(i)}
-                                        aria-label={`Slide ${i + 1}`}
+                                        aria-label={t("post", { n: i + 1 })}
                                         style={{
                                             width: i === igIdx ? 18 : 6,
                                             height: 6,

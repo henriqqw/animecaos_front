@@ -33,7 +33,12 @@ export default function Navbar({ locale }: NavbarProps) {
     useEffect(() => {
         if (mobileOpen) document.body.style.overflow = "hidden";
         else document.body.style.overflow = "";
-        return () => { document.body.style.overflow = ""; };
+        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
+        if (mobileOpen) window.addEventListener("keydown", onKey);
+        return () => {
+            document.body.style.overflow = "";
+            window.removeEventListener("keydown", onKey);
+        };
     }, [mobileOpen]);
 
     const otherLocale = locale === "pt" ? "en" : "pt";
@@ -100,7 +105,7 @@ export default function Navbar({ locale }: NavbarProps) {
                         }}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/wordmark.png" alt="AnimeCaos" className="brand-wordmark" width={1040} height={544} />
+                        <img src="/wordmark-sm.webp" alt="AnimeCaos" className="brand-wordmark" width={1040} height={544} />
                     </Link>
 
                     {/* Desktop nav */}
@@ -178,7 +183,7 @@ export default function Navbar({ locale }: NavbarProps) {
                             href={GITHUB}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-ghost"
+                            className="btn btn-ghost nav-github"
                             style={{ padding: "0.45rem 0.9rem", fontSize: "1rem" }}
                         >
                             <Github size={15} />
@@ -201,7 +206,8 @@ export default function Navbar({ locale }: NavbarProps) {
                     <button
                         className="hide-desktop"
                         onClick={() => setMobileOpen(true)}
-                        aria-label="Open menu"
+                        aria-label={t("openMenu")}
+                        aria-expanded={mobileOpen}
                         style={{
                             marginLeft: "auto",
                             background: "none",
@@ -241,6 +247,9 @@ export default function Navbar({ locale }: NavbarProps) {
                             exit={{ x: "100%" }}
                             transition={{ type: "spring", damping: 28, stiffness: 300 }}
                             className="glass-strong"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={t("menu")}
                             style={{
                                 position: "fixed",
                                 top: 0,
@@ -264,11 +273,12 @@ export default function Navbar({ locale }: NavbarProps) {
                             >
                                 <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src="/wordmark.png" alt="AnimeCaos" className="brand-wordmark brand-wordmark--mobile" width={1040} height={544} />
+                                    <img src="/wordmark-sm.webp" alt="AnimeCaos" className="brand-wordmark brand-wordmark--mobile" width={1040} height={544} />
                                 </div>
                                 <button
                                     onClick={() => setMobileOpen(false)}
-                                    aria-label="Close menu"
+                                    aria-label={t("closeMenu")}
+                                    autoFocus
                                     style={{
                                         background: "var(--surface)",
                                         border: "1px solid var(--border)",

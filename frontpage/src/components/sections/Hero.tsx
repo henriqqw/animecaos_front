@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import Link from "next/link";
-import { Download, Github, ArrowRight } from "lucide-react";
+import { Download, Github, ArrowRight, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import VariableProximity from "@/components/ui/VariableProximity";
+import Mascot from "@/components/ui/Mascot";
 import PixelWindow from "@/components/ui/PixelWindow";
 import { useRelease } from "@/lib/release/context";
 import { localizePath } from "@/lib/locale-paths";
@@ -33,19 +34,20 @@ type TerminalLine = {
 
 export default function Hero({ locale }: HeroProps) {
     const t = useTranslations("hero");
+    const windowT = useTranslations("window");
     const release = useRelease();
     const downloadPath = localizePath(locale, "/download");
-    const terminalLines: TerminalLine[] = useMemo(
-        () => [
+    const terminalLines: TerminalLine[] = useMemo(() => {
+        const [searching, checked, cover, audio, playing] = t.raw("terminal") as string[];
+        return [
             { text: `# AnimeCaos ${release.tag}` },
-            { text: "-> Pesquisando: attack on titan" },
-            { text: "✓ 3 fontes verificadas em 1.2s", color: "#58a6ff", marginTop: "0.3rem" },
-            { text: "✓ Capa AniList carregada", color: "#3fb950" },
-            { text: "✓ 87 episodios encontrados", color: "#3fb950" },
-            { text: "-> Reproduzindo EP 01 via mpv...", marginTop: "0.5rem" },
-        ],
-        [release.tag]
-    );
+            { text: searching },
+            { text: checked, color: "#58a6ff", marginTop: "0.3rem" },
+            { text: cover, color: "#3fb950" },
+            { text: audio, color: "#3fb950" },
+            { text: playing, marginTop: "0.5rem" },
+        ];
+    }, [release.tag, t]);
     const [typedLines, setTypedLines] = useState<string[]>(() => terminalLines.map(() => ""));
     // terminalLines changes when the release tag swaps from the fallback to the fetched one.
     // Resetting during render (not in the typing effect) restarts cleanly without a stale frame.
@@ -148,7 +150,13 @@ export default function Hero({ locale }: HeroProps) {
                         margin: "0 auto",
                     }}
                 >
-
+                    <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0}>
+                        <Link href={`${downloadPath}#android`} className="hero-news" data-umami-event="hero_android_news">
+                            <Smartphone size={15} aria-hidden="true" />
+                            {t("new_android")}
+                            <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                    </motion.div>
 
                     {/* Headline */}
                     <motion.h1
@@ -280,7 +288,7 @@ export default function Hero({ locale }: HeroProps) {
                             alignItems: "center",
                             gap: "0.5rem",
                             fontSize: "0.78rem",
-                            color: "rgba(200, 215, 240, 0.55)",
+                            color: "rgba(200, 215, 240, 0.75)",
                             flexWrap: "wrap",
                             justifyContent: "center",
                         }}
@@ -288,6 +296,8 @@ export default function Hero({ locale }: HeroProps) {
                         <span>Windows</span>
                         <span style={{ opacity: 0.5 }}>·</span>
                         <span>Linux</span>
+                        <span style={{ opacity: 0.5 }}>·</span>
+                        <span>Android</span>
                     </motion.div>
 
                     {/* Version hint */}
@@ -324,6 +334,8 @@ export default function Hero({ locale }: HeroProps) {
                         style={{ width: "100%", maxWidth: "var(--hero-window-max-width, 800px)", marginTop: "var(--hero-window-margin-top, 1rem)" }}
                     >
                         {terminalWindowVisible ? (
+                            <div className="hero-window">
+                            <Mascot name="wink" size={170} className="hero-mascot" />
                             <PixelWindow
                                 title="AnimeCaos - Console"
                                 minimized={terminalWindowMinimized}
@@ -348,6 +360,7 @@ export default function Hero({ locale }: HeroProps) {
                                     ))}
                                 </div>
                             </PixelWindow>
+                            </div>
                         ) : (
                             <button
                                 type="button"
@@ -358,7 +371,7 @@ export default function Hero({ locale }: HeroProps) {
                                 }}
                                 style={{ padding: "0.55rem 1rem", fontSize: "0.9rem" }}
                             >
-                                Reabrir janela
+                                {windowT("reopen")}
                             </button>
                         )}
                     </motion.div>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { setRequestLocale } from "next-intl/server";
+import JsonLd from "@/components/layout/JsonLd";
 import PageWrapper from "@/components/layout/PageWrapper";
 import Hero from "@/components/sections/Hero";
 import Features from "@/components/sections/Features";
 import Stats from "@/components/sections/Stats";
 import Screenshots from "@/components/sections/Screenshots";
-import DownloadCTA from "@/components/sections/DownloadCTA";
+import AskMascot from "@/components/sections/AskMascot";
 import SocialFeed from "@/components/sections/SocialFeed";
 import {
   buildLocalizedMetadata,
@@ -26,6 +27,8 @@ export const metadata: Metadata = buildLocalizedMetadata({
     "animes dublados",
     "animes legendados",
     "app de anime",
+    "app de anime android",
+    "animecaos apk",
     "anime sem anuncios",
   ],
 });
@@ -42,19 +45,16 @@ const sitelinksJsonLd = {
 };
 
 export default function HomePage() {
+  setRequestLocale("pt");
   return (
     <PageWrapper locale="pt">
-      <Script
-        id="sitelinks-ld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(sitelinksJsonLd) }}
-      />
+      <JsonLd data={sitelinksJsonLd} />
       <Hero locale="pt" />
       <Features />
       <Stats />
       <Screenshots />
       <SocialFeed />
-      <DownloadCTA />
+      <AskMascot />
     </PageWrapper>
   );
 }

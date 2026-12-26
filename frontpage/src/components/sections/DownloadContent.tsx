@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Download, Github, Check, Copy, AlertTriangle } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { AndroidGlyph, LinuxGlyph, MacGlyph, WindowsGlyph } from "@/components/ui/BrandIcons";
+import Mascot from "@/components/ui/Mascot";
 import { useRelease } from "@/lib/release/context";
 import { FALLBACK_RELEASE, formatInstallerSize } from "@/lib/release/types";
 
@@ -32,27 +34,8 @@ const PILL_STYLE: React.CSSProperties = {
     whiteSpace: "nowrap",
 };
 
-function LinuxGlyph({ size = 14 }: { size?: number }) {
-    return (
-        <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ display: "block", flexShrink: 0 }}>
-            <path d="M12 2C9.5 2 8 4 8 6.5c0 1.5.4 2.8 1 3.8-.8.5-1.5 1.3-1.8 2.2C6.4 13.8 6 15 6 16c0 1.5.5 2.8 1.5 3.8.5.5 1 .8 1.5 1H15c.5-.2 1-.5 1.5-1C17.5 18.8 18 17.5 18 16c0-1-.4-2.2-1.2-3.5-.3-.9-1-1.7-1.8-2.2.6-1 1-2.3 1-3.8C16 4 14.5 2 12 2z" stroke="currentColor" strokeWidth="1.5" fill="none" />
-            <circle cx="10" cy="8" r="1" fill="currentColor" />
-            <circle cx="14" cy="8" r="1" fill="currentColor" />
-            <path d="M10 13c-.8.3-1.5.8-2 1.5M14 13c.8.3 1.5.8 2 1.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-            <path d="M9 19.5c-.5.3-1.2.5-2 .5M15 19.5c.5.3 1.2.5 2 .5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-        </svg>
-    );
-}
-
-function MacGlyph({ size = 14 }: { size?: number }) {
-    return (
-        <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ display: "block", flexShrink: 0 }}>
-            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="currentColor" />
-        </svg>
-    );
-}
-
 function CopyBtn({ text }: { text: string }) {
+    const t = useTranslations("download");
     const [copied, setCopied] = useState(false);
     const handle = async () => {
         try {
@@ -64,7 +47,7 @@ function CopyBtn({ text }: { text: string }) {
     return (
         <button type="button" onClick={handle} className="btn btn-ghost" style={{ fontSize: "0.8rem", padding: "0.4rem 0.7rem", flexShrink: 0 }}>
             {copied ? <Check size={13} /> : <Copy size={13} />}
-            {copied ? "Copiado!" : "Copiar"}
+            {t(copied ? "copied" : "copy")}
         </button>
     );
 }
@@ -112,7 +95,7 @@ export default function DownloadContent() {
     const linuxRun = `chmod +x ${linuxFilename}\n./${linuxFilename}`;
 
     return (
-        <main className="download-page">
+        <div className="download-page">
             <div className="container">
                 {/* Header */}
                 <motion.div
@@ -127,9 +110,10 @@ export default function DownloadContent() {
                         {t("version")} {release.tag}
                     </div>
                     <h1 className="heading-lg download-page-title">{t("title")}</h1>
+                    <p>{t("lead")}</p>
                 </motion.div>
 
-                {/* Platform cards: one row of three; each card is a 5-row subgrid so its sections line up */}
+                {/* Platform cards: two per row; each card is a 6-row subgrid so its sections line up */}
                 <div className="download-platform-grid">
 
                     {/* === WINDOWS === */}
@@ -142,22 +126,20 @@ export default function DownloadContent() {
                         {/* Platform label */}
                         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                             <div className="feature-icon" style={{ width: 28, height: 28, margin: 0, flexShrink: 0 }}>
-                                <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
-                                </svg>
+                                <WindowsGlyph size={13} />
                             </div>
                             <span style={LABEL_STYLE}>Windows</span>
                         </div>
 
                         {/* Title + subtitle */}
                         <div>
-                            <h2 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "0.4rem" }}>AnimeCaos.exe</h2>
+                            <h2 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "0.4rem" }}>{t("win_title")}</h2>
                             <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>{t("sub")}</p>
                         </div>
 
                         {/* Spec pills */}
                         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                            {[formatInstallerSize(release.windows_size_bytes) ?? "~90MB", "Windows 10/11", "Standalone"].map(s => (
+                            {[formatInstallerSize(release.windows_size_bytes), "Windows 10/11", "x64"].filter(Boolean).map(s => (
                                 <span key={s} style={PILL_STYLE}>{s}</span>
                             ))}
                         </div>
@@ -177,7 +159,7 @@ export default function DownloadContent() {
 
                         {/* CTA: primary button row, then note + GitHub row (rows line up across cards) */}
                         <a
-                            href={release.windows_url ?? ""}
+                            href={release.windows_url ?? "/api/download/windows"}
                             id="download-exe-btn"
                             data-umami-event="download_click"
                             data-umami-event-channel="download_page"
@@ -197,7 +179,69 @@ export default function DownloadContent() {
                                 style={{ fontSize: "0.875rem", justifyContent: "center" }}
                             >
                                 <Github size={15} />
-                                Ver no GitHub
+                                {t("github_btn")}
+                            </a>
+                        </div>
+                    </motion.div>
+
+                    {/* === ANDROID === */}
+                    <motion.div
+                        id="android"
+                        initial={{ opacity: 0, y: 32 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        className="download-platform-card download-platform-card--android"
+                    >
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                            <div className="feature-icon" style={{ width: 28, height: 28, margin: 0, flexShrink: 0 }}>
+                                <AndroidGlyph size={15} />
+                            </div>
+                            <span style={LABEL_STYLE}>Android</span>
+                            <span className="download-new">{t("android_badge")}</span>
+                        </div>
+
+                        <div className="download-android-intro">
+                            <h2 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "0.4rem" }}>{t("android_title")}</h2>
+                            <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>{t("android_sub")}</p>
+                        </div>
+                        <Mascot name="phone" size={170} className="download-android-mascot" />
+
+                        <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                            {[formatInstallerSize(release.android_size_bytes), t("android_os"), "APK"].filter(Boolean).map(s => (
+                                <span key={s} style={PILL_STYLE}>{s}</span>
+                            ))}
+                        </div>
+
+                        <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1.25rem" }}>
+                            <p style={{ ...LABEL_STYLE, marginBottom: "0.9rem" }}>{t("android_steps_title")}</p>
+                            <ol className="download-steps">
+                                {(t.raw("android_steps") as string[]).map(text => <li key={text}>{text}</li>)}
+                            </ol>
+                        </div>
+
+                        <a
+                            href={release.android_url ?? "/api/download/android"}
+                            id="download-apk-btn"
+                            data-umami-event="download_click"
+                            data-umami-event-channel="download_page"
+                            data-umami-event-platform="android"
+                            className="btn btn-primary"
+                            style={{ justifyContent: "center", padding: "0.9rem 1.5rem" }}
+                        >
+                            <Download size={18} />
+                            {t("android_btn")}
+                        </a>
+                        <div className="download-platform-actions">
+                            <ReqBox text={t("android_note")} />
+                            <a
+                                href={GITHUB_REPO}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn btn-ghost"
+                                style={{ fontSize: "0.875rem", justifyContent: "center" }}
+                            >
+                                <Github size={15} />
+                                {t("github_btn")}
                             </a>
                         </div>
                     </motion.div>
@@ -260,7 +304,7 @@ export default function DownloadContent() {
                                 style={{ fontSize: "0.875rem", justifyContent: "center" }}
                             >
                                 <Github size={15} />
-                                Ver no GitHub
+                                {t("github_btn")}
                             </a>
                         </div>
                     </motion.div>
@@ -294,6 +338,7 @@ export default function DownloadContent() {
                         {/* Why there's no build: v3 (Go + Wails) ships for Windows and Linux only */}
                         <div style={{ borderTop: "1px solid var(--border)", paddingTop: "1.25rem" }}>
                             <p style={{ color: "var(--text-muted)", fontSize: "0.875rem", lineHeight: 1.7 }}>{t("mac_body")}</p>
+                            <Mascot name="waiting" size={130} className="download-mac-mascot" />
                         </div>
 
                         {/* No download on macOS: an empty button row keeps the rows below aligned */}
@@ -315,6 +360,6 @@ export default function DownloadContent() {
 
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

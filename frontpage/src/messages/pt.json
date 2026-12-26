@@ -4,167 +4,362 @@
     "about": "Sobre",
     "download": "Download",
     "howToUse": "Como Usar",
-    "contact": "Contato"
+    "contact": "Contato",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "menu": "Menu"
   },
   "hero": {
     "badge": "Open Source",
     "headline1": "AnimeCaos",
     "headline2": "Streaming de Anime",
     "headline3": "",
-    "sub": "O AnimeCaos reúne busca, reprodução e download de animes em um só app. Acompanhe suas listas no AniList e MyAnimeList e compartilhe o que está assistindo pelo Discord.",
+    "sub": "Encontre, assista e baixe animes no computador e, agora, também no Android. Leia mangás e leve sua lista do AniList e do MyAnimeList junto.",
     "cta_download": "Baixar AnimeCaos",
     "cta_github": "Ver no GitHub",
-    "cta_version": "Última versão"
+    "cta_version": "Última versão",
+    "new_android": "Novo: AnimeCaos para Android",
+    "terminal": [
+      "-> Pesquisando: attack on titan",
+      "✓ Fontes verificadas",
+      "✓ Capa AniList carregada",
+      "✓ Dublado e legendado",
+      "-> Reproduzindo EP 01..."
+    ]
   },
   "features": {
     "title": "Tudo que você precisa. Nada que você não precisa.",
-    "sub": "Trackers AniList e MyAnimeList, presença no Discord, player limpo e downloads offline.",
-    "items": [
-      {
+    "sub": "Animes, mangás, sua lista e seus downloads no Windows, no Linux e no Android.",
+    "start": "Iniciar",
+    "taskbar": "Barra de tarefas dos recursos",
+    "windows": {
+      "hub": {
         "title": "Hub Inteligente",
-        "desc": "Pesquisa unificada em múltiplas fontes brasileiras num comando só."
+        "task": "Hub",
+        "desc": "Digite um nome e o AnimeCaos procura em várias fontes brasileiras de uma vez."
       },
-      {
+      "player": {
         "title": "Player Limpo",
-        "desc": "Reprodução via mpv — leve, sem anúncio, sem popup, sem lentidão."
+        "task": "Player",
+        "desc": "Sem anúncio e sem popup. No computador ele roda em MPV; no Android, em um player nativo com janela flutuante."
       },
-      {
-        "title": "AniList + MyAnimeList",
-        "label": "Trackers",
-        "desc": "Acompanhe seu progresso, marque episódios assistidos e mantenha suas listas atualizadas pelo app."
+      "download": {
+        "title": "Baixando...",
+        "task": "Downloads",
+        "desc": "Baixe episódios e capítulos, até cinco ao mesmo tempo, e continue sem internet."
       },
-      {
-        "title": "Auto-Play",
-        "desc": "Detecta o fim do episódio e já abre o próximo automaticamente. Assista quantos quiser sem parar."
+      "install": {
+        "title": "Instalar",
+        "task": "Instalar",
+        "desc": "Instalador no Windows, AppImage no Linux e APK no Android. O player já vem junto."
       },
-      {
-        "title": "Download Offline",
-        "desc": "Baixe qualquer episódio em segundo plano com progresso em tempo real via yt-dlp."
+      "accounts": {
+        "title": "Contas",
+        "task": "Contas",
+        "desc": "Conecte sua conta e o episódio que você termina entra na sua lista, no computador ou no celular."
       },
-      {
-        "title": "Standalone",
-        "desc": "O instalador do Windows já inclui player e componentes. Instale e use sem dependências externas."
+      "next": {
+        "title": "Próximo episódio",
+        "task": "Auto-Play",
+        "desc": "O episódio acaba e o próximo começa sozinho. Também dá para pular abertura e encerramento."
       }
-    ]
+    },
+    "demo": {
+      "downloading": "Mob Psycho 100, episódio 1",
+      "installs": [
+        "Windows: instalador",
+        "Linux: AppImage",
+        "Android: APK"
+      ],
+      "accounts": [
+        "AniList conectado",
+        "MyAnimeList conectado"
+      ],
+      "watch_now": "Assistir agora",
+      "cancel": "Cancelar"
+    }
   },
   "stats": {
     "sources": "Fontes BR",
     "sources_val": "3+",
     "zero_ads": "Zero Anúncios",
     "zero_ads_val": "0",
-    "size": "Executável",
-    "size_val": "~90MB",
     "open_source": "Open Source",
     "open_source_val": "100%",
-    "downloads": "Downloads"
+    "downloads": "Downloads",
+    "platforms": "Plataformas",
+    "platforms_val": "3"
   },
   "download": {
-    "title": "Pronto para começar?",
-    "sub": "Instalador completo para Windows, com os componentes incluídos e sem dependências externas.",
+    "title": "Escolha onde assistir.",
+    "sub": "Instalador completo, com player e componentes incluídos.",
     "btn": "Baixar para Windows",
     "version": "Versão",
-    "note": "Não precisa instalar Python, mpv ou yt-dlp. O setup para Windows já inclui todos os componentes necessários.",
+    "note": "Não precisa instalar Python, MPV ou FFmpeg. O instalador já traz tudo.",
     "includes_title": "O que vem no pacote",
     "includes": [
-      "Player mpv integrado",
-      "yt-dlp para downloads offline",
+      "Player MPV integrado",
+      "Downloads de animes e mangás",
       "Trackers AniList e MyAnimeList",
       "Discord Rich Presence",
       "Busca em 3+ fontes brasileiras"
     ],
-    "linux_title": "AnimeCaos AppImage",
-    "linux_sub": "Baixe e execute em distribuições Linux x86_64.",
+    "linux_title": "AnimeCaos para Linux",
+    "linux_sub": "Um AppImage para distribuições x86_64.",
     "linux_btn": "Baixar para Linux",
     "linux_run_label": "Executar",
-    "linux_note": "Compatível com Linux x86_64. Dê permissão de execução ao AppImage antes de abrir.",
+    "linux_note": "Dê permissão de execução ao AppImage antes de abrir.",
     "mac_title": "AnimeCaos para macOS",
     "mac_sub": "Ainda não há build oficial para macOS na versão 3.",
     "mac_status": "Sem build oficial",
-    "mac_body": "O app atual é distribuído para Windows x64 e Linux x86_64. As instruções antigas com Python eram da versão anterior, que hoje fica em Legacy/ e não é mantida.",
+    "mac_body": "Hoje o AnimeCaos sai para Windows x64, Linux x86_64 e Android. As instruções antigas com Python eram da versão anterior, que fica em Legacy/ e não é mantida.",
     "mac_note": "Acompanhe as releases no GitHub para saber quando houver suporte a macOS.",
     "mac_btn": "Ver releases",
-    "cta_sub": "Disponível para Windows e Linux.",
-    "cta_btn": "Ver Downloads"
+    "lead": "O mesmo AnimeCaos no computador e no celular. É grátis e não tem anúncio.",
+    "win_title": "AnimeCaos para Windows",
+    "android_badge": "Novo",
+    "android_title": "AnimeCaos para Android",
+    "android_sub": "O app inteiro no celular, com player nativo e tudo que você baixou offline.",
+    "android_os": "Android 8 ou superior",
+    "android_btn": "Baixar APK para Android",
+    "android_steps_title": "Como instalar",
+    "android_steps": [
+      "Abra esta página no celular e baixe o APK.",
+      "Toque no arquivo e permita a instalação de apps dessa fonte.",
+      "Abra o AnimeCaos. Se você já usa no PC, restaure seu backup em Ajustes."
+    ],
+    "android_note": "O APK é distribuído aqui e no GitHub, não na Play Store. Por isso o Android pede sua permissão na primeira instalação.",
+    "github_btn": "Ver no GitHub",
+    "copy": "Copiar",
+    "copied": "Copiado!"
   },
   "about": {
-    "eyebrow": "App desktop · release {version}",
-    "title": "Uma nova fase, em Go.",
-    "p1": "O AnimeCaos 3.0.0 é a primeira versão pública depois da refatoração: um app desktop para descobrir e assistir animes, organizar sua biblioteca e ler mangás.",
-    "p2": "O aplicativo foi reconstruído em Go com Wails 2. A interface usa React e TypeScript; os recursos centrais agora rodam no backend Go. O código Python anterior permanece em Legacy/ e não faz parte do app distribuído.",
+    "eyebrow": "Windows, Linux e Android · release {version}",
+    "title": "Feito em Go. Agora no seu bolso.",
+    "p1": "O AnimeCaos é um app para descobrir e assistir animes, organizar sua biblioteca e ler mangás no computador e no Android.",
+    "p2": "O app foi reconstruído em Go. No desktop ele roda com Wails 2; no Android, o mesmo núcleo em Go trabalha com um player nativo em Kotlin. A interface usa React e TypeScript nos dois. O código Python anterior ficou em Legacy/ e não faz parte do app distribuído.",
     "release_btn": "Baixar {version}",
     "release_card_label": "Build atual",
-    "runtime_label": "Runtime desktop",
+    "runtime_label": "Núcleo",
     "interface_label": "Interface",
     "legacy_note": "O app distribuído não depende do projeto Python legado.",
     "tech_title": "Stack do aplicativo",
     "stack_go": "Backend e recursos centrais",
-    "stack_wails": "Aplicativo desktop nativo",
+    "stack_wails": "Aplicativo de Windows e Linux",
     "stack_frontend": "Interface do aplicativo",
     "stack_media": "Reprodução e processamento de mídia",
     "features_title": "O que o AnimeCaos reúne",
     "anime_title": "Anime",
-    "anime_desc": "Busca em várias fontes, temporadas, episódios, reprodução com MPV, Minha Lista, histórico e downloads.",
+    "anime_desc": "Busca em várias fontes, temporadas, episódios dublados e legendados, Minha Lista, histórico e downloads.",
     "manga_title": "Mangás",
-    "manga_desc": "Catálogo MangaDex, leitor contínuo ou por páginas e capítulos para baixar em CBZ.",
+    "manga_desc": "Catálogo MangaDex, leitor contínuo ou por páginas e capítulos para ler sem internet.",
     "integrations_title": "Contas e integrações",
-    "integrations_desc": "Sincronização com AniList e presença opcional no Discord. O primeiro login do MyAnimeList ainda está em validação na v3.0.0.",
+    "integrations_desc": "Progresso no AniList e no MyAnimeList, e presença opcional no Discord.",
     "distribution_title": "Distribuição",
-    "distribution_desc": "Pacotes para Windows x64 e Linux x86_64 com runtimes de mídia e navegador incluídos.",
+    "distribution_desc": "Instalador para Windows x64, AppImage para Linux x86_64 e APK para Android 8 ou superior. O backup de um funciona no outro.",
     "open_title": "Código aberto",
-    "open_desc": "O repositório é público no GitHub. O app atual roda em Go; a versão anterior em Python foi preservada em Legacy/. Issues, contribuições e forks são bem-vindos.",
-    "repo_link_label": "Abrir repositório AnimeCaos no GitHub"
+    "open_desc": "O repositório é público no GitHub, com o app de desktop e o de Android. A versão Android foi iniciada por @Deathfindyou. Issues, contribuições e forks são bem-vindos.",
+    "repo_link_label": "Abrir repositório AnimeCaos no GitHub",
+    "stack_android": "Aplicativo e player do Android"
   },
   "howto": {
     "title": "Como Usar",
-    "sub": "Quatro passos. Cinco minutos. Anime rodando.",
+    "sub": "Quatro passos, no computador ou no celular.",
     "steps": [
       {
         "num": "01",
         "title": "Baixe o AnimeCaos",
-        "desc": "No Windows, baixe e execute o instalador completo. Ele já inclui os componentes necessários, sem exigir ferramentas externas."
+        "desc": "No Windows, rode o instalador. No Linux, dê permissão ao AppImage. No Android, baixe o APK e permita a instalação de apps dessa fonte."
       },
       {
         "num": "02",
-        "title": "Pesquise um Anime",
-        "desc": "Digite o nome no campo de busca. O fuzzy search encontra o título mesmo com erros de digitação."
+        "title": "Pesquise um anime",
+        "desc": "Digite o nome no campo de busca. O app procura nas fontes disponíveis e junta os resultados."
       },
       {
         "num": "03",
-        "title": "Selecione o Episódio",
-        "desc": "Escolha a fonte e o episódio. O app mostra capa e sinopse e integra seu progresso com AniList e MyAnimeList."
+        "title": "Selecione o episódio",
+        "desc": "Escolha a temporada, o episódio e se quer dublado ou legendado. Conecte o AniList ou o MyAnimeList se quiser guardar seu progresso lá."
       },
       {
         "num": "04",
-        "title": "Assista ou Baixe",
-        "desc": "Clique em Reproduzir para abrir no mpv, ou em Baixar para salvar em background em ~/Downloads/Animecaos."
+        "title": "Assista ou baixe",
+        "desc": "Toque em Assistir para abrir o player ou em Baixar para ver depois, sem internet."
       }
-    ]
+    ],
+    "cta": "Baixar AnimeCaos"
   },
   "contact": {
     "title": "Fale com a gente",
     "sub": "Bug? Sugestão? Quer contribuir? Chega junto.",
     "issue": "Abrir uma Issue no GitHub",
-    "links_title": "Links"
+    "links_title": "Links",
+    "socials": {
+      "github": "Código e projetos",
+      "x": "Novidades e posts",
+      "discord": "Chat direto",
+      "instagram": "Conteúdo e novidades",
+      "linkedin": "Profissional",
+      "email": "Direto na caixa"
+    }
   },
   "screenshots": {
     "label": "Preview",
     "title": "Veja o app em ação",
-    "caption_app": "Tela principal — busca, biblioteca e gerenciamento de animes",
-    "caption_search": "Busca com capas dinâmicas e metadados do AniList e MyAnimeList",
-    "caption_detail": "Detalhes do anime com sinopse, capa e lista de episódios",
-    "caption_player": "Player integrado com suporte a auto-play e download"
+    "sub": "As mesmas funções, em um layout próprio para cada tela.",
+    "switch_label": "Escolha a versão do app",
+    "desktop": "Computador",
+    "mobile": "Celular",
+    "prev": "Tela anterior",
+    "next": "Próxima tela",
+    "pause": "Pausar troca automática",
+    "play": "Retomar troca automática",
+    "open": "Ampliar tela: {name}",
+    "go": "Mostrar tela: {name}",
+    "gallery_desktop": "Telas do AnimeCaos no computador",
+    "gallery_mobile": "Telas do AnimeCaos no celular",
+    "desktop_shots": [
+      {
+        "name": "Início",
+        "desc": "Os destaques da temporada e o que você deixou pela metade."
+      },
+      {
+        "name": "Busca",
+        "desc": "Resultados de várias fontes em uma página só."
+      },
+      {
+        "name": "Página do anime",
+        "desc": "Sinopse, temporadas e a lista de episódios."
+      },
+      {
+        "name": "Minha lista",
+        "desc": "Tudo que você salvou para assistir."
+      },
+      {
+        "name": "Histórico",
+        "desc": "Volte ao episódio no ponto em que parou."
+      },
+      {
+        "name": "Downloads",
+        "desc": "Episódios salvos para ver sem internet."
+      },
+      {
+        "name": "Mangás",
+        "desc": "Categorias e destaques do MangaDex."
+      },
+      {
+        "name": "Biblioteca de mangás",
+        "desc": "Suas leituras em andamento."
+      }
+    ],
+    "mobile_shots": [
+      {
+        "name": "Início",
+        "desc": "Destaques e o botão para continuar de onde parou."
+      },
+      {
+        "name": "Busca",
+        "desc": "Resultados de várias fontes, na largura do celular."
+      },
+      {
+        "name": "Anime",
+        "desc": "Dublado ou legendado, com as temporadas separadas."
+      },
+      {
+        "name": "Player",
+        "desc": "Tela cheia, avanço de 10 segundos e janela flutuante."
+      },
+      {
+        "name": "Catálogo",
+        "desc": "Filtre por gênero, ano, formato e nota."
+      },
+      {
+        "name": "Minha lista",
+        "desc": "Sua lista sempre à mão."
+      },
+      {
+        "name": "Histórico",
+        "desc": "Continue o episódio pelo celular."
+      },
+      {
+        "name": "Downloads",
+        "desc": "Assista no ônibus, no avião ou sem sinal."
+      },
+      {
+        "name": "Mangás",
+        "desc": "Descubra o que ler em seguida."
+      },
+      {
+        "name": "Capítulos",
+        "desc": "Escolha o idioma e baixe os capítulos."
+      },
+      {
+        "name": "Leitor",
+        "desc": "Rolagem contínua ou página por página."
+      },
+      {
+        "name": "Ajustes",
+        "desc": "Tema, áudio preferido, contas e backup."
+      }
+    ]
   },
   "social": {
     "label": "Comunidade",
     "title": "Acompanhe",
     "sub": "Novidades, releases e bastidores no Twitter e Instagram.",
     "follow_now": "+seguir agora",
-    "follow_twitter": "Seguir no X",
-    "follow_instagram": "Seguir no Instagram"
+    "open_x": "Abrir perfil no X",
+    "open_instagram": "Abrir perfil no Instagram",
+    "prev": "Post anterior",
+    "next": "Próximo post",
+    "post": "Post {n}"
   },
   "footer": {
     "made": "Feito com ☕ por",
-    "rights": "Projeto open source — MIT License",
-    "disclaimer": "Este projeto é apenas um webscraper de links públicos. O conteúdo é de responsabilidade de seus respectivos proprietários."
+    "rights": "Projeto open source para Windows, Linux e Android.",
+    "disclaimer": "Este projeto é apenas um webscraper de links públicos. O conteúdo é de responsabilidade de seus respectivos proprietários.",
+    "pages": "Páginas",
+    "links": "Links"
+  },
+  "window": {
+    "minimize": "Minimizar janela",
+    "close": "Fechar janela",
+    "reopen": "Reabrir janela"
+  },
+  "ask": {
+    "title": "Pergunta que eu respondo.",
+    "download": "Baixar AnimeCaos",
+    "items": {
+      "find": {
+        "q": "Como eu acho um anime?",
+        "tag": "Hub Inteligente",
+        "a": "Digita o nome que eu procuro em várias fontes brasileiras de uma vez."
+      },
+      "ads": {
+        "q": "Tem anúncio?",
+        "tag": "Player Limpo",
+        "a": "Nenhum, e nem popup. É só o player e o seu episódio."
+      },
+      "offline": {
+        "q": "Dá para ver sem internet?",
+        "tag": "Download Offline",
+        "a": "Dá! Baixe episódios e capítulos, até cinco ao mesmo tempo, e continue offline."
+      },
+      "devices": {
+        "q": "Roda no meu aparelho?",
+        "tag": "Standalone",
+        "a": "Se for Windows, Linux ou Android, roda. O player já vem junto."
+      },
+      "list": {
+        "q": "E a minha lista?",
+        "tag": "AniList + MyAnimeList",
+        "a": "Conecte o AniList ou o MyAnimeList. Terminou o episódio, eu marco por você."
+      },
+      "next": {
+        "q": "Preciso apertar próximo?",
+        "tag": "Auto-Play",
+        "a": "Não. O próximo começa sozinho, e dá para pular abertura e encerramento."
+      }
+    }
   }
 }

@@ -53,13 +53,17 @@ async function githubJson<T>(path: string, cache: GithubCache): Promise<T | null
 
 export const fetchLatestRelease = (cache: GithubCache) => githubJson<GithubRelease>("/releases/latest", cache);
 
-export const fetchReleases = (cache: GithubCache) => githubJson<GithubRelease[]>("/releases", cache);
+export const fetchReleases = (cache: GithubCache) => githubJson<GithubRelease[]>("/releases?per_page=100", cache);
 
 export const findWindowsInstaller = (release: GithubRelease) =>
   release.assets?.find((asset) => /windows.*setup\.exe$/i.test(asset.name));
 
 export const findLinuxAppImage = (release: GithubRelease) =>
   release.assets?.find((asset) => asset.name.toLowerCase().endsWith(".appimage"));
+
+// Anchored at the end so the .apk.sha256 checksum never matches.
+export const findAndroidApk = (release: GithubRelease) =>
+  release.assets?.find((asset) => /android.*\.apk$/i.test(asset.name));
 
 /** Redirect targets must be this repository's release assets on github.com. */
 export function isTrustedAssetUrl(url: string): boolean {
@@ -83,6 +87,8 @@ export function toLatestRelease(release: GithubRelease, changelog: string[] = []
     windows_size_bytes: findWindowsInstaller(release)?.size ?? null,
     linux_filename: findLinuxAppImage(release)?.name ?? null,
     linux_url: "/api/download/linux",
+    android_url: "/api/download/android",
+    android_size_bytes: findAndroidApk(release)?.size ?? null,
     changelog,
   };
 }

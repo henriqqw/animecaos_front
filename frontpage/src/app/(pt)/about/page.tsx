@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import PageWrapper from "@/components/layout/PageWrapper";
 import AboutContent from "@/components/sections/AboutContent";
 import { buildLocalizedMetadata } from "@/lib/seo";
@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AboutPage() {
+  setRequestLocale("pt");
   return (
     <PageWrapper locale="pt">
       <AboutContent />

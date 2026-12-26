@@ -8,6 +8,9 @@ export interface LatestRelease {
   windows_size_bytes: number | null;
   linux_filename: string | null;
   linux_url: string | null;
+  android_url: string | null;
+  /** Android APK size in bytes, when GitHub reports it. */
+  android_size_bytes: number | null;
   changelog: string[];
 }
 
@@ -30,14 +33,21 @@ export interface DownloadsResponse {
  * /api/download/*, which resolve the real latest release on every click.
  */
 export const FALLBACK_RELEASE: LatestRelease = {
-  tag: "v3.0.6",
-  version: "3.0.6",
+  tag: "v3.4.0",
+  version: "3.4.0",
   windows_url: "/api/download/windows",
   windows_size_bytes: null,
-  linux_filename: "AnimeCaos-3.0.6-x86_64.AppImage",
+  linux_filename: "AnimeCaos-3.4.0-x86_64.AppImage",
   linux_url: "/api/download/linux",
+  android_url: "/api/download/android",
+  android_size_bytes: null,
   changelog: [],
 };
+
+/** True when version `a` is newer than `b` (plain x.y.z, as published in the release tags). */
+export function isNewerVersion(a: string, b: string): boolean {
+  return a.localeCompare(b, "en", { numeric: true }) > 0;
+}
 
 /** "~93MB"-style label for an installer size, or null when unknown. */
 export function formatInstallerSize(bytes: number | null): string | null {

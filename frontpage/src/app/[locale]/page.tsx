@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { setRequestLocale } from "next-intl/server";
+import JsonLd from "@/components/layout/JsonLd";
 import PageWrapper from "@/components/layout/PageWrapper";
 import Hero from "@/components/sections/Hero";
 import Features from "@/components/sections/Features";
 import Stats from "@/components/sections/Stats";
 import Screenshots from "@/components/sections/Screenshots";
-import DownloadCTA from "@/components/sections/DownloadCTA";
+import AskMascot from "@/components/sections/AskMascot";
 import SocialFeed from "@/components/sections/SocialFeed";
 import {
   buildLocalizedMetadata,
@@ -35,9 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           "animes dublados",
           "animes legendados",
           "app de anime",
+    "app de anime android",
+    "animecaos apk",
           "anime sem anuncios",
         ]
-      : ["AnimeCaos", "watch anime", "anime download", "anime player", "free anime", "desktop anime player", "ad-free anime"],
+      : ["AnimeCaos", "watch anime", "anime download", "anime player", "free anime", "desktop anime player", "android anime app", "animecaos apk", "ad-free anime"],
   });
 }
 
@@ -57,20 +60,17 @@ const getSitelinksJsonLd = () => {
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  setRequestLocale(locale);
 
   return (
     <PageWrapper locale={locale}>
-      <Script
-        id="sitelinks-ld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(getSitelinksJsonLd()) }}
-      />
+      <JsonLd data={getSitelinksJsonLd()} />
       <Hero locale={locale} />
       <Features />
       <Stats />
       <Screenshots />
       <SocialFeed />
-      <DownloadCTA />
+      <AskMascot />
     </PageWrapper>
   );
 }

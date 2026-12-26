@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Github, Twitter, Mail, MessageCircle, Instagram, Linkedin, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Mascot from "@/components/ui/Mascot";
 
 const SOCIALS = [
     {
@@ -10,50 +11,50 @@ const SOCIALS = [
         label: "GitHub",
         handle: "@henriqqw",
         href: "https://github.com/henriqqw",
-        desc: "Código & Projetos",
+        descKey: "github",
     },
     {
         icon: Twitter,
         label: "Twitter / X",
         handle: "@getanimecaos",
         href: "https://x.com/getanimecaos",
-        desc: "Updates & posts",
+        descKey: "x",
     },
     {
         icon: MessageCircle,
         label: "Discord",
         handle: "chaosphory",
         href: "https://discord.com/users/chaosphory",
-        desc: "Chat direto",
+        descKey: "discord",
     },
     {
         icon: Instagram,
         label: "Instagram",
         handle: "@getanimecaos",
         href: "https://www.instagram.com/getanimecaos/",
-        desc: "Conteúdo & updates",
+        descKey: "instagram",
     },
     {
         icon: Linkedin,
         label: "LinkedIn",
         handle: "henrique-lanzoni",
         href: "https://www.linkedin.com/in/henrique-lanzoni-ab0828371/",
-        desc: "Profissional",
+        descKey: "linkedin",
     },
     {
         icon: Mail,
         label: "Email",
         handle: "lanzonicmpny13@gmail.com",
         href: "mailto:lanzonicmpny13@gmail.com",
-        desc: "Direto na caixa",
+        descKey: "email",
     },
-];
+] as const;
 
 export default function ContactContent() {
     const t = useTranslations("contact");
 
     return (
-        <main className="contact-page">
+        <div className="contact-page">
             <div className="container">
                 {/* Header */}
                 <motion.div
@@ -79,9 +80,7 @@ export default function ContactContent() {
                     className="contact-issue-card"
                 >
                     <div className="contact-issue-main">
-                        <div className="contact-issue-icon">
-                            <Github size={20} />
-                        </div>
+                        <Mascot name="bug" size={130} className="contact-mascot" />
                         <div>
                             <p style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "0.2rem" }}>{t("issue")}</p>
                             <p style={{ fontSize: "0.83rem", color: "var(--text-muted)" }}>
@@ -103,7 +102,7 @@ export default function ContactContent() {
                 </motion.p>
 
                 <div className="contact-social-grid">
-                    {SOCIALS.map(({ icon: Icon, label, handle, href, desc }, i) => (
+                    {SOCIALS.map(({ icon: Icon, label, handle, href, descKey }, i) => (
                         <motion.a
                             key={i}
                             href={href}
@@ -125,12 +124,12 @@ export default function ContactContent() {
                                 </p>
                             </div>
                             <p className="contact-social-desc">
-                                {desc}
+                                {t(`socials.${descKey}`)}
                             </p>
                         </motion.a>
                     ))}
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

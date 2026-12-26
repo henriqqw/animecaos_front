@@ -75,7 +75,6 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     } = props;
 
     const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
-    const interpolatedSettingsRef = useRef<string[]>([]);
     const mousePositionRef = useMousePositionRef(containerRef);
     const lastPositionRef = useRef({ x: Number.NaN, y: Number.NaN });
 
@@ -116,7 +115,7 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
             return norm;
         };
 
-        letterRefs.current.forEach((letterRef, index) => {
+        letterRefs.current.forEach((letterRef) => {
             if (!letterRef) return;
 
             const rect = letterRef.getBoundingClientRect();
@@ -137,7 +136,6 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
                 })
                 .join(", ");
 
-            interpolatedSettingsRef.current[index] = newSettings;
             letterRef.style.fontVariationSettings = newSettings;
         });
     });
@@ -164,7 +162,7 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
                                 }}
                                 style={{
                                     display: "inline-block",
-                                    fontVariationSettings: interpolatedSettingsRef.current[currentLetterIndex],
+                                    fontVariationSettings: fromFontVariationSettings,
                                 }}
                                 aria-hidden="true"
                             >

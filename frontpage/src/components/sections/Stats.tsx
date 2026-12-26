@@ -3,8 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRelease } from "@/lib/release/context";
-import { formatInstallerSize, type DownloadsResponse } from "@/lib/release/types";
+import { useTotalDownloads } from "@/lib/release/context";
 
 type CountParts = {
     prefix: string;
@@ -57,20 +56,12 @@ function CountUp({ end, prefix = "", suffix = "" }: { end: number | null; prefix
 
 export default function Stats() {
     const t = useTranslations("stats");
-    const [downloads, setDownloads] = useState<number | null>(null);
-    const release = useRelease();
-
-    useEffect(() => {
-        fetch("/api/github-downloads")
-            .then((r) => r.json())
-            .then((d: DownloadsResponse) => setDownloads(d.total))
-            .catch(() => null);
-    }, []);
+    const downloads = useTotalDownloads();
 
     const items: Array<{ label: string; value: string }> = [
         { label: t("sources"), value: t("sources_val") },
         { label: t("zero_ads"), value: t("zero_ads_val") },
-        { label: t("size"), value: formatInstallerSize(release.windows_size_bytes) ?? t("size_val") },
+        { label: t("platforms"), value: t("platforms_val") },
         { label: t("open_source"), value: t("open_source_val") },
     ];
 
@@ -81,7 +72,7 @@ export default function Stats() {
                 <div
                     style={{
                         display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
                         gap: "2rem",
                     }}
                 >

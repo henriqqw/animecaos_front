@@ -53,7 +53,7 @@ export default function Footer({ locale }: FooterProps) {
                     <div>
                         <div style={{ display: "flex", alignItems: "center", marginBottom: "0.75rem" }}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/wordmark.png" alt="AnimeCaos" className="footer-wordmark" width={1040} height={544} />
+                            <img src="/wordmark-sm.webp" alt="AnimeCaos" className="footer-wordmark" width={1040} height={544} />
                         </div>
                         <p style={{ fontSize: "0.95rem", color: "var(--text-muted)", lineHeight: 1.6, maxWidth: 240 }}>
                             {t("rights")}
@@ -63,7 +63,7 @@ export default function Footer({ locale }: FooterProps) {
                     {/* Nav links */}
                     <div>
                         <p style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.75rem" }}>
-                            Pages
+                            {t("pages")}
                         </p>
                         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                             {navLinks.map((l) => (
@@ -83,7 +83,7 @@ export default function Footer({ locale }: FooterProps) {
                     {/* Social */}
                     <div>
                         <p style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.75rem" }}>
-                            Links
+                            {t("links")}
                         </p>
                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                             {LINKS.map(({ icon: Icon, label, href }) => (

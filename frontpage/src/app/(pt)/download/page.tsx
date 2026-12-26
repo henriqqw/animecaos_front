@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { setRequestLocale } from "next-intl/server";
+import JsonLd from "@/components/layout/JsonLd";
 import PageWrapper from "@/components/layout/PageWrapper";
 import DownloadContent from "@/components/sections/DownloadContent";
 import { buildLocalizedMetadata, SITE_URL } from "@/lib/seo";
@@ -9,32 +10,29 @@ export const metadata: Metadata = buildLocalizedMetadata({
   locale: "pt",
   pathname: "/download",
   title: "Download do AnimeCaos",
-  description: "Baixe o instalador completo do AnimeCaos para Windows, com o player e as ferramentas incluídos, sem dependências externas.",
+  description: "Baixe o AnimeCaos para Windows, Linux e Android. Instalador completo, AppImage e APK oficiais, grátis e sem anúncios.",
 });
 
 export default async function DownloadPage() {
+  setRequestLocale("pt");
   const latest = await getDisplayedRelease();
 
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "AnimeCaos",
-    operatingSystem: "Windows",
+    operatingSystem: "Windows, Linux, Android",
     applicationCategory: "MultimediaApplication",
     softwareVersion: latest.version,
-    downloadUrl: `${SITE_URL}/api/download/windows`,
+    downloadUrl: `${SITE_URL}/download`,
     offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
-    description: "App desktop open source para animes, com trackers AniList e MyAnimeList, Discord Rich Presence e instalador completo para Windows.",
+    description: "App open source para assistir e baixar animes e ler mangás no Windows, no Linux e no Android, com AniList e MyAnimeList.",
     publisher: { "@type": "Organization", name: "caosdev", url: "https://caosdev.vercel.app" },
   };
 
   return (
     <PageWrapper locale="pt">
-      <Script
-        id="software-ld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
-      />
+      <JsonLd data={softwareJsonLd} />
       <DownloadContent />
     </PageWrapper>
   );

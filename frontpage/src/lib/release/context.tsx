@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { FALLBACK_RELEASE, type DownloadsResponse, type LatestRelease, type ReleaseChangelog } from "./types";
+import { FALLBACK_RELEASE, isNewerVersion, type DownloadsResponse, type LatestRelease, type ReleaseChangelog } from "./types";
 
 const FALLBACK_CHANGELOGS: ReleaseChangelog[] = [
   {
@@ -63,23 +63,31 @@ const FALLBACK_CHANGELOGS: ReleaseChangelog[] = [
 interface ReleaseContextValue {
   release: LatestRelease;
   changelogs: ReleaseChangelog[];
+  /** Downloads across every release, or null while loading or when GitHub is unreachable. */
+  totalDownloads: number | null;
 }
 
 const ReleaseContext = createContext<ReleaseContextValue>({
   release: FALLBACK_RELEASE,
   changelogs: FALLBACK_CHANGELOGS,
+  totalDownloads: null,
 });
 
 export function ReleaseProvider({ children, initialRelease }: { children: ReactNode; initialRelease?: LatestRelease }) {
   // The layout resolves the release on the server, so the first render already has the real version.
   const [release, setRelease] = useState<LatestRelease>(initialRelease ?? FALLBACK_RELEASE);
   const [changelogs, setChangelogs] = useState<ReleaseChangelog[]>(FALLBACK_CHANGELOGS);
+  const [totalDownloads, setTotalDownloads] = useState<number | null>(null);
 
   useEffect(() => {
     fetch("/api/github-downloads")
-      .then((r) => r.json())
-      .then((d: DownloadsResponse) => {
-        if (d.latest) setRelease(d.latest);
+      .then((r) => (r.ok ? (r.json() as Promise<DownloadsResponse>) : null))
+      .then((d) => {
+        if (!d) return;
+        setTotalDownloads(d.total);
+        // Page and API are cached separately and either can be the stale one: only ever move forward.
+        const latest = d.latest;
+        if (latest) setRelease((current) => (isNewerVersion(latest.version, current.version) ? latest : current));
         if (d.changelogs?.length) {
           const apiTags = new Set(d.changelogs.map((c) => c.tag));
           const merged = [
@@ -93,7 +101,7 @@ export function ReleaseProvider({ children, initialRelease }: { children: ReactN
   }, []);
 
   return (
-    <ReleaseContext.Provider value={{ release, changelogs }}>
+    <ReleaseContext.Provider value={{ release, changelogs, totalDownloads }}>
       {children}
     </ReleaseContext.Provider>
   );
@@ -101,6 +109,10 @@ export function ReleaseProvider({ children, initialRelease }: { children: ReactN
 
 export function useRelease(): LatestRelease {
   return useContext(ReleaseContext).release;
+}
+
+export function useTotalDownloads(): number | null {
+  return useContext(ReleaseContext).totalDownloads;
 }
 
 export function useChangelogs(): ReleaseChangelog[] {

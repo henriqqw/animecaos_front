@@ -2,9 +2,11 @@
 
 import { useEffect, useState, type AnimationEvent } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Download } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useRelease } from "@/lib/release/context";
+import { useLocale, useTranslations } from "next-intl";
+import Mascot from "@/components/ui/Mascot";
+import { localizePath } from "@/lib/locale-paths";
 
 const stepSequence = {
     hidden: {},
@@ -27,7 +29,7 @@ const TOUR_START_DELAY_MS = 900;
 
 export default function HowToContent() {
     const t = useTranslations("howto");
-    const release = useRelease();
+    const locale = useLocale();
     const steps = t.raw("steps") as Array<{ num: string; title: string; desc: string }>;
 
     // Tour: phases 0..n-1 walk the steps, phase n spotlights the download button, then it loops.
@@ -53,7 +55,7 @@ export default function HowToContent() {
     const stepState = (i: number) => (i < phase ? "is-done" : i === phase ? "is-current" : "is-upcoming");
 
     return (
-        <main className="howto-page">
+        <div className="howto-page">
             <div className="container">
                 {/* Header */}
                 <motion.div
@@ -68,6 +70,8 @@ export default function HowToContent() {
                 </motion.div>
 
                 {/* Steps */}
+                <div className="howto-stage">
+                <Mascot name="curious" size={190} className="howto-mascot" />
                 <motion.div
                     className={`howto-steps${running ? " is-running" : ""}`}
                     variants={stepSequence}
@@ -95,6 +99,8 @@ export default function HowToContent() {
                     ))}
                 </motion.div>
 
+                </div>
+
                 {/* CTA */}
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
@@ -103,20 +109,19 @@ export default function HowToContent() {
                     transition={{ duration: 0.6 }}
                     className={`howto-cta${phase === ctaPhase ? " is-spotlit" : ""}`}
                 >
-                    <a
-                        href={release.windows_url ?? ""}
+                    <Link
+                        href={localizePath(locale, "/download")}
                         id="howto-download-btn"
                         data-analytics-channel="howto_cta"
-                        data-umami-event="download_click"
-                        data-umami-event-channel="howto"
+                        data-umami-event="howto_cta_downloads"
                         className="btn btn-primary howto-download-button"
                         onAnimationEnd={onSpotlightEnd}
                     >
                         <Download size={18} />
-                        Baixar AnimeCaos
-                    </a>
+                        {t("cta")}
+                    </Link>
                 </motion.div>
             </div>
-        </main>
+        </div>
     );
 }

@@ -12,9 +12,12 @@ import {
     PackageCheck,
     Radio,
     ShieldCheck,
+    Smartphone,
 } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { BrandRow, type BrandName } from "@/components/ui/BrandIcons";
+import Mascot from "@/components/ui/Mascot";
 import PixelWindow from "@/components/ui/PixelWindow";
 import { localizePath } from "@/lib/locale-paths";
 import { useRelease } from "@/lib/release/context";
@@ -22,15 +25,16 @@ import { useRelease } from "@/lib/release/context";
 const STACK = [
     { icon: Code2, name: "Go", detailKey: "stack_go" },
     { icon: MonitorPlay, name: "Wails 2", detailKey: "stack_wails" },
+    { icon: Smartphone, name: "Kotlin + Media3", detailKey: "stack_android" },
     { icon: Code2, name: "React + TypeScript", detailKey: "stack_frontend" },
     { icon: Music2, name: "MPV + FFmpeg", detailKey: "stack_media" },
 ];
 
-const CAPABILITIES = [
+const CAPABILITIES: { icon: typeof Radio; titleKey: string; descKey: string; index: string; brands?: readonly BrandName[] }[] = [
     { icon: MonitorPlay, titleKey: "anime_title", descKey: "anime_desc", index: "01" },
     { icon: BookOpen, titleKey: "manga_title", descKey: "manga_desc", index: "02" },
-    { icon: Radio, titleKey: "integrations_title", descKey: "integrations_desc", index: "03" },
-    { icon: PackageCheck, titleKey: "distribution_title", descKey: "distribution_desc", index: "04" },
+    { icon: Radio, titleKey: "integrations_title", descKey: "integrations_desc", index: "03", brands: ["anilist", "myanimelist", "discord"] },
+    { icon: PackageCheck, titleKey: "distribution_title", descKey: "distribution_desc", index: "04", brands: ["windows", "linux", "android"] },
 ];
 
 export default function AboutContent() {
@@ -39,7 +43,7 @@ export default function AboutContent() {
     const release = useRelease();
 
     return (
-        <main className="about-page">
+        <div className="about-page">
             <div className="container about-container">
                 <motion.section
                     className="about-hero"
@@ -64,13 +68,14 @@ export default function AboutContent() {
                     </div>
 
                     <div className="about-build-window" aria-label={t("release_card_label")}>
+                        <Mascot name="reading" size={260} className="about-mascot" />
                         <PixelWindow title={`AnimeCaos — ${t("release_card_label")}`}>
                         <div className="about-build-body">
                             <div className="about-build-meta">
                                 <p className="about-build-caption">{t("runtime_label")}</p>
                                 <span className="about-build-version">{release.tag}</span>
                             </div>
-                            <strong>Go <span>+</span> Wails 2</strong>
+                            <strong>Go <span>+</span> Wails 2 <span>/</span> Kotlin</strong>
                             <div className="about-build-divider" />
                             <p className="about-build-caption">{t("interface_label")}</p>
                             <strong>React <span>+</span> TypeScript</strong>
@@ -98,7 +103,7 @@ export default function AboutContent() {
                                 <span className="about-card-icon"><Icon size={19} strokeWidth={1.8} /></span>
                                 <span className="about-card-copy">
                                     <strong>{name}</strong>
-                                    <small>{t(detailKey as "stack_go" | "stack_wails" | "stack_frontend" | "stack_media")}</small>
+                                    <small>{t(detailKey as "stack_go" | "stack_wails" | "stack_android" | "stack_frontend" | "stack_media")}</small>
                                 </span>
                             </motion.article>
                         ))}
@@ -111,7 +116,7 @@ export default function AboutContent() {
                         <h2 id="about-capabilities-title">{t("features_title")}</h2>
                     </div>
                     <div className="about-capability-grid">
-                        {CAPABILITIES.map(({ icon: Icon, titleKey, descKey, index }, i) => (
+                        {CAPABILITIES.map(({ icon: Icon, titleKey, descKey, index, brands }, i) => (
                             <motion.article
                                 className="about-capability-card"
                                 key={titleKey}
@@ -126,6 +131,7 @@ export default function AboutContent() {
                                 </div>
                                 <h3>{t(titleKey as "anime_title" | "manga_title" | "integrations_title" | "distribution_title")}</h3>
                                 <p>{t(descKey as "anime_desc" | "manga_desc" | "integrations_desc" | "distribution_desc")}</p>
+                                {brands && <BrandRow names={brands} className="about-capability-brands" />}
                             </motion.article>
                         ))}
                     </div>
@@ -138,7 +144,7 @@ export default function AboutContent() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.35 }}
                 >
-                    <div className="about-open-icon"><Github size={22} /></div>
+                    <Mascot name="heart" size={120} className="about-open-mascot" />
                     <div className="about-open-copy">
                         <span className="about-section-index">{"// 03 · OPEN SOURCE"}</span>
                         <h2>{t("open_title")}</h2>
@@ -149,6 +155,6 @@ export default function AboutContent() {
                     </a>
                 </motion.section>
             </div>
-        </main>
+        </div>
     );
 }
