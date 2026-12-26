@@ -121,21 +121,15 @@
     "copied": "Copiado!"
   },
   "about": {
-    "eyebrow": "Windows, Linux e Android · release {version}",
-    "title": "Feito em Go. Agora no seu bolso.",
+    "title": "A locadora de anime que cabe no seu bolso.",
     "p1": "O AnimeCaos é um app para descobrir e assistir animes, organizar sua biblioteca e ler mangás no computador e no Android.",
-    "p2": "O app foi reconstruído em Go. No desktop ele roda com Wails 2; no Android, o mesmo núcleo em Go trabalha com um player nativo em Kotlin. A interface usa React e TypeScript nos dois. O código Python anterior ficou em Legacy/ e não faz parte do app distribuído.",
     "release_btn": "Baixar {version}",
-    "release_card_label": "Build atual",
-    "runtime_label": "Núcleo",
-    "interface_label": "Interface",
-    "legacy_note": "O app distribuído não depende do projeto Python legado.",
-    "tech_title": "Stack do aplicativo",
+    "tech_title": "O que tem na fita",
     "stack_go": "Backend e recursos centrais",
     "stack_wails": "Aplicativo de Windows e Linux",
     "stack_frontend": "Interface do aplicativo",
     "stack_media": "Reprodução e processamento de mídia",
-    "features_title": "O que o AnimeCaos reúne",
+    "features_title": "Passeie pelos corredores",
     "anime_title": "Anime",
     "anime_desc": "Busca em várias fontes, temporadas, episódios dublados e legendados, Minha Lista, histórico e downloads.",
     "manga_title": "Mangás",
@@ -146,8 +140,58 @@
     "distribution_desc": "Instalador para Windows x64, AppImage para Linux x86_64 e APK para Android 8 ou superior. O backup de um funciona no outro.",
     "open_title": "Código aberto",
     "open_desc": "O repositório é público no GitHub, com o app de desktop e o de Android. A versão Android foi iniciada por @Deathfindyou. Issues, contribuições e forks são bem-vindos.",
-    "repo_link_label": "Abrir repositório AnimeCaos no GitHub",
-    "stack_android": "Aplicativo e player do Android"
+    "repo_link_label": "Abrir o repositório",
+    "stack_android": "Aplicativo e player do Android",
+    "tapes_title": "As fitas que contam a história",
+    "tech_sub": "O mesmo núcleo em Go roda no computador e no Android. O que muda é a tela em volta dele.",
+    "rewind": "Por favor, rebobine",
+    "card_title": "Carteirinha de sócio",
+    "card_name": "Sócio",
+    "card_name_val": "Qualquer pessoa",
+    "card_fee": "Mensalidade",
+    "card_fee_val": "Grátis",
+    "card_fine": "Multa por atraso",
+    "card_fine_val": "Não existe",
+    "open_heading": "O balcão é aberto.",
+    "tapes": [
+      {
+        "version": "v3.4",
+        "date": "26 de dezembro de 2026",
+        "label": "Android!!",
+        "note": "O app chega ao celular com o mesmo núcleo em Go. Quem começou essa versão foi @Deathfindyou."
+      },
+      {
+        "version": "v3.3",
+        "date": "15 de dezembro de 2026",
+        "label": "Backup (não apagar)",
+        "note": "Importa suas listas e leva seus dados para outro computador."
+      },
+      {
+        "version": "v3.1",
+        "date": "6 de dezembro de 2026",
+        "label": "mais leve",
+        "note": "Uma versão inteira só de desempenho, a partir de relatos de travamento."
+      },
+      {
+        "version": "v3.0",
+        "date": "21 de outubro de 2026",
+        "old": "Python",
+        "label": "Go",
+        "note": "O app é reconstruído em Go. O código Python fica guardado em Legacy/ e sai do app distribuído."
+      },
+      {
+        "version": "v2.0",
+        "date": "5 de agosto de 2026",
+        "label": "Minha Lista + AniList",
+        "note": "Chegam Minha Lista, a sincronização com o AniList e a presença no Discord."
+      },
+      {
+        "version": "v0.1",
+        "date": "7 de março de 2026",
+        "label": "AnimeCaos - piloto",
+        "note": "A primeira versão, escrita em Python e só para computador."
+      }
+    ]
   },
   "howto": {
     "title": "Como Usar",

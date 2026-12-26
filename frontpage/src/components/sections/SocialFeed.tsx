@@ -30,8 +30,6 @@ const TWITTER_TWEET_IDS: string[] = TWITTER_POSTS
 
 const TWITTER_HANDLE = "getanimecaos";
 const INSTAGRAM_HANDLE = "getanimecaos";
-// Instagram oEmbed accepts maxwidth between 320 and 658. The minimum shows the most of each post in a fixed-height panel.
-const INSTAGRAM_EMBED_W = 320;
 
 type TwitterCreateTweet = (
     tweetId: string,
@@ -71,7 +69,7 @@ function NetworkPanel({ name, icon, href, index, total, onGo, children }: {
 }) {
     const t = useTranslations("social");
     return (
-        <div className="manga-panel manga-network">
+        <div className={`manga-panel manga-network manga-network--${name.toLowerCase()}`}>
             <div className="manga-network-bar">
                 {icon}
                 <h3>{name}</h3>
@@ -259,7 +257,7 @@ export default function SocialFeed() {
                                 className="instagram-media"
                                 data-instgrm-permalink={url}
                                 data-instgrm-version="14"
-                                style={{ margin: 0, width: "100%", maxWidth: INSTAGRAM_EMBED_W }}
+                                style={{ margin: 0, width: "100%" }}
                             />
                         </div>
                     ))}
