@@ -1,13 +1,14 @@
 "use client";
 
-import { Download, Github } from "lucide-react";
+import { Download, Github, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { BrandIcon, BrandRow } from "@/components/ui/BrandIcons";
-import Mascot from "@/components/ui/Mascot";
+import { BrandIcon } from "@/components/ui/BrandIcons";
+import GameCase, { Disc } from "@/components/ui/GameCase";
 import { localizePath } from "@/lib/locale-paths";
+import { PAGES } from "@/lib/pages";
 import { useRelease } from "@/lib/release/context";
 import "./about.css";
 
@@ -41,16 +42,6 @@ function Logo() {
     return <Image src="/wordmark-sm.webp" alt="" width={240} height={126} />;
 }
 
-function Disc({ tag }: { tag: string }) {
-    return (
-        <div className="disc" aria-hidden="true">
-            <Image src="/wordmark.png" alt="" width={1040} height={544} sizes="220px" />
-            <span>{tag}</span>
-            <i />
-        </div>
-    );
-}
-
 export default function AboutContent() {
     const t = useTranslations("about");
     const locale = useLocale();
@@ -65,27 +56,15 @@ export default function AboutContent() {
                         <h1 id="about-title">{t("title")}</h1>
                         <p>{t("p1")}</p>
                         <div className="hero-actions">
-                            <Link className="btn btn-primary" href={localizePath(locale, "/download")}>
+                            <Link className="btn btn-primary" href={localizePath(locale, PAGES.download)}>
                                 <Download size={20} aria-hidden="true" /> {t("release_btn", { version: release.tag })}
                             </Link>
-                            <a className="btn btn-ghost" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-                                <Github size={20} aria-hidden="true" /> GitHub
-                            </a>
+                            <Link className="btn btn-ghost" href={localizePath(locale, PAGES.howto)} data-umami-event="about_howto">
+                                <Play size={20} aria-hidden="true" /> {t("howto_btn")}
+                            </Link>
                         </div>
                     </div>
-                    <div className="game" aria-hidden="true">
-                        <Disc tag={release.tag} />
-                        <div className="game-case">
-                            <div className="game-cover">
-                                <div className="game-band"><span>AnimeCaos</span><span>{release.tag}</span></div>
-                                <div className="game-art">
-                                    <Image className="game-logo" src="/wordmark.png" alt="" width={1040} height={544} sizes="320px" priority />
-                                    <Mascot name="wink" size={460} eager />
-                                </div>
-                                <div className="game-foot"><BrandRow names={["windows", "linux", "android"]} /><b>{t("spec_price_val")}</b></div>
-                            </div>
-                        </div>
-                    </div>
+                    <GameCase eager />
                 </div>
             </section>
 
@@ -146,7 +125,7 @@ export default function AboutContent() {
                             <li key={version}>
                                 <h3 className="spine">
                                     <span className="spine-logo" aria-hidden="true"><Logo /></span>
-                                    <span className="spine-title">{label}</span>
+                                    <span className="spine-title">{label}</span>{" "}
                                     <span className="spine-version">{version}</span>
                                 </h3>
                                 <div className="spine-note">
@@ -189,7 +168,7 @@ function MemoryCard({ label }: { label: string }) {
             <path d="M22 9.5h256q10.5 0 10.5 10.5v300l-23.5 50.5H35L11.5 320V20Q11.5 9.5 22 9.5Z" fill="none" stroke="url(#mc-edge)" strokeWidth="3" />
             <rect x="36" y="36" width="228" height="204" rx="6" fill="#d11414" />
             <rect x="36" y="184" width="228" height="56" fill="#f4eddf" /><path d="M36 184h228" stroke="#0b0d11" strokeWidth="4" />
-            <image href="/wordmark.png" x="60" y="60" width="180" height="96" preserveAspectRatio="xMidYMid meet" />
+            <image href="/wordmark-md.webp" x="60" y="60" width="180" height="96" preserveAspectRatio="xMidYMid meet" />
             <path d="M60 270h180M60 284h180M60 298h180" stroke="#050506" strokeWidth="6" strokeLinecap="round" />
             <path d="M60 273.5h180M60 287.5h180M60 301.5h180" stroke="#fff" strokeOpacity=".09" strokeWidth="1.5" />
             <path d="M138 326h24l-12 16z" fill="#6b7079" />

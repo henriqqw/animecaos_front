@@ -1,29 +1,15 @@
-import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import PageWrapper from "@/components/layout/PageWrapper";
 import HowToContent from "@/components/sections/HowToContent";
-import { buildLocalizedMetadata, toAppLocale } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-    const locale = toAppLocale((await params).locale);
-    const isPt = locale === "pt";
+export const metadata = pageMetadata("en", "howto");
 
-    return buildLocalizedMetadata({
-        locale,
-        pathname: "/how-to-use",
-        title: isPt ? "Como Usar o AnimeCaos" : "How to Use AnimeCaos",
-        description: isPt
-            ? "Aprenda a usar o AnimeCaos no computador e no Android em quatro passos: instalar, pesquisar, selecionar e assistir."
-            : "Learn how to use AnimeCaos on your computer and on Android in four steps: install, search, select, and watch.",
-    });
-}
-
-export default async function HowToPage({ params }: { params: Promise<{ locale: string }> }) {
-    const { locale } = await params;
-    setRequestLocale(locale);
-    return (
-        <PageWrapper locale={locale}>
-            <HowToContent />
-        </PageWrapper>
-    );
+export default function HowToPage() {
+  setRequestLocale("en");
+  return (
+    <PageWrapper locale="en" page="howto">
+      <HowToContent />
+    </PageWrapper>
+  );
 }

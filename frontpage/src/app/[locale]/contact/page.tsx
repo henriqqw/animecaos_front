@@ -1,29 +1,15 @@
-import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import PageWrapper from "@/components/layout/PageWrapper";
 import ContactContent from "@/components/sections/ContactContent";
-import { buildLocalizedMetadata, toAppLocale } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-    const locale = toAppLocale((await params).locale);
-    const isPt = locale === "pt";
+export const metadata = pageMetadata("en", "contact");
 
-    return buildLocalizedMetadata({
-        locale,
-        pathname: "/contact",
-        title: isPt ? "Contato do AnimeCaos" : "Contact AnimeCaos",
-        description: isPt
-            ? "Entre em contato com o criador do AnimeCaos por GitHub, Discord, Twitter ou email."
-            : "Get in touch with the AnimeCaos creator via GitHub, Discord, Twitter, or email.",
-    });
-}
-
-export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
-    const { locale } = await params;
-    setRequestLocale(locale);
-    return (
-        <PageWrapper locale={locale}>
-            <ContactContent />
-        </PageWrapper>
-    );
+export default function ContactPage() {
+  setRequestLocale("en");
+  return (
+    <PageWrapper locale="en" page="contact">
+      <ContactContent />
+    </PageWrapper>
+  );
 }

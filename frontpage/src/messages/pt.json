@@ -1,21 +1,24 @@
 {
   "nav": {
-    "home": "Home",
+    "home": "Início",
     "about": "Sobre",
     "download": "Download",
     "howToUse": "Como Usar",
     "contact": "Contato",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "skip": "Pular para o conteúdo",
+    "main": "Principal",
+    "other": "Read in English"
   },
   "hero": {
     "headline1": "AnimeCaos",
     "headline2": "Streaming de Anime",
     "sub": "Encontre, assista e baixe animes no computador e, agora, também no Android. Leia mangás e leve sua lista do AniList e do MyAnimeList junto.",
     "cta_download": "Baixar AnimeCaos",
-    "cta_github": "Ver no GitHub",
-    "platforms": "Windows, Linux e Android · {version}"
+    "platforms": "Windows, Linux e Android · {version}",
+    "cta_howto": "Ver como funciona"
   },
   "features": {
     "title": "Tudo que você precisa. Nada que você não precisa.",
@@ -115,11 +118,16 @@
     "get_apk": "Baixar APK",
     "android_how": "Como instalar no Android",
     "linux_how": "Como abrir no Linux",
-    "includes_title": "O que vem no pacote"
+    "includes_title": "O que vem no pacote",
+    "others": "Ver todas as versões",
+    "started": "Seu download está começando.",
+    "started_windows": "Enquanto isso, veja como usar",
+    "dismiss": "Fechar aviso"
   },
   "about": {
     "title": "Sua coleção de anime em um app só.",
     "p1": "O AnimeCaos é um app para descobrir e assistir animes, organizar sua biblioteca e ler mangás no computador e no Android.",
+    "howto_btn": "Ver como usar",
     "release_btn": "Baixar {version}",
     "tech_title": "O que tem no disco",
     "stack_go": "Backend e recursos centrais",
@@ -208,7 +216,6 @@
         "desc": "Toque em Assistir para abrir o player ou em Baixar para ver depois, sem internet."
       }
     ],
-    "cta": "Baixar AnimeCaos",
     "greeting": "Primeira vez aqui? Escolha um passo que eu mostro como faz.",
     "steps_label": "Passos"
   },
@@ -224,7 +231,8 @@
       "instagram": "Conteúdo e novidades",
       "linkedin": "Profissional",
       "email": "Direto na caixa"
-    }
+    },
+    "help": "Ver como usar"
   },
   "screenshots": {
     "title": "Veja o app em ação",
@@ -337,7 +345,7 @@
     "rights": "Projeto open source para Windows, Linux e Android.",
     "disclaimer": "Este projeto é apenas um webscraper de links públicos. O conteúdo é de responsabilidade de seus respectivos proprietários.",
     "pages": "Páginas",
-    "links": "Links"
+    "social": "Redes e contato"
   },
   "window": {
     "minimize": "Minimizar janela",
@@ -376,6 +384,64 @@
         "q": "Preciso apertar próximo?",
         "tag": "Auto-Play",
         "a": "Não. O próximo começa sozinho, e dá para pular abertura e encerramento."
+      }
+    },
+    "more": "Sua pergunta não está aqui?",
+    "contact": "Falar com a gente"
+  },
+  "start": {
+    "title": "Do download ao play em quatro passos.",
+    "lines": [
+      "Windows, Linux ou Android.",
+      "Uma busca, várias fontes.",
+      "Dublado ou legendado.",
+      "No player do app, com ou sem internet."
+    ],
+    "cta": "Ver o passo a passo"
+  },
+  "inside": {
+    "title": "Conheça o AnimeCaos por dentro.",
+    "text": "O que ele faz, como é feito e a história de cada versão, do piloto em Python ao app para Android.",
+    "cta": "Conhecer o AnimeCaos"
+  },
+  "next": {
+    "label": "Continue pelo site",
+    "about": {
+      "title": "Agora veja como é fácil usar.",
+      "text": "Quatro passos, do download ao primeiro episódio.",
+      "cta": "Ver como usar"
+    },
+    "howto": {
+      "title": "Pronto para o primeiro episódio?",
+      "text": "Escolha seu aparelho. É grátis e não tem anúncio.",
+      "cta": "Baixar AnimeCaos"
+    },
+    "download": {
+      "title": "Instalou? Falta só o play.",
+      "text": "Veja como achar um anime, escolher o episódio e baixar para depois.",
+      "cta": "Ver como usar"
+    },
+    "contact": {
+      "title": "Ainda não tem o app?",
+      "text": "Baixe de graça para Windows, Linux ou Android.",
+      "cta": "Baixar AnimeCaos"
+    },
+    "links": {
+      "about": {
+        "title": "Conhecer o AnimeCaos",
+        "text": "O que ele faz e a história das versões."
+      },
+      "howto": {
+        "title": "Aprender a usar",
+        "text": "O passo a passo, do download ao play."
+      },
+      "download": {
+        "title": "Baixar o app",
+        "text": "Windows, Linux e Android."
+      },
+      "contact": {
+        "title": "Falar com a gente",
+        "text": "Bugs, sugestões e contribuições."
       }
     }
   }

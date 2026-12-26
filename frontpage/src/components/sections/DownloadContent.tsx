@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Check, Copy, Download, Github } from "lucide-react";
+import { ArrowDown, Check, Copy, Download, Github } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AndroidGlyph, LinuxGlyph, MacGlyph, WindowsGlyph } from "@/components/ui/BrandIcons";
+import DownloadStarted from "@/components/sections/DownloadStarted";
 import Mascot from "@/components/ui/Mascot";
 import { useRelease } from "@/lib/release/context";
 import { FALLBACK_RELEASE, formatInstallerSize } from "@/lib/release/types";
@@ -74,6 +75,7 @@ export default function DownloadContent() {
                         <div className="hero-actions">
                             <a
                                 href={windowsUrl}
+                                data-download="windows"
                                 data-umami-event="download_click"
                                 data-umami-event-channel="download_hero"
                                 className="btn btn-primary for-desktop"
@@ -83,6 +85,7 @@ export default function DownloadContent() {
                             </a>
                             <a
                                 href={androidUrl}
+                                data-download="android"
                                 data-umami-event="download_click"
                                 data-umami-event-channel="download_hero"
                                 data-umami-event-platform="android"
@@ -91,9 +94,9 @@ export default function DownloadContent() {
                                 <AndroidGlyph size={22} />
                                 {t("android_btn")}
                             </a>
-                            <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                                <Github size={20} aria-hidden="true" />
-                                {t("github_btn")}
+                            <a href="#download-all" className="btn btn-ghost">
+                                <ArrowDown size={20} aria-hidden="true" />
+                                {t("others")}
                             </a>
                         </div>
                         <p className="poster-note for-desktop">{t("also", { version: release.tag })}</p>
@@ -116,6 +119,7 @@ export default function DownloadContent() {
                             action={
                                 <a
                                     href={windowsUrl}
+                                data-download="windows"
                                     id="download-exe-btn"
                                     data-umami-event="download_click"
                                     data-umami-event-channel="download_page"
@@ -136,6 +140,7 @@ export default function DownloadContent() {
                             action={
                                 <a
                                     href={androidUrl}
+                                data-download="android"
                                     id="download-apk-btn"
                                     data-umami-event="download_click"
                                     data-umami-event-channel="download_page"
@@ -157,6 +162,7 @@ export default function DownloadContent() {
                             action={
                                 <a
                                     href={release.linux_url ?? "/api/download/linux"}
+                                    data-download="linux"
                                     id="download-appimage-btn"
                                     data-umami-event="download_click"
                                     data-umami-event-channel="download_page"
@@ -212,6 +218,7 @@ export default function DownloadContent() {
                     </div>
                 </div>
             </div>
+            <DownloadStarted />
         </>
     );
 }

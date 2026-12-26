@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Download, Github } from "lucide-react";
+import { Download, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Mascot from "@/components/ui/Mascot";
 import { useRelease } from "@/lib/release/context";
 import { localizePath } from "@/lib/locale-paths";
-
-const GITHUB_URL = "https://github.com/henriqqw/animecaos";
+import { PAGES } from "@/lib/pages";
 
 export default function Hero({ locale }: { locale: string }) {
     const t = useTranslations("hero");
@@ -27,10 +26,10 @@ export default function Hero({ locale }: { locale: string }) {
                             <Download size={20} aria-hidden="true" />
                             {t("cta_download")}
                         </Link>
-                        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" id="hero-github-btn" className="btn btn-ghost">
-                            <Github size={20} aria-hidden="true" />
-                            {t("cta_github")}
-                        </a>
+                        <Link href={localizePath(locale, PAGES.howto)} id="hero-howto-btn" data-umami-event="hero_howto" className="btn btn-ghost">
+                            <Play size={20} aria-hidden="true" />
+                            {t("cta_howto")}
+                        </Link>
                     </div>
                     <Link href={downloadPath} className="hero-platforms">
                         {t("platforms", { version: release.tag })}

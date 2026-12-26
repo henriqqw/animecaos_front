@@ -1,38 +1,14 @@
 /* About: AnimeCaos as a boxed game. Front cover, back cover, open case, spines on a shelf. */
-.box { position: relative; z-index: 1; --ink: #0b0d11; --paper: #f4eddf; --dots: radial-gradient(rgba(0, 0, 0, 0.2) 2px, transparent 2.3px) 0 0 / 12px 12px; --plastic: linear-gradient(135deg, #34373d, #17191c 22%, #0f1113 78%, #24262b); }
+.box { position: relative; z-index: 1; }
 .box h1, .box h2, .box h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
 .box section > .container > h2, .box-heading h2, .box-copy h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.1; }
 .box-copy { display: grid; justify-items: start; gap: 1.5rem; }
 .box-copy p { max-width: 54ch; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.65; }
 
-/* ─── The disc, printed in the brand red ──────────────────────────── */
-.disc { container-type: inline-size; position: relative; aspect-ratio: 1; border-radius: 50%; color: #fff; background: conic-gradient(from 20deg, rgba(255, 255, 255, 0.34), transparent 12% 24%, rgba(255, 255, 255, 0.16) 32%, transparent 42% 56%, rgba(255, 255, 255, 0.3) 64%, transparent 74% 88%, rgba(255, 255, 255, 0.34)), var(--dots), #c51217; box-shadow: inset 0 0 0 1.5cqw #d9dce1, inset 0 0 0 2cqw #7d8188, 0 14px 26px rgba(0, 0, 0, 0.5); }
-.disc img { position: absolute; top: 11%; left: 27%; width: 46%; height: auto; }
-.disc span { position: absolute; bottom: 15%; left: 0; width: 100%; font-family: var(--font-display); font-size: clamp(1rem, 9cqw, 2.1rem); line-height: 1; text-align: center; }
-.disc i { position: absolute; inset: 39%; border-radius: 50%; background: radial-gradient(circle, var(--hole, #0b0d11) 0 33%, #eceef1 34% 40%, #a7abb2 41% 66%, #e4e6ea 67% 70%, rgba(255, 255, 255, 0.35) 71%); }
-
 /* ─── Front cover ─────────────────────────────────────────────────── */
 .box-front { overflow: hidden; background: radial-gradient(46rem 40rem at 74% 52%, #7d1118, transparent 72%), var(--bg); }
 .box-front-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 3rem; align-items: center; padding-top: 8.5rem; padding-bottom: 5.5rem; }
 .box-front h1 { font-size: clamp(2.8rem, 5.6vw, 4.6rem); line-height: 1.1; color: #fff; }
-.game { position: relative; padding-right: 26%; }
-.game > .disc { position: absolute; right: 0; top: 50%; width: 70%; translate: 0 -50%; --hole: #5d0d12; }
-.game-case { position: relative; padding: 2.2% 2.2% 2.2% 6.5%; border-radius: 6px 12px 12px 6px; background: linear-gradient(90deg, #000 0, #3b3e45 1.2%, #17191c 3.6%, #050506 5%, transparent 5.4%), var(--plastic); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 30px 50px rgba(0, 0, 0, 0.6); }
-.game-cover { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; aspect-ratio: 129 / 183; overflow: hidden; border-radius: 3px; background: var(--ink); }
-/* The clear sleeve over the print */
-.game-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 26%, transparent 26.3% 64%, rgba(255, 255, 255, 0.07) 64.3% 78%, transparent 78.3%); }
-.game-band, .game-foot { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; font-family: var(--font-display); font-size: 1.35rem; line-height: 1; color: #fff; }
-.game-art { position: relative; overflow: hidden; background: var(--dots), linear-gradient(#e01717, #a90d12); }
-.game-logo { position: absolute; top: 5%; left: 14%; z-index: 1; width: 72%; height: auto; filter: drop-shadow(0 4px 0 #650b10); }
-.game-art .mascot { position: absolute; left: -9%; bottom: -6%; width: 118%; max-width: none; }
-.game-foot { color: var(--ink); background: var(--paper); }
-.game-foot .brand-row { display: flex; gap: 0.8rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .game > .disc { animation: disc-out 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  @keyframes disc-out { from { transform: translateX(-34%) rotate(-70deg); } }
-}
-
 /* ─── Back cover: what the app does ───────────────────────────────── */
 .box-back { padding: 5.5rem 0; background: radial-gradient(#7d1118 1.5px, transparent 1.6px) 0 0 / 8px 8px, #650b10; }
 .box-back h2 { color: #fff; }
@@ -111,8 +87,6 @@
 
 @media (max-width: 767px) {
   .box-front-inner { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-top: 7rem; padding-bottom: 3.75rem; }
-  .game { width: min(100%, 420px); margin-inline: auto; }
-  .game-band, .game-foot { padding: 0.6rem 0.75rem; font-size: 1.15rem; }
   .box-back, .box-inside, .box-shelf, .box-open { padding: 3.75rem 0; }
   /* The case reaches almost to the edges: more room for the screenshots */
   .box-back > .container, .box-inside > .container { padding-inline: 0.75rem; }

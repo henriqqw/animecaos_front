@@ -1,129 +1,77 @@
-"use client";
-
-import Link from "next/link";
-import { Github, Twitter, Mail, MessageCircle, Instagram, Linkedin } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { DiscordGlyph, XGlyph } from "@/components/ui/BrandIcons";
 import { localizePath } from "@/lib/locale-paths";
+import { NAV_KEY, PAGE_IDS, PAGES } from "@/lib/pages";
 
 const LINKS = [
     { icon: Github, label: "GitHub", href: "https://github.com/henriqqw/animecaos" },
-    { icon: Twitter, label: "Twitter", href: "https://x.com/getanimecaos" },
-    { icon: MessageCircle, label: "Discord", href: "https://discord.com/users/chaosphory" },
+    { icon: XGlyph, label: "Twitter / X", href: "https://x.com/getanimecaos" },
+    { icon: DiscordGlyph, label: "Discord", href: "https://discord.com/users/chaosphory" },
     { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/getanimecaos/" },
     { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/henrique-lanzoni-ab0828371/" },
     { icon: Mail, label: "Email", href: "mailto:lanzonicmpny13@gmail.com" },
 ];
 
-interface FooterProps {
-    locale: string;
-}
-
-export default function Footer({ locale }: FooterProps) {
+export default function Footer({ locale }: { locale: string }) {
     const t = useTranslations("footer");
     const navT = useTranslations("nav");
 
     const navLinks = [
         { href: localizePath(locale, "/"), label: navT("home"), event: "nav_home" },
-        { href: localizePath(locale, "/about"), label: navT("about"), event: "nav_about" },
-        { href: localizePath(locale, "/download"), label: navT("download"), event: "nav_download" },
-        { href: localizePath(locale, "/how-to-use"), label: navT("howToUse"), event: "nav_howto" },
-        { href: localizePath(locale, "/contact"), label: navT("contact"), event: "nav_contact" },
+        ...PAGE_IDS.map((id) => ({ href: localizePath(locale, PAGES[id]), label: navT(NAV_KEY[id]), event: `nav_${id}` })),
     ];
 
     return (
-        <footer
-            style={{
-                position: "relative",
-                zIndex: 1,
-                borderTop: "1px solid var(--border)",
-                padding: "3rem 0 2rem",
-                marginTop: "auto",
-            }}
-        >
+        <footer className="footer">
             <div className="container">
-                <div
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                        gap: "2rem",
-                        marginBottom: "2.5rem",
-                    }}
-                >
-                    {/* Brand */}
+                <div className="footer-top">
                     <div>
-                        <div style={{ display: "flex", alignItems: "center", marginBottom: "0.75rem" }}>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/wordmark-sm.webp" alt="AnimeCaos" className="footer-wordmark" width={1040} height={544} />
-                        </div>
-                        <p style={{ fontSize: "0.95rem", color: "var(--text-muted)", lineHeight: 1.6, maxWidth: 240 }}>
-                            {t("rights")}
-                        </p>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/wordmark-sm.webp" alt="AnimeCaos" className="footer-wordmark" width={240} height={126} loading="lazy" />
+                        <p>{t("rights")}</p>
                     </div>
 
-                    {/* Nav links */}
-                    <div>
-                        <p style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.75rem" }}>
-                            {t("pages")}
-                        </p>
-                        <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                    <nav aria-labelledby="footer-pages">
+                        <h2 id="footer-pages">{t("pages")}</h2>
+                        <ul className="footer-pages">
                             {navLinks.map((l) => (
-                                <Link
-                                    key={l.href}
-                                    href={l.href}
-                                    className="footer-nav-link"
-                                    data-umami-event={l.event}
-                                    data-umami-event-source="footer"
-                                >
-                                    {l.label}
-                                </Link>
+                                <li key={l.href}>
+                                    <Link href={l.href} className="footer-nav-link" data-umami-event={l.event} data-umami-event-source="footer">
+                                        {l.label}
+                                    </Link>
+                                </li>
                             ))}
-                        </div>
-                    </div>
+                        </ul>
+                    </nav>
 
-                    {/* Social */}
                     <div>
-                        <p style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--text-subtle)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.75rem" }}>
-                            {t("links")}
-                        </p>
-                        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                        <h2 id="footer-social">{t("social")}</h2>
+                        <ul className="footer-social" aria-labelledby="footer-social">
                             {LINKS.map(({ icon: Icon, label, href }) => (
-                                <a
-                                    key={label}
-                                    href={href}
-                                    target={href.startsWith("mailto") ? undefined : "_blank"}
-                                    rel="noopener noreferrer"
-                                    aria-label={label}
-                                    className="footer-social-link"
-                                >
-                                    <Icon size={16} />
-                                </a>
+                                <li key={label}>
+                                    <a
+                                        href={href}
+                                        target={href.startsWith("mailto") ? undefined : "_blank"}
+                                        rel="noopener noreferrer"
+                                        aria-label={label}
+                                        className="footer-social-link"
+                                    >
+                                        <Icon size={18} aria-hidden="true" />
+                                    </a>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </div>
                 </div>
 
-                <div className="divider" />
-
-                <div
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        flexWrap: "wrap",
-                        gap: "1rem",
-                        marginTop: "1.5rem",
-                    }}
-                >
-                    <p style={{ fontSize: "0.9rem", color: "var(--text-subtle)" }}>
+                <div className="footer-end">
+                    <p>
                         {t("made")}{" "}
-                        <a href="https://caosdev.vercel.app" target="_blank" rel="noopener noreferrer"
-                            style={{ color: "var(--accent)", textDecoration: "none" }}>
-                            @henriqqw
-                        </a>
+                        <a href="https://caosdev.vercel.app" target="_blank" rel="noopener noreferrer">@henriqqw</a>
                     </p>
-                    <p style={{ fontSize: "0.84rem", color: "var(--text-subtle)", maxWidth: 500, textAlign: "right", lineHeight: 1.4 }}>
-                        {t("disclaimer")}
-                    </p>
+                    <p>{t("disclaimer")}</p>
                 </div>
             </div>
         </footer>

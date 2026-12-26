@@ -1,10 +1,10 @@
-import { Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { BrandIcon } from "@/components/ui/BrandIcons";
 import Mascot from "@/components/ui/Mascot";
 import { localizePath } from "@/lib/locale-paths";
+import { PAGES } from "@/lib/pages";
 import "./pages.css";
 
 /** The app screen for steps 2 to 4: the desktop one, and the phone one for small screens. */
@@ -17,11 +17,14 @@ const SHOTS = [
 const PLATFORMS = [["windows", "Windows"], ["linux", "Linux"], ["android", "Android"]] as const;
 
 function StepArt({ index }: { index: number }) {
+    const locale = useLocale();
     if (index === 0) {
         return (
-            <div className="steps-art steps-platforms" aria-hidden="true">
+            <div className="steps-art steps-platforms">
                 {PLATFORMS.map(([icon, label]) => (
-                    <span key={icon}><BrandIcon name={icon} size={64} />{label}</span>
+                    <Link key={icon} href={`${localizePath(locale, PAGES.download)}#${icon}`} data-umami-event="howto_platform" data-umami-event-platform={icon}>
+                        <BrandIcon name={icon} size={64} />{label}
+                    </Link>
                 ))}
             </div>
         );
@@ -37,7 +40,6 @@ function StepArt({ index }: { index: number }) {
 
 export default function HowToContent() {
     const t = useTranslations("howto");
-    const locale = useLocale();
     const steps = t.raw("steps") as { title: string; desc: string }[];
 
     return (
@@ -79,18 +81,6 @@ export default function HowToContent() {
                             </li>
                         ))}
                     </ol>
-                    <div className="hero-actions">
-                        <Link
-                            href={localizePath(locale, "/download")}
-                            id="howto-download-btn"
-                            data-analytics-channel="howto_cta"
-                            data-umami-event="howto_cta_downloads"
-                            className="btn btn-primary"
-                        >
-                            <Download size={20} aria-hidden="true" />
-                            {t("cta")}
-                        </Link>
-                    </div>
                 </div>
             </div>
         </>

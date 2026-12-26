@@ -7,15 +7,18 @@
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "main": "Main",
+    "other": "Ler em português"
   },
   "hero": {
     "headline1": "AnimeCaos",
     "headline2": "Anime Streaming",
     "sub": "Find, watch and download anime on your computer and now on Android too. Read manga and bring your AniList and MyAnimeList lists along.",
     "cta_download": "Download AnimeCaos",
-    "cta_github": "View on GitHub",
-    "platforms": "Windows, Linux and Android · {version}"
+    "platforms": "Windows, Linux and Android · {version}",
+    "cta_howto": "See how it works"
   },
   "features": {
     "title": "Everything you need. Nothing you don't.",
@@ -115,11 +118,16 @@
     "get_apk": "Download APK",
     "android_how": "How to install on Android",
     "linux_how": "How to open it on Linux",
-    "includes_title": "What's included"
+    "includes_title": "What's included",
+    "others": "See all versions",
+    "started": "Your download is starting.",
+    "started_windows": "Meanwhile, see how to use it",
+    "dismiss": "Dismiss notice"
   },
   "about": {
     "title": "Your anime collection in a single app.",
     "p1": "AnimeCaos is an app to discover and watch anime, organize your library and read manga on your computer and on Android.",
+    "howto_btn": "See how to use it",
     "release_btn": "Download {version}",
     "tech_title": "What's on the disc",
     "stack_go": "Backend and core features",
@@ -208,7 +216,6 @@
         "desc": "Tap Watch to open the player, or Download to watch later without internet."
       }
     ],
-    "cta": "Download AnimeCaos",
     "greeting": "First time here? Pick a step and I'll show you how it's done.",
     "steps_label": "Steps"
   },
@@ -224,7 +231,8 @@
       "instagram": "Content and news",
       "linkedin": "Professional",
       "email": "Straight to the inbox"
-    }
+    },
+    "help": "See how to use it"
   },
   "screenshots": {
     "title": "See the app in action",
@@ -337,7 +345,7 @@
     "rights": "Open source project for Windows, Linux and Android.",
     "disclaimer": "This project is only a public link webscraper. Content is the responsibility of its respective original owners.",
     "pages": "Pages",
-    "links": "Links"
+    "social": "Social and contact"
   },
   "window": {
     "minimize": "Minimize window",
@@ -376,6 +384,64 @@
         "q": "Do I have to press next?",
         "tag": "Auto-Play",
         "a": "No. The next one starts by itself, and you can skip openings and endings."
+      }
+    },
+    "more": "Is your question not here?",
+    "contact": "Talk to us"
+  },
+  "start": {
+    "title": "From download to play in four steps.",
+    "lines": [
+      "Windows, Linux or Android.",
+      "One search, many sources.",
+      "Dubbed or subbed.",
+      "In the built-in player, online or offline."
+    ],
+    "cta": "See the walkthrough"
+  },
+  "inside": {
+    "title": "See what AnimeCaos is made of.",
+    "text": "What it does, how it is built and the story of every version, from the Python pilot to the Android app.",
+    "cta": "Get to know AnimeCaos"
+  },
+  "next": {
+    "label": "Keep exploring",
+    "about": {
+      "title": "Now see how easy it is.",
+      "text": "Four steps, from download to your first episode.",
+      "cta": "See how to use it"
+    },
+    "howto": {
+      "title": "Ready for your first episode?",
+      "text": "Pick your device. It is free and has no ads.",
+      "cta": "Download AnimeCaos"
+    },
+    "download": {
+      "title": "Installed? Just press play.",
+      "text": "See how to find an anime, pick an episode and save it for later.",
+      "cta": "See how to use it"
+    },
+    "contact": {
+      "title": "Do not have the app yet?",
+      "text": "Download it free for Windows, Linux or Android.",
+      "cta": "Download AnimeCaos"
+    },
+    "links": {
+      "about": {
+        "title": "Get to know AnimeCaos",
+        "text": "What it does and the story of its versions."
+      },
+      "howto": {
+        "title": "Learn how to use it",
+        "text": "The walkthrough, from download to play."
+      },
+      "download": {
+        "title": "Download the app",
+        "text": "Windows, Linux and Android."
+      },
+      "contact": {
+        "title": "Talk to us",
+        "text": "Bugs, ideas and contributions."
       }
     }
   }

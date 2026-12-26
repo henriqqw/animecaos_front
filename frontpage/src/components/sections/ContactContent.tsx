@@ -1,7 +1,10 @@
-import { ArrowUpRight, Github, Instagram, Linkedin, Mail } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ArrowUpRight, Github, Instagram, Linkedin, Mail, Play } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
 import { DiscordGlyph, XGlyph } from "@/components/ui/BrandIcons";
 import Mascot from "@/components/ui/Mascot";
+import { localizePath } from "@/lib/locale-paths";
+import { PAGES } from "@/lib/pages";
 import "./pages.css";
 
 const ISSUES = "github.com/henriqqw/animecaos/issues";
@@ -17,6 +20,7 @@ const SOCIALS = [
 
 export default function ContactContent() {
     const t = useTranslations("contact");
+    const locale = useLocale();
 
     return (
         <>
@@ -30,6 +34,10 @@ export default function ContactContent() {
                                 <Github size={20} aria-hidden="true" />
                                 {t("issue")}
                             </a>
+                            <Link href={localizePath(locale, PAGES.howto)} className="btn btn-ghost" data-umami-event="contact_howto">
+                                <Play size={20} aria-hidden="true" />
+                                {t("help")}
+                            </Link>
                         </div>
                         <p className="poster-note">{ISSUES}</p>
                     </div>

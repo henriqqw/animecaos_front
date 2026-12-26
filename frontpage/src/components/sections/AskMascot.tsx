@@ -1,11 +1,13 @@
 "use client";
 
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { BrandRow, type BrandName } from "@/components/ui/BrandIcons";
 import Mascot, { type MascotName } from "@/components/ui/Mascot";
 import { localizePath } from "@/lib/locale-paths";
+import { PAGES } from "@/lib/pages";
 
 const QUESTIONS = [
     { id: "find", mascot: "wondering" },
@@ -35,7 +37,7 @@ export default function AskMascot() {
                 <div className="ask-extra">
                     <BrandRow names={BRANDS[id]} />
                     {id === "devices" && (
-                        <Link href={localizePath(locale, "/download")} data-umami-event="home_ask_downloads">
+                        <Link href={localizePath(locale, PAGES.download)} data-umami-event="home_ask_downloads">
                             {t("download")}
                         </Link>
                     )}
@@ -85,6 +87,14 @@ export default function AskMascot() {
                             <div key={id} className="ask-answer ask-answer--sizer" aria-hidden="true">{answer(id)}</div>
                         ))}
                     </div>
+                </div>
+
+                <div className="ask-more">
+                    <p>{t("more")}</p>
+                    <Link href={localizePath(locale, PAGES.contact)} className="btn btn-ghost" data-umami-event="home_contact">
+                        <MessageCircle size={20} aria-hidden="true" />
+                        {t("contact")}
+                    </Link>
                 </div>
             </div>
         </section>

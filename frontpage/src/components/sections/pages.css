@@ -62,6 +62,15 @@
 .guide-copy:hover { color: #fff; background: #d11414; }
 .guide-copy:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
 
+/* Shown after a click on a download button */
+#download-all, #guide-android, #guide-linux { scroll-margin-top: 6rem; }
+.started { position: fixed; z-index: 90; right: 1.25rem; bottom: 1.25rem; left: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 0.75rem; max-width: 620px; margin-inline: auto; padding: 0.9rem 0.9rem 0.9rem 1.25rem; color: #0b0d11; background: #f4eddf; border: 4px solid #0b0d11; box-shadow: 0 0 0 4px #e01717, 0 18px 40px rgba(0, 0, 0, 0.5); --focus: #0b0d11; }
+.started p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.started strong { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+.started a { display: inline-flex; align-items: center; min-height: 44px; color: #a80d14; font-weight: 700; text-underline-offset: 4px; }
+.started button { width: 44px; height: 44px; display: grid; place-items: center; color: #fff; background: #0b0d11; border: 0; cursor: pointer; }
+.started button:hover { background: #a80d14; }
+
 /* ─── How to use ──────────────────────────────────────────────────── */
 .section.ask.steps-intro { padding-top: 7.5rem; }
 .steps-intro .heading-poster { position: relative; text-shadow: 5px 5px 0 #0b0d11; }
@@ -84,9 +93,10 @@
 .steps-desktop { display: block; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
 .steps-phone { display: none; }
 .steps-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); color: #fff; background: #d11414 radial-gradient(#b80f15 2.5px, transparent 2.7px) 0 0 / 12px 12px; }
-.steps-platforms span { display: grid; place-content: center; justify-items: center; gap: 0.9rem; font-family: var(--font-display); font-size: 1.5rem; }
-.steps-platforms span + span { border-left: 4px solid #f4eddf; }
-.steps .hero-actions { justify-content: center; margin-top: 2.5rem; }
+.steps-platforms a:hover { background: #a80d14; }
+.steps-platforms a:focus-visible { outline-offset: -8px; }
+.steps-platforms a { color: inherit; text-decoration: none; display: grid; place-content: center; justify-items: center; gap: 0.9rem; font-family: var(--font-display); font-size: 1.5rem; }
+.steps-platforms a + span { border-left: 4px solid #f4eddf; }
 
 @media (max-width: 1023px) {
   .ledger-platform { grid-template-columns: 76px minmax(0, 1fr) 220px; gap: 1rem 1.5rem; }
@@ -122,7 +132,7 @@
   .steps { padding: 1.5rem 0 4rem; }
   .steps-art { aspect-ratio: 1; }
   .steps-platforms { aspect-ratio: 1.6; }
-  .steps-platforms span { font-size: 1.15rem; }
+  .steps-platforms a { font-size: 1.15rem; }
   .steps-desktop { display: none; }
   .steps-phone { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 }

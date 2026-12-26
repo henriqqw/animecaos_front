@@ -93,6 +93,9 @@ export default function SocialFeed() {
     const t = useTranslations("social");
     const twitterSlidesRef = useRef<(HTMLDivElement | null)[]>([]);
 
+    const sectionRef = useRef<HTMLElement>(null);
+    // The networks' scripts only load once the visitor gets close to the section.
+    const [near, setNear] = useState(false);
     const [twIdx, setTwIdx] = useState(0);
     const [igIdx, setIgIdx] = useState(0);
 
@@ -181,6 +184,29 @@ export default function SocialFeed() {
     }, []);
 
     useEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+        const watcher = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            setNear(true);
+            watcher.disconnect();
+        }, { rootMargin: "800px 0px" });
+        watcher.observe(section);
+
+        // Instagram inserts its frames without a title, which screen readers need.
+        const titles = new MutationObserver(() => {
+            section.querySelectorAll<HTMLIFrameElement>("iframe:not([title])").forEach((frame) => { frame.title = "Instagram"; });
+        });
+        titles.observe(section, { childList: true, subtree: true });
+
+        return () => {
+            watcher.disconnect();
+            titles.disconnect();
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!near) return;
         let tries = 0;
         const maxTries = 8;
 
@@ -197,11 +223,11 @@ export default function SocialFeed() {
         void renderTwitterTweet(twIdx);
 
         return () => window.clearInterval(timer);
-    }, [renderTwitterTweet, twIdx]);
+    }, [near, renderTwitterTweet, twIdx]);
 
     useEffect(() => {
-        processInstagramEmbeds();
-    }, [igIdx, processInstagramEmbeds]);
+        if (near) processInstagramEmbeds();
+    }, [igIdx, near, processInstagramEmbeds]);
 
     useEffect(() => {
         const onResize = () => {
@@ -221,7 +247,7 @@ export default function SocialFeed() {
     const goInstagram = (i: number) => setIgIdx((i + instagramTotal) % instagramTotal);
 
     return (
-        <section className="manga-section">
+        <section className="manga-section" ref={sectionRef}>
             <div className="container manga-page">
                 <div className="manga-panel manga-title">
                     <h2 className="heading-poster">{t("title")}</h2>
@@ -264,12 +290,16 @@ export default function SocialFeed() {
                 </NetworkPanel>
             </div>
 
-            <Script
-                src="https://platform.twitter.com/widgets.js"
-                strategy="afterInteractive"
-                onLoad={() => void renderTwitterTweet(twIdx)}
-            />
-            <Script src="https://www.instagram.com/embed.js" strategy="afterInteractive" onLoad={processInstagramEmbeds} />
+            {near && (
+                <>
+                    <Script
+                        src="https://platform.twitter.com/widgets.js"
+                        strategy="afterInteractive"
+                        onLoad={() => void renderTwitterTweet(twIdx)}
+                    />
+                    <Script src="https://www.instagram.com/embed.js" strategy="afterInteractive" onLoad={processInstagramEmbeds} />
+                </>
+            )}
         </section>
     );
 }

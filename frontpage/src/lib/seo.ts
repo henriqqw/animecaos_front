@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { PAGES, type PageId } from "@/lib/pages";
 
 export type AppLocale = "pt" | "en";
 
@@ -44,7 +45,8 @@ export function buildLocalizedMetadata({
   const path = normalizePathname(pathname);
   // PT is served at root (no /pt prefix); EN keeps /en prefix
   const canonical = locale === "pt" ? `${SITE_URL}${path}` : `${SITE_URL}/en${path}`;
-  const finalTitle = absoluteTitle ?? title;
+  // The browser tab gets the site name from the title template; shared links need it spelled out.
+  const finalTitle = absoluteTitle ?? `${title} | ${SITE_NAME}`;
   const image = { url: `${SITE_URL}/og-${locale}.png`, width: 1200, height: 630, alt: SITE_NAME };
 
   return {
@@ -79,6 +81,52 @@ export function buildLocalizedMetadata({
     },
   };
 }
+
+/** Titles without the site name: the template in BASE_METADATA adds it. */
+const PAGE_META: Record<AppLocale, Record<PageId, { title: string; description: string }>> = {
+  pt: {
+    about: {
+      title: "Sobre o app: animes e mangás no PC e no Android",
+      description: "Conheça o AnimeCaos: app grátis e de código aberto para assistir animes e ler mangás no Windows, no Linux e no Android. Veja o que ele faz e como evoluiu.",
+    },
+    howto: {
+      title: "Como usar: instale, busque e assista",
+      description: "Aprenda a usar o AnimeCaos no computador e no Android em quatro passos: instalar, pesquisar um anime, escolher o episódio e assistir ou baixar.",
+    },
+    download: {
+      title: "Download para Windows, Linux e Android (APK)",
+      description: "Baixe o AnimeCaos para Windows, Linux e Android. Instalador completo, AppImage e APK oficiais, grátis e sem anúncios.",
+    },
+    contact: {
+      title: "Contato e suporte",
+      description: "Achou um bug ou tem uma sugestão para o AnimeCaos? Abra uma issue no GitHub ou fale com o criador por Discord, X, Instagram ou email.",
+    },
+  },
+  en: {
+    about: {
+      title: "About the app: anime and manga on PC and Android",
+      description: "Meet AnimeCaos, a free and open-source app to watch anime and read manga on Windows, Linux and Android. See what it does and how it has evolved.",
+    },
+    howto: {
+      title: "How to use: install, search and watch",
+      description: "Learn how to use AnimeCaos on your computer and on Android in four steps: install, search for an anime, pick an episode and watch or download it.",
+    },
+    download: {
+      title: "Download for Windows, Linux and Android (APK)",
+      description: "Download AnimeCaos for Windows, Linux and Android. Official installer, AppImage and APK, free and with no ads.",
+    },
+    contact: {
+      title: "Contact and support",
+      description: "Found a bug or have an idea for AnimeCaos? Open an issue on GitHub or reach the creator on Discord, X, Instagram or email.",
+    },
+  },
+};
+
+export function pageMetadata(locale: AppLocale, page: PageId): Metadata {
+  return buildLocalizedMetadata({ locale, pathname: PAGES[page], ...PAGE_META[locale][page] });
+}
+
+export const BASE_VIEWPORT: Viewport = { themeColor: "#080b0f", colorScheme: "dark" };
 
 /** Defaults shared by both root layouts; every page overrides them with buildLocalizedMetadata. */
 export const BASE_METADATA: Metadata = {

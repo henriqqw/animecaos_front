@@ -1,363 +1,116 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Download, Github, Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download, Github } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useRelease } from "@/lib/release/context";
+import { useEffect, useRef, useState } from "react";
 import { localizeCurrentPath, localizePath } from "@/lib/locale-paths";
+import { NAV_KEY, PAGE_IDS, PAGES } from "@/lib/pages";
+import { useRelease } from "@/lib/release/context";
 
 const GITHUB = "https://github.com/henriqqw/animecaos";
 
-interface NavbarProps {
-    locale: string;
+function Logo() {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src="/wordmark-sm.webp" alt="AnimeCaos" className="brand-wordmark" width={240} height={126} />;
 }
 
-export default function Navbar({ locale }: NavbarProps) {
+export default function Navbar({ locale }: { locale: string }) {
     const t = useTranslations("nav");
     const release = useRelease();
     const pathname = usePathname();
     const [scrolled, setScrolled] = useState(false);
-    const [mobileOpen, setMobileOpen] = useState(false);
+    const menuRef = useRef<HTMLDialogElement>(null);
+
     const homePath = localizePath(locale, "/");
-    const downloadPath = localizePath(locale, "/download");
+    const downloadPath = localizePath(locale, PAGES.download);
+    const otherLocale = locale === "pt" ? "en" : "pt";
+    const otherPath = localizeCurrentPath(pathname, otherLocale);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
+        onScroll();
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    useEffect(() => {
-        if (mobileOpen) document.body.style.overflow = "hidden";
-        else document.body.style.overflow = "";
-        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
-        if (mobileOpen) window.addEventListener("keydown", onKey);
-        return () => {
-            document.body.style.overflow = "";
-            window.removeEventListener("keydown", onKey);
-        };
-    }, [mobileOpen]);
+    const closeMenu = () => menuRef.current?.close();
 
-    const otherLocale = locale === "pt" ? "en" : "pt";
-    const otherPath = localizeCurrentPath(pathname, otherLocale);
+    const links = [
+        { href: homePath, label: t("home") },
+        ...PAGE_IDS.map((id) => ({ href: localizePath(locale, PAGES[id]), label: t(NAV_KEY[id]) })),
+    ].map((link) => (
+        <Link
+            key={link.href}
+            href={link.href}
+            onClick={closeMenu}
+            className="nav-link"
+            aria-current={pathname === link.href ? "page" : undefined}
+        >
+            {link.label}
+        </Link>
+    ));
 
-    const scrollToHero = () => {
-        document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
-    };
-
-    const navLinks = [
-        { href: `${homePath}#hero`, label: t("home") },
-        { href: localizePath(locale, "/about"), label: t("about") },
-        { href: localizePath(locale, "/download"), label: t("download") },
-        { href: localizePath(locale, "/how-to-use"), label: t("howToUse") },
-        { href: localizePath(locale, "/contact"), label: t("contact") },
-    ];
-
-    const isActive = (href: string) => {
-        const cleanHref = href.split("#")[0];
-        if (cleanHref === homePath) return pathname === homePath;
-        return pathname.startsWith(cleanHref);
-    };
 
     return (
         <>
-            {/* Navbar */}
-            <motion.header
-                style={{
-                    position: "fixed",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    zIndex: 100,
-                    padding: "0.75rem 0",
-                    transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
-                }}
-                animate={{
-                    backgroundColor: scrolled ? "rgba(8,11,15,0.85)" : "transparent",
-                    borderBottomColor: scrolled ? "rgba(255,255,255,0.08)" : "transparent",
-                    backdropFilter: scrolled ? "blur(24px) saturate(180%)" : "none",
-                }}
-                initial={false}
-            >
-                <div
-                    className="container"
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "1rem",
-                        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.08)" : "none",
-                        paddingBottom: scrolled ? "0.5rem" : 0,
-                    }}
-                >
-                    {/* Logo */}
-                    <Link
-                        href={`${homePath}#hero`}
-                        onClick={scrollToHero}
-                        style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.6rem",
-                            textDecoration: "none",
-                            flex: "0 0 auto",
-                        }}
-                    >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/wordmark-sm.webp" alt="AnimeCaos" className="brand-wordmark" width={1040} height={544} />
-                    </Link>
+            <header className={`navbar${scrolled ? " is-scrolled" : ""}`}>
+                <div className="container">
+                    <Link href={homePath} className="nav-brand"><Logo /></Link>
 
-                    {/* Desktop nav */}
-                    <nav
-                        className="hide-mobile"
-                        style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.25rem",
-                            flex: 1,
-                            justifyContent: "center",
-                        }}
-                    >
-                        {/* Bubble pill */}
-                        <div
-                            className="glass nav-solid"
-                            style={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: "0.1rem",
-                                padding: "0.3rem",
-                                borderRadius: "100px",
-                            }}
-                        >
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    onClick={link.href.includes("#") ? scrollToHero : undefined}
-                                    className={`nav-link${isActive(link.href) ? " nav-link--active" : ""}`}
-                                    style={{
-                                        padding: "0.4rem 1rem",
-                                        borderRadius: "100px",
-                                        fontSize: "1.05rem",
-                                        fontWeight: isActive(link.href) ? 600 : 500,
-                                        color: isActive(link.href) ? "var(--text)" : "var(--text-muted)",
-                                        textDecoration: "none",
-                                        background: isActive(link.href) ? "rgba(255,255,255,0.1)" : "transparent",
-                                        whiteSpace: "nowrap",
-                                    }}
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </div>
-                    </nav>
+                    <nav className="nav-links hide-mobile" aria-label={t("main")}>{links}</nav>
 
-                    {/* Right actions */}
-                    <div
-                        className="hide-mobile"
-                        style={{ display: "flex", alignItems: "center", gap: "0.5rem", flex: "0 0 auto" }}
-                    >
-                        {/* Locale toggle */}
-                        <Link
-                            href={otherPath}
-                            className="nav-solid"
-                            style={{
-                                padding: "0.35rem 0.75rem",
-                                borderRadius: "100px",
-                                fontSize: "0.95rem",
-                                fontWeight: 600,
-                                color: "var(--text-muted)",
-                                textDecoration: "none",
-                                border: "1px solid var(--border)",
-                                transition: "all 0.2s ease",
-                                textTransform: "uppercase",
-                                letterSpacing: "0.05em",
-                            }}
-                        >
-                            {otherLocale}
+                    <div className="nav-actions">
+                        <Link href={otherPath} hrefLang={otherLocale} className="nav-locale hide-mobile">
+                            {otherLocale.toUpperCase()}
+                            <span className="sr-only" lang={otherLocale}> {t("other")}</span>
                         </Link>
-
-                        <a
-                            href={GITHUB}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-ghost nav-github nav-solid"
-                            style={{ padding: "0.45rem 0.9rem", fontSize: "1rem" }}
-                        >
-                            <Github size={15} />
+                        <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn btn-ghost nav-github nav-solid hide-mobile">
+                            <Github size={15} aria-hidden="true" />
                             GitHub
                         </a>
-
-                        <Link
-                            href={downloadPath}
-                            id="nav-download-btn"
-                            data-umami-event="navbar_download_page"
-                            className="btn btn-primary nav-download"
-                            style={{ padding: "0.45rem 0.9rem", fontSize: "1rem" }}
+                        <Link href={downloadPath} id="nav-download-btn" data-umami-event="navbar_download_page" className="btn btn-primary nav-download">
+                            <Download size={15} aria-hidden="true" />
+                            {t("download")}
+                        </Link>
+                        <button
+                            type="button"
+                            className="nav-square hide-desktop"
+                            onClick={() => menuRef.current?.showModal()}
+                            aria-label={t("openMenu")}
+                            aria-haspopup="dialog"
                         >
-                            <Download size={15} />
-                            Download
+                            <Menu size={22} aria-hidden="true" />
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            {/* A native modal dialog: it traps the focus, closes on Escape and gives the focus back by itself. */}
+            <dialog
+                ref={menuRef}
+                className="nav-menu"
+                aria-label={t("menu")}
+                onClick={(e) => { if (e.target === e.currentTarget) closeMenu(); }}
+            >
+                <div>
+                    <div className="nav-menu-top">
+                        <Logo />
+                        <button type="button" className="nav-square" onClick={closeMenu} aria-label={t("closeMenu")}>
+                            <X size={22} aria-hidden="true" />
+                        </button>
+                    </div>
+                    <nav aria-label={t("main")}>{links}</nav>
+                    <div className="nav-menu-end">
+                        <Link href={otherPath} hrefLang={otherLocale} lang={otherLocale} onClick={closeMenu} className="nav-locale">{t("other")}</Link>
+                        <Link href={downloadPath} id="nav-mobile-download-btn" data-umami-event="navbar_mobile_download_page" className="btn btn-primary" onClick={closeMenu}>
+                            <Download size={18} aria-hidden="true" />
+                            {t("download")} {release.tag}
                         </Link>
                     </div>
-
-                    {/* Mobile hamburger */}
-                    <button
-                        className="hide-desktop"
-                        onClick={() => setMobileOpen(true)}
-                        aria-label={t("openMenu")}
-                        aria-expanded={mobileOpen}
-                        style={{
-                            marginLeft: "auto",
-                            background: "none",
-                            border: "1px solid var(--border)",
-                            borderRadius: 8,
-                            padding: "0.4rem",
-                            cursor: "pointer",
-                            color: "var(--text)",
-                            display: "flex",
-                        }}
-                    >
-                        <Menu size={20} />
-                    </button>
                 </div>
-            </motion.header>
-
-            {/* Mobile Drawer */}
-            <AnimatePresence>
-                {mobileOpen && (
-                    <>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setMobileOpen(false)}
-                            style={{
-                                position: "fixed",
-                                inset: 0,
-                                background: "rgba(0,0,0,0.6)",
-                                zIndex: 200,
-                                backdropFilter: "blur(4px)",
-                            }}
-                        />
-                        <motion.div
-                            initial={{ x: "100%" }}
-                            animate={{ x: 0 }}
-                            exit={{ x: "100%" }}
-                            transition={{ type: "spring", damping: 28, stiffness: 300 }}
-                            className="glass-strong"
-                            role="dialog"
-                            aria-modal="true"
-                            aria-label={t("menu")}
-                            style={{
-                                position: "fixed",
-                                top: 0,
-                                right: 0,
-                                bottom: 0,
-                                width: "min(320px, 85vw)",
-                                zIndex: 300,
-                                padding: "1.5rem",
-                                display: "flex",
-                                flexDirection: "column",
-                                gap: "0.5rem",
-                            }}
-                        >
-                            <div
-                                style={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "space-between",
-                                    marginBottom: "1.5rem",
-                                }}
-                            >
-                                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src="/wordmark-sm.webp" alt="AnimeCaos" className="brand-wordmark brand-wordmark--mobile" width={1040} height={544} />
-                                </div>
-                                <button
-                                    onClick={() => setMobileOpen(false)}
-                                    aria-label={t("closeMenu")}
-                                    autoFocus
-                                    style={{
-                                        background: "var(--surface)",
-                                        border: "1px solid var(--border)",
-                                        borderRadius: 8,
-                                        padding: "0.4rem",
-                                        cursor: "pointer",
-                                        color: "var(--text)",
-                                        display: "flex",
-                                    }}
-                                >
-                                    <X size={18} />
-                                </button>
-                            </div>
-
-                            {navLinks.map((link, i) => (
-                                <motion.div
-                                    key={link.href}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.05 }}
-                                >
-                                    <Link
-                                        href={link.href}
-                                        onClick={() => {
-                                            setMobileOpen(false);
-                                            if (link.href.includes("#")) scrollToHero();
-                                        }}
-                                        style={{
-                                            display: "block",
-                                            padding: "0.85rem 1rem",
-                                            borderRadius: 10,
-                                            fontWeight: isActive(link.href) ? 600 : 500,
-                                            color: isActive(link.href) ? "var(--text)" : "var(--text-muted)",
-                                            background: isActive(link.href) ? "rgba(255,255,255,0.08)" : "transparent",
-                                            textDecoration: "none",
-                                            fontSize: "1.1rem",
-                                            transition: "all 0.2s ease",
-                                        }}
-                                    >
-                                        {link.label}
-                                    </Link>
-                                </motion.div>
-                            ))}
-
-                            <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                                <Link
-                                    href={otherPath}
-                                    onClick={() => setMobileOpen(false)}
-                                    style={{
-                                        display: "block",
-                                        textAlign: "center",
-                                        padding: "0.7rem",
-                                        borderRadius: 10,
-                                        border: "1px solid var(--border)",
-                                        fontSize: "1rem",
-                                        fontWeight: 600,
-                                        color: "var(--text-muted)",
-                                        textDecoration: "none",
-                                        textTransform: "uppercase",
-                                        letterSpacing: "0.05em",
-                                    }}
-                                >
-                                    {otherLocale === "pt" ? "🇧🇷 PT-BR" : "🇺🇸 EN"}
-                                </Link>
-                                <Link
-                                    href={downloadPath}
-                                    id="nav-mobile-download-btn"
-                                    data-umami-event="navbar_mobile_download_page"
-                                    className="btn btn-primary"
-                                    style={{ justifyContent: "center" }}
-                                    onClick={() => setMobileOpen(false)}
-                                >
-                                    <Download size={16} />
-                                    Download {release.tag}
-                                </Link>
-                            </div>
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
+            </dialog>
         </>
     );
 }

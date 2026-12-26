@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, Monitor, Pause, Play, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Lightbox from "yet-another-react-lightbox";
-import Zoom from "yet-another-react-lightbox/plugins/zoom";
-import "yet-another-react-lightbox/styles.css";
 import { useDeviceKind, usePrefersReducedMotion, type DeviceKind } from "@/lib/device";
+
+const ShotsLightbox = dynamic(() => import("./ShotsLightbox"), { ssr: false });
 
 const AUTOPLAY_MS = 5000;
 
@@ -107,6 +107,7 @@ function Gallery({ device }: { device: DeviceKind }) {
     const [playing, setPlaying] = useState(true);
     const [hovered, setHovered] = useState(false);
     const [lightboxOpen, setLightboxOpen] = useState(false);
+    const [lightboxUsed, setLightboxUsed] = useState(false);
     const autoplay = playing && !reducedMotion;
 
     const goTo = useCallback((index: number) => {
@@ -147,8 +148,8 @@ function Gallery({ device }: { device: DeviceKind }) {
     useEffect(() => {
         const chips = chipsRef.current;
         const chip = chips?.children[active] as HTMLElement | undefined;
-        if (chips && chip) chips.scrollTo({ left: chip.offsetLeft - (chips.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
-    }, [active]);
+        if (chips && chip) chips.scrollTo({ left: chip.offsetLeft - (chips.clientWidth - chip.offsetWidth) / 2, behavior: reducedMotion ? "auto" : "smooth" });
+    }, [active, reducedMotion]);
 
     useEffect(() => {
         if (!autoplay || !inView || hovered || lightboxOpen) return;
@@ -198,6 +199,7 @@ function Gallery({ device }: { device: DeviceKind }) {
                             onClick={() => {
                                 if (!isActive) return choose(i);
                                 setPlaying(false);
+                                setLightboxUsed(true);
                                 setLightboxOpen(true);
                             }}
                         >
@@ -249,17 +251,15 @@ function Gallery({ device }: { device: DeviceKind }) {
                 </div>
             </div>
 
-            <Lightbox
-                open={lightboxOpen}
-                index={active}
-                close={() => setLightboxOpen(false)}
-                slides={shots.map((shot, i) => ({ ...shot, alt: `${copy[i].name}. ${copy[i].desc}` }))}
-                plugins={[Zoom]}
-                zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
-                styles={{ container: { backgroundColor: "rgba(4, 6, 9, 0.95)" } }}
-                animation={{ fade: 200, swipe: 300 }}
-                on={{ view: ({ index }) => goTo(index) }}
-            />
+            {lightboxUsed && (
+                <ShotsLightbox
+                    open={lightboxOpen}
+                    index={active}
+                    slides={shots.map((shot, i) => ({ ...shot, alt: `${copy[i].name}. ${copy[i].desc}` }))}
+                    onClose={() => setLightboxOpen(false)}
+                    onView={goTo}
+                />
+            )}
         </motion.div>
     );
 }

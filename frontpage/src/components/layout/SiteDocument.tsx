@@ -1,6 +1,7 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import JsonLd from "@/components/layout/JsonLd";
+import { fontVariables } from "@/lib/fonts";
 import { ReleaseProvider } from "@/lib/release/context";
 import { getDisplayedRelease } from "@/lib/release/github";
 import { EN_HOME_DESCRIPTION, PT_HOME_DESCRIPTION, SITE_URL, type AppLocale } from "@/lib/seo";
@@ -18,6 +19,7 @@ function buildOrganizationJsonLd(locale: AppLocale) {
         sameAs: [
           "https://github.com/henriqqw/animecaos",
           "https://x.com/getanimecaos",
+          "https://www.instagram.com/getanimecaos/",
           "https://caosdev.vercel.app",
         ],
       },
@@ -41,7 +43,7 @@ export default async function SiteDocument({ locale, children }: { locale: AppLo
   const release = await getDisplayedRelease();
 
   return (
-    <html lang={locale === "pt" ? "pt-BR" : "en"} suppressHydrationWarning>
+    <html lang={locale === "pt" ? "pt-BR" : "en"} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <script defer src="https://umami-rose-chi.vercel.app/script.js" data-website-id="c82f21ea-7dea-4338-bd1e-579eeb0686f9" />
         <NextIntlClientProvider locale={locale} messages={messages}>

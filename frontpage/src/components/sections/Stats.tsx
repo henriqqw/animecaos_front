@@ -1,9 +1,13 @@
 "use client";
 
 import { useInView } from "framer-motion";
+import { Download } from "lucide-react";
+import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePrefersReducedMotion } from "@/lib/device";
+import { localizePath } from "@/lib/locale-paths";
+import { PAGES } from "@/lib/pages";
 import { useTotalDownloads } from "@/lib/release/context";
 
 type CountParts = {
@@ -58,6 +62,8 @@ function CountUp({ end, prefix = "", suffix = "" }: { end: number | null; prefix
 
 export default function Stats() {
     const t = useTranslations("stats");
+    const hero = useTranslations("hero");
+    const locale = useLocale();
     const downloads = useTotalDownloads();
 
     const items: Array<{ label: string; value: string }> = [
@@ -73,6 +79,12 @@ export default function Stats() {
                 <div className="bill-copy">
                     <h2 className="heading-poster">{t("title")}</h2>
                     <p>{t("sub")}</p>
+                    <div className="hero-actions">
+                        <Link href={localizePath(locale, PAGES.download)} className="btn btn-primary" data-umami-event="home_bill_download">
+                            <Download size={20} aria-hidden="true" />
+                            {hero("cta_download")}
+                        </Link>
+                    </div>
                 </div>
                 <div className="bill-paper">
                     <p className="bill-shop">AnimeCaos</p>
