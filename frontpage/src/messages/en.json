@@ -20,37 +20,29 @@
   "features": {
     "title": "Everything you need. Nothing you don't.",
     "sub": "Anime, manga, your list and your downloads on Windows, Linux and Android.",
-    "start": "Start",
-    "taskbar": "Features taskbar",
     "windows": {
       "hub": {
         "title": "Smart Hub",
-        "task": "Hub",
         "desc": "Type a name and AnimeCaos searches several Brazilian sources at once."
       },
       "player": {
         "title": "Clean Player",
-        "task": "Player",
         "desc": "No ads and no popups. It runs on MPV on your computer and on a native player with a floating window on Android."
       },
       "download": {
         "title": "Downloading...",
-        "task": "Downloads",
         "desc": "Download episodes and chapters, up to five at a time, and carry on without internet."
       },
       "install": {
         "title": "Install",
-        "task": "Install",
         "desc": "An installer on Windows, an AppImage on Linux and an APK on Android. The player comes with it."
       },
       "accounts": {
         "title": "Accounts",
-        "task": "Accounts",
         "desc": "Connect your account and every episode you finish lands on your list, from your computer or your phone."
       },
       "next": {
         "title": "Next episode",
-        "task": "Auto-Play",
         "desc": "When an episode ends, the next one starts by itself. You can skip openings and endings too."
       }
     },

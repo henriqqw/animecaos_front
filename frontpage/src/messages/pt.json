@@ -20,37 +20,29 @@
   "features": {
     "title": "Tudo que você precisa. Nada que você não precisa.",
     "sub": "Animes, mangás, sua lista e seus downloads no Windows, no Linux e no Android.",
-    "start": "Iniciar",
-    "taskbar": "Barra de tarefas dos recursos",
     "windows": {
       "hub": {
         "title": "Hub Inteligente",
-        "task": "Hub",
         "desc": "Digite um nome e o AnimeCaos procura em várias fontes brasileiras de uma vez."
       },
       "player": {
         "title": "Player Limpo",
-        "task": "Player",
         "desc": "Sem anúncio e sem popup. No computador ele roda em MPV; no Android, em um player nativo com janela flutuante."
       },
       "download": {
         "title": "Baixando...",
-        "task": "Downloads",
         "desc": "Baixe episódios e capítulos, até cinco ao mesmo tempo, e continue sem internet."
       },
       "install": {
         "title": "Instalar",
-        "task": "Instalar",
         "desc": "Instalador no Windows, AppImage no Linux e APK no Android. O player já vem junto."
       },
       "accounts": {
         "title": "Contas",
-        "task": "Contas",
         "desc": "Conecte sua conta e o episódio que você termina entra na sua lista, no computador ou no celular."
       },
       "next": {
         "title": "Próximo episódio",
-        "task": "Auto-Play",
         "desc": "O episódio acaba e o próximo começa sozinho. Também dá para pular abertura e encerramento."
       }
     },

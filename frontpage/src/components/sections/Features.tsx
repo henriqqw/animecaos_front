@@ -1,14 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { useLocale, useTranslations } from "next-intl";
-import { useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { useState, type ReactNode } from "react";
 import { BrandIcon, type BrandName } from "@/components/ui/BrandIcons";
 import Mascot from "@/components/ui/Mascot";
 import PixelWindow from "@/components/ui/PixelWindow";
-import { localizePath } from "@/lib/locale-paths";
 
 const WINDOWS = ["hub", "player", "download", "install", "accounts", "next"] as const;
 type WindowId = (typeof WINDOWS)[number];
@@ -29,14 +27,7 @@ function CheckList({ items, icons }: { items: string[]; icons: readonly BrandNam
 
 export default function Features() {
     const t = useTranslations("features");
-    const locale = useLocale();
     const [active, setActive] = useState<WindowId | null>(null);
-    const windowRefs = useRef<Partial<Record<WindowId, HTMLElement | null>>>({});
-
-    const openWindow = (id: WindowId) => {
-        setActive(id);
-        windowRefs.current[id]?.scrollIntoView({ block: "nearest" });
-    };
 
     // What each window shows above (or, for the dialog, below) its description.
     const demos: Record<WindowId, ReactNode> = {
@@ -78,7 +69,6 @@ export default function Features() {
                         return (
                             <motion.article
                                 key={id}
-                                ref={(node) => { windowRefs.current[id] = node; }}
                                 className={`desk-window desk-window--${id}`}
                                 data-active={active === id}
                                 onPointerDown={() => setActive(id)}
@@ -96,15 +86,6 @@ export default function Features() {
                     <Mascot name="startup" size={200} className="desk-mascot" />
                 </div>
             </div>
-
-            <nav className="desk-taskbar" aria-label={t("taskbar")}>
-                <Link className="desk-start" href={localizePath(locale, "/download")}>{t("start")}</Link>
-                {WINDOWS.map((id) => (
-                    <button key={id} type="button" aria-pressed={active === id} onClick={() => openWindow(id)}>
-                        {t(`windows.${id}.task`)}
-                    </button>
-                ))}
-            </nav>
         </section>
     );
 }

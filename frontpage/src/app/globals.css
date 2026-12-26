@@ -474,12 +474,13 @@ h6 {
 }
 
 /* ─── Features: a pixel desktop ───────────────────────────────────── */
-.section.desk { padding: 5.5rem 0 0; background: radial-gradient(#7d1118 1.5px, transparent 1.6px) 0 0 / 8px 8px, #650b10; }
+/* The bottom border is the floor the mascot stands on */
+.section.desk { padding: 5.5rem 0 0; border-bottom: 6px solid #30050a; background: radial-gradient(#7d1118 1.5px, transparent 1.6px) 0 0 / 8px 8px, #650b10; }
 .desk-title { font-size: clamp(1.9rem, 1.1rem + 2vw, 2.75rem); color: #f4eddf; text-shadow: 4px 4px 0 #30050a; text-wrap: balance; }
 .desk-sub { margin-top: 0.9rem; max-width: none; color: #f4eddf; }
 
 .desk-area { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 26px 0; padding: 2.5rem 0 4rem; }
-.desk-window { position: relative; z-index: 1; align-self: start; min-width: 0; scroll-margin: 100px 0 70px; }
+.desk-window { position: relative; z-index: 1; align-self: start; min-width: 0; }
 .desk-window[data-active="true"] { z-index: 6; }
 .desk-window .pixel-window { box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45); }
 .desk-window h3 { font: inherit; }
@@ -506,17 +507,8 @@ h6 {
 .desk-progress { padding: 3px; border: 2px solid #777; }
 .desk-progress i { display: block; width: 100%; height: 22px; background: repeating-linear-gradient(90deg, #e01717 0 12px, #fff 12px 15px); animation: desk-progress 6s steps(20, end) infinite; }
 .desk-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 0.7rem 0.7rem; }
-.desk-choices span,
-.desk-taskbar :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; padding: 0 0.95rem; color: #151515; background: #bcbcbc; border: 2px solid; border-color: #f5f5f5 #454545 #454545 #f5f5f5; font-family: var(--font-display); font-size: 1rem; white-space: nowrap; }
+.desk-choices span { min-height: 44px; display: inline-flex; align-items: center; padding: 0 0.95rem; color: #151515; background: #bcbcbc; border: 2px solid; border-color: #f5f5f5 #454545 #454545 #f5f5f5; font-family: var(--font-display); font-size: 1rem; white-space: nowrap; }
 
-.desk-taskbar { position: sticky; bottom: 0; z-index: 8; display: flex; gap: 6px; padding: 6px; overflow-x: auto; scrollbar-width: none; background: #bcbcbc; border-top: 3px solid #f5f5f5; }
-.desk-taskbar::-webkit-scrollbar { display: none; }
-.desk-taskbar :is(a, button) { flex: none; border-radius: 0; cursor: pointer; text-decoration: none; }
-.desk-taskbar :is(a, button):hover { background: #d8d8d8; }
-.desk-taskbar button[aria-pressed="true"] { background: #e2e2e2; border-color: #454545 #f5f5f5 #f5f5f5 #454545; }
-.desk-taskbar :is(a, button):focus-visible { outline: 2px solid #151515; outline-offset: -6px; }
-.desk-taskbar .desk-start { color: #fff; background: #d11414; }
-.desk-taskbar .desk-start:hover { background: #a80d14; }
 
 @keyframes desk-progress {
   from { width: 8%; }
@@ -1502,9 +1494,9 @@ h6 {
 }
 
 /* ─── Bill (numbers as a receipt) ─────────────────────────────────── */
-.bill { position: relative; z-index: 1; overflow: hidden; padding: 5rem 0; background: #650b10; }
+.bill { position: relative; z-index: 1; overflow: hidden; padding: 5rem 0; }
 .bill-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 3.5rem; align-items: center; }
-.bill-copy h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.1; color: #fff; text-shadow: 5px 5px 0 #30050a; text-wrap: balance; }
+.bill-copy h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.1; color: #fff; text-shadow: 5px 5px 0 #650b10; text-wrap: balance; }
 .bill-copy p { max-width: 440px; margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.6; color: var(--text); text-wrap: balance; }
 .bill-paper {
   padding: 2.75rem 2.1rem 3rem; color: #0b0d11; background: #f4eddf; transform: rotate(2deg);
