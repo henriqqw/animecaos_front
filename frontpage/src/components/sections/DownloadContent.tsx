@@ -66,7 +66,7 @@ export default function DownloadContent() {
 
     return (
         <>
-            <section className="hero poster" aria-labelledby="download-title">
+            <section className="hero poster poster--download" aria-labelledby="download-title">
                 <div className="container hero-inner">
                     <div className="hero-copy">
                         <h1 id="download-title" className="hero-title">{t("title")}</h1>

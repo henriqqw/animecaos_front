@@ -4,6 +4,11 @@
 .hero.poster .hero-inner { min-height: clamp(560px, 86svh, 720px); }
 .hero.poster .hero-title { font-size: clamp(2.9rem, 5.6vw, 4.75rem); line-height: 1.1; color: #fff; text-wrap: balance; }
 .hero.poster .hero-mascot { right: max(-40px, calc(50vw - 690px)); width: min(54vw, calc(86svh - 50px), 660px); margin-bottom: -3%; }
+/* Contact: an investigation board, the mascot is already looking for the bug.
+   Download: her bedroom, the same AnimeCaos on the PC, the notebook and the phone in her hand. */
+.poster--contact::before, .poster--download::before { left: calc(50% - 40px); width: auto; background: #4b4e57 0 0 / cover no-repeat; clip-path: polygon(110px 0, 100% 0, 100% 100%, 0 100%); }
+.poster--contact::before { background-image: url("/contact-board.svg"); }
+.poster--download::before { background-image: url("/download-room.svg"); }
 .poster-note { font-size: 0.95rem; overflow-wrap: anywhere; }
 
 .for-touch.for-touch { display: none; }
@@ -110,6 +115,8 @@
 
 @media (max-width: 768px) {
   .hero.poster::before { height: calc(min(100vw - 3rem, 360px) * 0.86); }
+  .poster--contact::before, .poster--download::before { left: 0; background-size: max(100%, 690px) auto; background-position: 30% 0; clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%); }
+  .poster--download::before { background-size: max(100%, 620px) auto; background-position: 3% 0; }
   .hero.poster .hero-inner { min-height: 0; }
   .hero.poster .hero-mascot { right: auto; width: min(100%, 360px); margin: 0.5rem auto -8%; }
   .guide > .container { grid-template-columns: minmax(0, 1fr); gap: 3rem; }

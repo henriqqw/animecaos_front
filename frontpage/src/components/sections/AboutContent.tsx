@@ -15,11 +15,12 @@ import "./about.css";
 const REPO_URL = "https://github.com/henriqqw/AnimeCaos";
 
 const STACK = [
-    { name: "Go", detail: "stack_go" },
-    { name: "React + TypeScript", detail: "stack_frontend" },
-    { name: "Wails 2", detail: "stack_wails" },
-    { name: "Kotlin + Media3", detail: "stack_android" },
-    { name: "MPV + FFmpeg", detail: "stack_media" },
+    { name: "Go", detail: "stack_go", icons: ["go"] },
+    { name: "React + TypeScript", detail: "stack_frontend", icons: ["react", "typescript"] },
+    { name: "Wails 2", detail: "stack_wails", icons: ["wails"] },
+    // Media3 has no logo of its own: it is part of Android
+    { name: "Kotlin + Media3", detail: "stack_android", icons: ["kotlin", "android"] },
+    { name: "MPV + FFmpeg", detail: "stack_media", icons: ["mpv", "ffmpeg"] },
 ] as const;
 
 const FEATURES: { id: "anime" | "manga" | "integrations" | "distribution"; art: ReactNode }[] = [
@@ -36,6 +37,12 @@ type Version = { version: string; date: string; label: string; note: string };
 
 function Shot({ name }: { name: string }) {
     return <Image src={`/screenshots/mobile/${name}.webp`} alt="" width={1080} height={2400} sizes="(max-width: 767px) 100vw, 520px" />;
+}
+
+/** Official marks: Devicon (Go, React, TypeScript, Kotlin), Simple Icons (Wails, FFmpeg) and mpv's own file. */
+function StackIcon({ name }: { name: string }) {
+    if (name === "android") return <BrandIcon name="android" size={36} />;
+    return <Image src={`/stack/${name}.svg`} alt="" width={36} height={36} unoptimized />;
 }
 
 function Logo() {
@@ -106,8 +113,14 @@ export default function AboutContent() {
                             <div className="booklet">
                                 <div className="booklet-head"><Logo /><span>{release.tag}</span></div>
                                 <dl>
-                                    {STACK.map(({ name, detail }) => (
-                                        <div key={name}><dt>{name}</dt><dd>{t(detail)}</dd></div>
+                                    {STACK.map(({ name, detail, icons }) => (
+                                        <div key={name}>
+                                            <dt>{name}</dt>
+                                            <dd>{t(detail)}</dd>
+                                            <dd className="stack-icons" aria-hidden="true">
+                                                {icons.map((icon) => <StackIcon key={icon} name={icon} />)}
+                                            </dd>
+                                        </div>
                                     ))}
                                 </dl>
                             </div>

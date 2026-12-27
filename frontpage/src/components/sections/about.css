@@ -6,7 +6,9 @@
 .box-copy p { max-width: 54ch; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.65; }
 
 /* ─── Front cover ─────────────────────────────────────────────────── */
-.box-front { overflow: hidden; background: radial-gradient(46rem 40rem at 74% 52%, #7d1118, transparent 72%), var(--bg); }
+.box-front { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
+/* The red breaking into blocks behind the box. It starts where the text column ends; past the artwork, on wide screens, it is solid red */
+.box-front::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 calc(50% - 75px); background: url("/pixel-break.svg") 0 0 / auto 100% no-repeat, linear-gradient(#d11414, #d11414) 100% 0 / calc(100% - 790px) 100% no-repeat; }
 .box-front-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 3rem; align-items: center; padding-top: 8.5rem; padding-bottom: 5.5rem; }
 .box-front h1 { font-size: clamp(2.8rem, 5.6vw, 4.6rem); line-height: 1.1; color: #fff; }
 /* ─── Back cover: what the app does ───────────────────────────────── */
@@ -41,10 +43,12 @@
 .booklet-head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; color: #fff; background: #d11414; font-family: var(--font-display); font-size: 1.5rem; }
 .booklet-head img { width: 92px; height: auto; }
 .booklet dl { flex: 1; display: grid; padding: 0.5rem 1.25rem; }
-.booklet dl > div { display: grid; align-content: center; padding: 0.7rem 0; }
+.booklet dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-content: center; padding: 0.7rem 0; }
 .booklet dl > div + div { border-top: 2px solid #ddd3bf; }
 .booklet dt { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.2; }
 .booklet dd { font-size: 1rem; line-height: 1.5; }
+.booklet .stack-icons { grid-area: 1 / 2 / span 2; display: flex; align-items: center; gap: 0.6rem; color: #34a853; }
+.stack-icons img { width: 36px; height: 36px; object-fit: contain; }
 
 /* ─── Shelf: every release is a PS2 spine (horizontal) ───────────── */
 .box-shelf { padding: 5.5rem 0; color: var(--paper); background: var(--bg); }
@@ -96,6 +100,7 @@
 .box-open .btn-primary:hover { background: #650b10; box-shadow: 5px 5px 0 var(--ink); }
 
 @media (max-width: 1023px) {
+  .box-front::before { left: calc(56% - 8px); }
   .box-front-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 2rem; }
   .box-open-inner { grid-template-columns: 230px minmax(0, 1fr); gap: 3rem; }
   .back-features { gap: 2.25rem 1.75rem; padding: 1.75rem; }
@@ -110,6 +115,7 @@
 
 @media (max-width: 767px) {
   .box-front-inner { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-top: 7rem; padding-bottom: 3.75rem; }
+  .box-front::before { inset: auto 0 0; width: 100%; height: calc(min(100vw - 3rem, 420px) * 0.8 + 3.75rem); background: url("/pixel-break.svg") 100% 100% / cover; }
   .box-back, .box-inside, .box-shelf, .box-open { padding: 3.75rem 0; }
   /* The case reaches almost to the edges: more room for the screenshots */
   .box-back > .container, .box-inside > .container { padding-inline: 0.75rem; }

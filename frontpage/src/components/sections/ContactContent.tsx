@@ -24,7 +24,7 @@ export default function ContactContent() {
 
     return (
         <>
-            <section className="hero poster" aria-labelledby="contact-title">
+            <section className="hero poster poster--contact" aria-labelledby="contact-title">
                 <div className="container hero-inner">
                     <div className="hero-copy">
                         <h1 id="contact-title" className="hero-title">{t("title")}</h1>

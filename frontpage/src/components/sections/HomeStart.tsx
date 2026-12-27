@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+import StepIcon from "@/components/ui/StepIcon";
 import { localizePath } from "@/lib/locale-paths";
 import { PAGES } from "@/lib/pages";
 
@@ -21,6 +22,7 @@ export default function HomeStart() {
                         <li key={title}>
                             <Link href={`${href}#step-${i + 1}`} data-umami-event="home_step" data-umami-event-step={i + 1}>
                                 <span aria-hidden="true">{i + 1}</span>
+                                <StepIcon step={i} />
                                 <strong>{title}</strong>
                                 <small>{lines[i]}</small>
                             </Link>
