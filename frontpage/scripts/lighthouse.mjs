@@ -23,7 +23,9 @@ let failed = false;
 
 for (const page of pages) {
   const results = [];
-  for (let run = 0; run < runs; run++) {
+  // Now and then Lighthouse itself breaks (NO_NAVSTART) and there is no score at all: only then it tries again.
+  let retries = 2;
+  while (results.length < runs) {
     const chrome = await launch({ chromePath: process.env.CHROME_PATH, chromeFlags: ["--headless=new", "--no-sandbox"] });
     try {
       const { lhr } = await lighthouse(base + page, {
@@ -32,8 +34,9 @@ for (const page of pages) {
         // Named, so the visit counter knows it is a robot and leaves it out.
         emulatedUserAgent: `Mozilla/5.0 (${desktop ? "X11; Linux x86_64" : "Linux; Android 14; Mobile"}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 ${desktop ? "" : "Mobile "}Safari/537.36 Chrome-Lighthouse`,
       }, desktop ? desktopConfig : undefined);
-      if (lhr.runtimeError) throw new Error(`${page}: ${lhr.runtimeError.message}`);
-      results.push(lhr);
+      if (!lhr.runtimeError) results.push(lhr);
+      else if (retries-- > 0) console.log(`   ${page}: measurement failed (${lhr.runtimeError.code}), trying again`);
+      else throw new Error(`${page}: ${lhr.runtimeError.message}`);
     } finally {
       await chrome.kill();
     }
