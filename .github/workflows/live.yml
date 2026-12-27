@@ -1,0 +1,67 @@
+name: Live site
+
+# The published site itself: after every production deploy and once a week.
+on:
+  deployment_status:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: frontpage
+
+env:
+  SITE: https://animecaos.xyz
+
+jobs:
+  test:
+    name: Tests (${{ matrix.browser }})
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: chrome, engine: chromium }
+          - { browser: iphone, engine: webkit }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontpage/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm test -- --project=${{ matrix.browser }}
+        env:
+          BASE_URL: ${{ env.SITE }}
+
+  measure:
+    name: Lighthouse and security
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontpage/package-lock.json }
+      - run: npm ci
+      - run: npm run lighthouse -- $SITE
+      - run: npm run lighthouse -- $SITE --desktop
+        if: always()
+      - run: node scripts/security.mjs animecaos.xyz
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-live
+          path: frontpage/.lighthouse
+          include-hidden-files: true
+          retention-days: 90

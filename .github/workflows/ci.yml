@@ -1,0 +1,120 @@
+name: CI
+
+# Every change: code checks, build, tests in five browsers, HTML validation and Lighthouse.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: frontpage
+
+jobs:
+  build:
+    name: Lint, types and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontpage/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run types
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            frontpage/.next
+            !frontpage/.next/cache
+          include-hidden-files: true
+          retention-days: 1
+
+  test:
+    name: Tests (${{ matrix.browser }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: chrome, engine: chromium }
+          - { browser: firefox, engine: firefox }
+          - { browser: safari, engine: webkit }
+          - { browser: android, engine: chromium }
+          - { browser: iphone, engine: webkit }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontpage/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: frontpage/.next }
+      - run: npm test -- --project=${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-report-${{ matrix.browser }}
+          path: frontpage/playwright-report
+          retention-days: 7
+
+  html:
+    name: W3C HTML validation
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontpage/package-lock.json }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: frontpage/.next }
+      - run: |
+          npm run start -- -p 4340 &
+          npx --yes wait-on@8 http://localhost:4340
+          npm run validate
+
+  lighthouse:
+    name: Lighthouse (${{ matrix.device }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { device: mobile, flag: "" }
+          - { device: desktop, flag: --desktop }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontpage/package-lock.json }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: frontpage/.next }
+      - run: |
+          npm run start -- -p 4340 &
+          npx --yes wait-on@8 http://localhost:4340
+          npm run lighthouse -- ${{ matrix.flag }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.device }}
+          path: frontpage/.lighthouse
+          include-hidden-files: true
+          retention-days: 30

@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { BrandIcon, type BrandName } from "@/components/ui/BrandIcons";
 import PixelWindow from "@/components/ui/PixelWindow";
+import { useEntrance } from "@/lib/use-entrance";
 
 const WINDOWS = ["hub", "player", "download", "install", "accounts", "next"] as const;
 type WindowId = (typeof WINDOWS)[number];
@@ -21,6 +21,28 @@ function CheckList({ items, icons }: { items: string[]; icons: readonly BrandNam
                 </li>
             ))}
         </ul>
+    );
+}
+
+/** One window, sliding in when it is reached and coming to the front when touched. */
+function DeskWindow({ id, order, active, onPick, children }: {
+    id: WindowId;
+    order: number;
+    active: boolean;
+    onPick: (id: WindowId) => void;
+    children: ReactNode;
+}) {
+    const { ref, waiting } = useEntrance<HTMLElement>();
+    return (
+        <article
+            ref={ref}
+            className={`desk-window desk-window--${id}${waiting ? " is-waiting" : ""}`}
+            style={{ "--i": order % 3 } as CSSProperties}
+            data-active={active}
+            onPointerDown={() => onPick(id)}
+        >
+            {children}
+        </article>
     );
 }
 
@@ -66,20 +88,11 @@ export default function Features() {
                     {WINDOWS.map((id, i) => {
                         const text = <p className="desk-text">{t(`windows.${id}.desc`)}</p>;
                         return (
-                            <motion.article
-                                key={id}
-                                className={`desk-window desk-window--${id}`}
-                                data-active={active === id}
-                                onPointerDown={() => setActive(id)}
-                                initial={{ opacity: 0, y: 16 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: "-40px" }}
-                                transition={{ duration: 0.25, delay: (i % 3) * 0.08 }}
-                            >
+                            <DeskWindow key={id} id={id} order={i} active={active === id} onPick={setActive}>
                                 <PixelWindow title={t(`windows.${id}.title`)} titleAs="h3">
                                     {id === "next" ? <>{text}{demos[id]}</> : <>{demos[id]}{text}</>}
                                 </PixelWindow>
-                            </motion.article>
+                            </DeskWindow>
                         );
                     })}
                 </div>

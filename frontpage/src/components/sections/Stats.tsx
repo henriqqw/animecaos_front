@@ -1,6 +1,5 @@
 "use client";
 
-import { useInView } from "framer-motion";
 import { Download } from "lucide-react";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
@@ -9,6 +8,7 @@ import { usePrefersReducedMotion } from "@/lib/device";
 import { localizePath } from "@/lib/locale-paths";
 import { PAGES } from "@/lib/pages";
 import { useTotalDownloads } from "@/lib/release/context";
+import { useInView } from "@/lib/use-in-view";
 import BillStub from "./BillStub";
 
 type CountParts = {

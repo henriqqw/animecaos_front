@@ -88,6 +88,7 @@ export default function Mascot({ name, size, sizes, eager = false, className = "
             sizes={sizes ?? `${size}px`}
             loading={eager ? "eager" : "lazy"}
             fetchPriority={eager ? "high" : undefined}
+            decoding={eager ? "sync" : "async"}
             draggable={false}
             className={Moving ? undefined : classes}
         />

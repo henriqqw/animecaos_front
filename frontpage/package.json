@@ -6,10 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "types": "next typegen && tsc --noEmit",
+    "test": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "validate": "node scripts/validate-html.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
-    "framer-motion": "^12.35.2",
     "lucide-react": "^0.577.0",
     "next": "^16.5.3",
     "next-intl": "^4.17.5",
@@ -18,11 +22,16 @@
     "yet-another-react-lightbox": "^3.31.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^9",
     "eslint-config-next": "^16.5.3",
-    "typescript": "^5"
+    "lighthouse": "^13.9.1",
+    "typescript": "^5",
+    "vnu-jar": "^26.12.22"
   }
 }

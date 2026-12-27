@@ -31,9 +31,10 @@
 .game-case { animation: case-in 0.6s backwards; }
 .game > .disc { animation: disc-out 0.9s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .game.is-waiting > * { visibility: hidden; animation: none; }
+/* Visible from its first frame: faded out, the cover would count as painted much later */
 @keyframes case-in {
-  0% { opacity: 0; transform: translateY(90px) rotate(-7deg) scale(0.92); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  55% { opacity: 1; transform: translateY(-10px) rotate(1.5deg) scale(1.015); animation-timing-function: ease-in-out; }
+  0% { transform: translateY(90px) rotate(-7deg) scale(0.92); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  55% { transform: translateY(-10px) rotate(1.5deg) scale(1.015); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
 @keyframes disc-out {

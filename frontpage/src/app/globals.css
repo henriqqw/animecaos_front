@@ -413,7 +413,9 @@ h6 {
 .desk-sub { margin-top: 0.9rem; max-width: none; color: #f4eddf; }
 
 .desk-area { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 26px 0; padding: 2.5rem 0 4rem; }
-.desk-window { position: relative; z-index: 1; align-self: start; min-width: 0; }
+.desk-window { position: relative; z-index: 1; align-self: start; min-width: 0; animation: desk-window-in 0.25s calc(var(--i) * 80ms) ease-out backwards; }
+.desk-window.is-waiting { opacity: 0; animation: none; }
+@keyframes desk-window-in { from { opacity: 0; transform: translateY(16px); } }
 .desk-window[data-active="true"] { z-index: 6; }
 .desk-window .pixel-window { box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45); }
 .desk-window h3 { font: inherit; }
@@ -527,6 +529,8 @@ h6 {
 .shots-track::-webkit-scrollbar { display: none; }
 /* Phones are 20:9 and follow the window height, so the stage and its caption fit together.
    The floor keeps the stage still while images load. */
+.shots-gallery { animation: shots-in 0.35s backwards; }
+@keyframes shots-in { from { opacity: 0; } }
 .shots-gallery--mobile .shots-track { --shot-w: clamp(216px, (100svh - 225px) / 2.22, 340px); min-height: calc(var(--shot-w) * 2.22 + 2.5rem); }
 
 .shots-slide {
@@ -537,12 +541,12 @@ h6 {
   border: 0;
   cursor: pointer;
   scroll-snap-align: center;
-  opacity: 0.38;
+  opacity: 0.62;
   transform: scale(0.92);
   transition: opacity 280ms ease, transform 280ms ease;
 }
 .shots-slide.is-active { opacity: 1; transform: none; cursor: zoom-in; }
-.shots-slide:not(.is-active):hover { opacity: 0.7; }
+.shots-slide:not(.is-active):hover { opacity: 0.8; }
 .shots-slide:focus-visible { outline-offset: 6px; border-radius: 0; }
 :is(.phone-screen, .app-window-view) img { display: block; width: 100%; height: auto; }
 .app-window-bar img { width: 16px; height: 16px; flex: none; }
@@ -945,6 +949,9 @@ html:has(.nav-menu[open]) { overflow: hidden; }
 .hero-sub { max-width: 540px; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.6; color: var(--text); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .hero-actions .btn { min-height: 56px; border-radius: 0; font-size: 1.2rem; }
+@media (max-width: 400px) {
+  .hero-actions .btn { max-width: 100%; padding-inline: 1rem; white-space: normal; }
+}
 .hero-actions .btn-primary { background: #d11414; box-shadow: 5px 5px 0 #000; }
 .hero-actions .btn-primary:hover { background: #a80d14; }
 .hero-actions .btn-ghost { background: #0b0d11; border: 3px solid var(--text); backdrop-filter: none; }
@@ -954,8 +961,14 @@ html:has(.nav-menu[open]) { overflow: hidden; }
 /* Bounded by both axes, so she never reaches the copy or the navbar */
 .hero-mascot { position: absolute; bottom: 0; right: max(-20px, calc(50vw - 780px)); width: min(60vw, 96svh, 860px); }
 
-/* She jumps up from the bottom edge of the hero */
-.hero-mascot { transform-origin: 50% 100%; animation: mascot-rise 0.75s 0.1s backwards; }
+/* She jumps up from the bottom edge of the hero. Her head already shows in the first frame:
+   fully hidden, the page's largest image would only count as painted once the jump was under way */
+.hero-mascot { transform-origin: 50% 100%; animation: hero-mascot-rise 0.7s backwards; }
+@keyframes hero-mascot-rise {
+  0% { transform: translateY(45%) scale(0.96, 1.05); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  50% { transform: scale(0.96, 1.05); animation-timing-function: ease-in-out; }
+  74% { transform: scale(1.03, 0.965); animation-timing-function: ease-in-out; }
+}
 
 @media (max-width: 768px) {
   .hero::before { top: auto; width: 100%; height: calc(min(100vw - 3rem, 380px) * 0.869); clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%); }

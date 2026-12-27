@@ -4,6 +4,7 @@ import JsonLd from "@/components/layout/JsonLd";
 import { fontVariables } from "@/lib/fonts";
 import { ReleaseProvider } from "@/lib/release/context";
 import { getDisplayedRelease } from "@/lib/release/github";
+import { UMAMI_URL } from "@/lib/umami";
 import { EN_HOME_DESCRIPTION, PT_HOME_DESCRIPTION, SITE_URL, type AppLocale } from "@/lib/seo";
 
 function buildOrganizationJsonLd(locale: AppLocale) {
@@ -45,7 +46,8 @@ export default async function SiteDocument({ locale, children }: { locale: AppLo
   return (
     <html lang={locale === "pt" ? "pt-BR" : "en"} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body suppressHydrationWarning>
-        <script defer src="https://umami-rose-chi.vercel.app/script.js" data-website-id="c82f21ea-7dea-4338-bd1e-579eeb0686f9" />
+        {/* public/umami.js is a copy of Umami's own script.js (MIT): one less server to reach. Visits go to UMAMI_URL */}
+        <script defer src="/umami.js" data-host-url={UMAMI_URL} data-domains="animecaos.xyz" data-website-id="c82f21ea-7dea-4338-bd1e-579eeb0686f9" />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ReleaseProvider initialRelease={release}>
             <JsonLd data={buildOrganizationJsonLd(locale)} />

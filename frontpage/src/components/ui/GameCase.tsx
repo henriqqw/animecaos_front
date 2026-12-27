@@ -34,7 +34,7 @@ export default function GameCase({ eager = false }: { eager?: boolean }) {
                     <div className="game-band"><span>AnimeCaos</span><span>{release.tag}</span></div>
                     <div className="game-art">
                         <Image className="game-logo" src="/wordmark-md.webp" alt="" width={560} height={293} sizes="320px" loading={eager ? "eager" : "lazy"} />
-                        <Mascot name="wink" size={460} eager={eager} />
+                        <Mascot name="wink" size={460} sizes="(max-width: 767px) 370px, 460px" eager={eager} />
                     </div>
                     <div className="game-foot"><BrandRow names={["windows", "linux", "android"]} /><b>{t("spec_price_val")}</b></div>
                 </div>

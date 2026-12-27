@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import { AniListGlyph, BrandIcon, DiscordGlyph, MyAnimeListGlyph } from "@/components/ui/BrandIcons";
 import GameCase, { Disc } from "@/components/ui/GameCase";
 import { localizePath } from "@/lib/locale-paths";
@@ -33,7 +34,7 @@ const FEATURES: { id: "anime" | "manga" | "integrations" | "distribution"; art: 
 const SPECS = ["price", "ads", "platforms"] as const;
 
 /** One past release, shown as a game on the shelf. */
-type Version = { version: string; date: string; label: string; note: string };
+type Version = { version: string; date: string; iso: string; label: string; note: string };
 
 function Shot({ name }: { name: string }) {
     return <Image src={`/screenshots/mobile/${name}.webp`} alt="" width={1080} height={2400} sizes="(max-width: 767px) 100vw, 520px" />;
@@ -50,6 +51,8 @@ function Logo() {
 }
 
 export default function AboutContent() {
+    // The front cover's background comes from the CSS, where the browser would only find it late.
+    preload("/pixel-break.svg", { as: "image", fetchPriority: "high" });
     const t = useTranslations("about");
     const locale = useLocale();
     const release = useRelease();
@@ -134,7 +137,7 @@ export default function AboutContent() {
                 <div className="container">
                     <h2 id="about-history">{t("history_title")}</h2>
                     <ol>
-                        {versions.map(({ version, date, label, note }) => (
+                        {versions.map(({ version, date, iso, label, note }) => (
                             <li key={version}>
                                 <h3 className="spine">
                                     <span className="spine-logo" aria-hidden="true"><Logo /></span>
@@ -142,7 +145,7 @@ export default function AboutContent() {
                                     <span className="spine-version">{version}</span>
                                 </h3>
                                 <div className="spine-note">
-                                    <time>{date}</time>
+                                    <time dateTime={iso}>{date}</time>
                                     <p>{note}</p>
                                 </div>
                             </li>

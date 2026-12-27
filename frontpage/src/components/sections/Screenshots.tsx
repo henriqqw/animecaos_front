@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, Monitor, Pause, Play, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useDeviceKind, usePrefersReducedMotion, type DeviceKind } from "@/lib/device";
+import { useInView } from "@/lib/use-in-view";
 
 const ShotsLightbox = dynamic(() => import("./ShotsLightbox"), { ssr: false });
 
@@ -44,7 +44,7 @@ function AppWindow({ title, children }: { title: string; children: ReactNode }) 
         <span className="app-window">
             <span className="app-window-bar">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/icon1.webp" alt="" width={16} height={16} />
+                <img src="/icon-32.webp" alt="" width={16} height={16} />
                 <span>{title}</span>
                 <svg aria-hidden="true" viewBox="0 0 88 10" fill="none" stroke="currentColor">
                     <path d="M0 5.5h10M39.5.5h9v9h-9zM78 0l10 10M88 0 78 10" />
@@ -156,15 +156,12 @@ function Gallery({ device }: { device: DeviceKind }) {
     };
 
     return (
-        <motion.div
+        <div
             ref={rootRef}
             className={`shots-gallery shots-gallery--${device}`}
             role="region"
             aria-roledescription="carousel"
             aria-label={t(`gallery_${device}`)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.35 }}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
         >
@@ -182,12 +179,14 @@ function Gallery({ device }: { device: DeviceKind }) {
                             draggable={false}
                         />
                     );
+                    // On the desktop the window shows its title, and the spoken name has to contain what is shown.
+                    const title = device === "desktop" ? `AnimeCaos - ${copy[i].name}` : copy[i].name;
                     return (
                         <button
                             key={shot.src}
                             type="button"
                             className={`shots-slide${landscape ? " is-landscape" : ""}${isActive ? " is-active" : ""}`}
-                            aria-label={t(isActive ? "open" : "go", { name: copy[i].name })}
+                            aria-label={t(isActive ? "open" : "go", { name: title })}
                             onClick={() => {
                                 if (!isActive) return choose(i);
                                 setPlaying(false);
@@ -196,7 +195,7 @@ function Gallery({ device }: { device: DeviceKind }) {
                             }}
                         >
                             {device === "desktop" ? (
-                                <AppWindow title={`AnimeCaos - ${copy[i].name}`}>{image}</AppWindow>
+                                <AppWindow title={title}>{image}</AppWindow>
                             ) : (
                                 <span className="phone"><span className="phone-screen">{image}</span></span>
                             )}
@@ -242,6 +241,6 @@ function Gallery({ device }: { device: DeviceKind }) {
                     onView={goTo}
                 />
             )}
-        </motion.div>
+        </div>
     );
 }

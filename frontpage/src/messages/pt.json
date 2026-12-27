@@ -161,36 +161,42 @@
       {
         "version": "v3.4",
         "date": "26 de dezembro de 2026",
+        "iso": "2026-12-26",
         "label": "Android",
         "note": "O app chega ao celular com o mesmo núcleo em Go."
       },
       {
         "version": "v3.3",
         "date": "15 de dezembro de 2026",
+        "iso": "2026-12-15",
         "label": "Backup e importação",
         "note": "Importa suas listas e leva seus dados para outro computador."
       },
       {
         "version": "v3.1",
         "date": "6 de dezembro de 2026",
+        "iso": "2026-12-06",
         "label": "Mais leve",
         "note": "Uma versão inteira só de desempenho, a partir de relatos de travamento."
       },
       {
         "version": "v3.0",
         "date": "21 de outubro de 2026",
+        "iso": "2026-10-21",
         "label": "Go no lugar do Python",
         "note": "O app é reconstruído em Go. O código Python fica guardado em Legacy/ e sai do app distribuído."
       },
       {
         "version": "v2.0",
         "date": "5 de agosto de 2026",
+        "iso": "2026-08-05",
         "label": "Minha Lista e AniList",
         "note": "Chegam Minha Lista, a sincronização com o AniList e a presença no Discord."
       },
       {
         "version": "v0.1",
         "date": "7 de março de 2026",
+        "iso": "2026-03-07",
         "label": "O piloto",
         "note": "A primeira versão, escrita em Python e só para computador."
       }

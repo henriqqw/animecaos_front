@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { ArrowDown, Check, Copy, Download, Github } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { preload } from "react-dom";
 import { AndroidGlyph, LinuxGlyph, MacGlyph, WindowsGlyph } from "@/components/ui/BrandIcons";
 import DownloadStarted from "@/components/sections/DownloadStarted";
 import Mascot from "@/components/ui/Mascot";
@@ -55,6 +56,8 @@ function PlatformRow({ id, icon, name, specs, text, action }: PlatformRowProps) 
 }
 
 export default function DownloadContent() {
+    // The hero's background comes from the CSS, where the browser would only find it late.
+    preload("/download-room.svg", { as: "image", fetchPriority: "high" });
     const t = useTranslations("download");
     const release = useRelease();
     const windowsUrl = release.windows_url ?? "/api/download/windows";

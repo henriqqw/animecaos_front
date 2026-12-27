@@ -1,6 +1,7 @@
 import { ArrowUpRight, Github, Instagram, Linkedin, Mail, Play } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { DiscordGlyph, XGlyph } from "@/components/ui/BrandIcons";
 import Mascot from "@/components/ui/Mascot";
 import { localizePath } from "@/lib/locale-paths";
@@ -19,6 +20,8 @@ const SOCIALS = [
 ] as const;
 
 export default function ContactContent() {
+    // The hero's background comes from the CSS, where the browser would only find it late.
+    preload("/contact-board.svg", { as: "image", fetchPriority: "high" });
     const t = useTranslations("contact");
     const locale = useLocale();
 

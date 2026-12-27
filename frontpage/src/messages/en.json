@@ -161,36 +161,42 @@
       {
         "version": "v3.4",
         "date": "December 26, 2026",
+        "iso": "2026-12-26",
         "label": "Android",
         "note": "The app reaches phones with the same Go core."
       },
       {
         "version": "v3.3",
         "date": "December 15, 2026",
+        "iso": "2026-12-15",
         "label": "Backup and import",
         "note": "Imports your lists and takes your data to another computer."
       },
       {
         "version": "v3.1",
         "date": "December 6, 2026",
+        "iso": "2026-12-06",
         "label": "Lighter",
         "note": "A whole version just for performance, based on reports of freezes."
       },
       {
         "version": "v3.0",
         "date": "October 21, 2026",
+        "iso": "2026-10-21",
         "label": "Go replaces Python",
         "note": "The app is rebuilt in Go. The Python code stays in Legacy/ and leaves the distributed app."
       },
       {
         "version": "v2.0",
         "date": "August 5, 2026",
+        "iso": "2026-08-05",
         "label": "My List and AniList",
         "note": "My List, AniList sync and Discord presence arrive."
       },
       {
         "version": "v0.1",
         "date": "March 7, 2026",
+        "iso": "2026-03-07",
         "label": "The pilot",
         "note": "The first version, written in Python and for computers only."
       }
