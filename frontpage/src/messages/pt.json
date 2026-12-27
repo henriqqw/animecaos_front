@@ -145,7 +145,7 @@
     "distribution_title": "Distribuição",
     "distribution_desc": "Instalador para Windows x64, AppImage para Linux x86_64 e APK para Android 8 ou superior. O backup de um funciona no outro.",
     "open_title": "Código aberto",
-    "open_desc": "O repositório é público no GitHub, com o app de desktop e o de Android. A versão Android foi iniciada por @Deathfindyou. Issues, contribuições e forks são bem-vindos.",
+    "open_desc": "O repositório é público no GitHub, com o app de desktop e o de Android. Issues, contribuições e forks são bem-vindos.",
     "repo_link_label": "Abrir o repositório",
     "stack_android": "Aplicativo e player do Android",
     "tech_sub": "O mesmo núcleo em Go roda no computador e no Android. O que muda é a tela em volta dele.",
@@ -162,7 +162,7 @@
         "version": "v3.4",
         "date": "26 de dezembro de 2026",
         "label": "Android",
-        "note": "O app chega ao celular com o mesmo núcleo em Go. Quem começou essa versão foi @Deathfindyou."
+        "note": "O app chega ao celular com o mesmo núcleo em Go."
       },
       {
         "version": "v3.3",

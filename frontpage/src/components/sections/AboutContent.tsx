@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { BrandIcon } from "@/components/ui/BrandIcons";
+import { AniListGlyph, BrandIcon, DiscordGlyph, MyAnimeListGlyph } from "@/components/ui/BrandIcons";
 import GameCase, { Disc } from "@/components/ui/GameCase";
 import { localizePath } from "@/lib/locale-paths";
 import { PAGES } from "@/lib/pages";
@@ -26,7 +26,7 @@ const STACK = [
 const FEATURES: { id: "anime" | "manga" | "integrations" | "distribution"; art: ReactNode }[] = [
     { id: "anime", art: <Shot name="anime" /> },
     { id: "manga", art: <Shot name="manga-chapters" /> },
-    { id: "integrations", art: <><BrandIcon name="anilist" size={88} /><BrandIcon name="myanimelist" size={88} /><BrandIcon name="discord" size={88} /></> },
+    { id: "integrations", art: <><AniListGlyph size={84} /><MyAnimeListGlyph size={104} /><DiscordGlyph size={92} /></> },
     { id: "distribution", art: <><BrandIcon name="windows" size={78} /><BrandIcon name="linux" size={92} /><BrandIcon name="android" size={92} /></> },
 ];
 

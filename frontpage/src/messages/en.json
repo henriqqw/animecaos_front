@@ -145,7 +145,7 @@
     "distribution_title": "Distribution",
     "distribution_desc": "An installer for Windows x64, an AppImage for Linux x86_64 and an APK for Android 8 or later. A backup from one works on the other.",
     "open_title": "Open source",
-    "open_desc": "The repository is public on GitHub, with both the desktop and Android apps. The Android version was started by @Deathfindyou. Issues, contributions and forks are welcome.",
+    "open_desc": "The repository is public on GitHub, with both the desktop and Android apps. Issues, contributions and forks are welcome.",
     "repo_link_label": "Open the repository",
     "stack_android": "Android app and player",
     "tech_sub": "The same Go core runs on your computer and on Android. What changes is the screen around it.",
@@ -162,7 +162,7 @@
         "version": "v3.4",
         "date": "December 26, 2026",
         "label": "Android",
-        "note": "The app reaches phones with the same Go core. @Deathfindyou started this version."
+        "note": "The app reaches phones with the same Go core."
       },
       {
         "version": "v3.3",
