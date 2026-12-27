@@ -77,6 +77,7 @@
     "title": "Confere a conta.",
     "sub": "Baixe, assista e não pague nada por isso.",
     "receipt_note": "Windows, Linux e Android",
+    "receipt_cut": "rasgue aqui",
     "total": "Total",
     "total_val": "Grátis"
   },
@@ -337,8 +338,13 @@
     "title": "Acompanhe",
     "sub": "Novidades, releases e bastidores no Twitter e Instagram.",
     "follow": "Seguir no {network}",
-    "prev": "Post anterior",
-    "next": "Próximo post"
+    "posts": "Posts recentes no {network}"
+  },
+  "float": {
+    "aria": "Atalhos",
+    "up": "Voltar ao topo",
+    "down": "Ir para o fim da página",
+    "download": "Baixar AnimeCaos"
   },
   "footer": {
     "made": "Feito com ☕ por",

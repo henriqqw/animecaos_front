@@ -1,0 +1,19 @@
+/* Below the navbar and its menu (100), above everything on the page */
+.floating-actions { position: fixed; z-index: 80; right: 1.125rem; bottom: 1.125rem; display: flex; flex-direction: column; gap: 0.5rem; }
+/* The dark outer line keeps both visible over cream, red and black sections */
+.floating-action { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; color: #f4eddf; background: #0b0d11; border: 2px solid #f4eddf; outline: 2px solid #0b0d11; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
+.floating-action:hover { color: #0b0d11; background: #f4eddf; }
+.floating-action--download { color: #fff; background: #d11414; }
+.floating-action--download:hover { color: #d11414; background: #fff; }
+.floating-action:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px #0b0d11; }
+.floating-action svg { transition: transform 0.25s ease; }
+.floating-action.is-down svg { transform: rotate(180deg); }
+
+/* Where the page reaches the corner, the footer ends above the buttons */
+@media (max-width: 1360px) {
+  .footer { padding-bottom: 8.5rem; }
+}
+
+@media (max-width: 640px) {
+  .floating-actions { right: 0.625rem; bottom: 0.625rem; }
+}

@@ -5,13 +5,16 @@ import Image from "next/image";
 import { BrandRow } from "@/components/ui/BrandIcons";
 import Mascot from "@/components/ui/Mascot";
 import { useRelease } from "@/lib/release/context";
+import { useEntrance } from "@/lib/use-entrance";
 import "./game-case.css";
 
 export function Disc({ tag }: { tag: string }) {
     return (
         <div className="disc" aria-hidden="true">
-            <Image src="/wordmark-md.webp" alt="" width={560} height={293} sizes="220px" />
-            <span>{tag}</span>
+            <div className="disc-print">
+                <Image src="/wordmark-md.webp" alt="" width={560} height={293} sizes="220px" />
+                <span>{tag}</span>
+            </div>
             <i />
         </div>
     );
@@ -21,9 +24,10 @@ export function Disc({ tag }: { tag: string }) {
 export default function GameCase({ eager = false }: { eager?: boolean }) {
     const t = useTranslations("about");
     const release = useRelease();
+    const { ref, waiting } = useEntrance<HTMLDivElement>();
 
     return (
-        <div className="game" aria-hidden="true">
+        <div className={waiting ? "game is-waiting" : "game"} ref={ref} aria-hidden="true">
             <Disc tag={release.tag} />
             <div className="game-case">
                 <div className="game-cover">

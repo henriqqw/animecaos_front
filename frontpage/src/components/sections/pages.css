@@ -80,8 +80,8 @@
 .section.ask.steps-intro { padding-top: 7.5rem; }
 .steps-intro .heading-poster { position: relative; text-shadow: 5px 5px 0 #0b0d11; }
 .steps-sub { position: relative; margin-top: 0.8rem; font-size: 1.1rem; line-height: 1.6; color: #f4eddf; }
-.steps-intro .ask-options a { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
-.steps-intro .ask-options a:hover { background: #d11414; color: #fff; }
+.steps-intro .menu-label { display: flex; align-items: center; gap: 1rem; }
+.steps-intro .menu-label b { font-weight: 400; }
 .steps-intro .ask-answer { padding-bottom: 2rem; }
 .ask-tag { position: absolute; top: -26px; left: 1.5rem; padding: 0.55rem 1rem; color: #fff; background: #d11414; font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; line-height: 1.2; }
 

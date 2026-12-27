@@ -77,6 +77,7 @@
     "title": "Check the bill.",
     "sub": "Download it, watch, and don't pay a thing.",
     "receipt_note": "Windows, Linux and Android",
+    "receipt_cut": "tear here",
     "total": "Total",
     "total_val": "Free"
   },
@@ -337,8 +338,13 @@
     "title": "Follow along",
     "sub": "Updates, releases and behind the scenes on Twitter and Instagram.",
     "follow": "Follow on {network}",
-    "prev": "Previous post",
-    "next": "Next post"
+    "posts": "Recent posts on {network}"
+  },
+  "float": {
+    "aria": "Shortcuts",
+    "up": "Back to top",
+    "down": "Go to the end of the page",
+    "download": "Download AnimeCaos"
   },
   "footer": {
     "made": "Made with ☕ by",

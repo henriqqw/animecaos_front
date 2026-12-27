@@ -99,7 +99,6 @@ function Gallery({ device }: { device: DeviceKind }) {
 
     const rootRef = useRef<HTMLDivElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
-    const chipsRef = useRef<HTMLDivElement>(null);
     const inView = useInView(rootRef, { amount: 0.4 });
     const reducedMotion = usePrefersReducedMotion();
 
@@ -144,13 +143,6 @@ function Gallery({ device }: { device: DeviceKind }) {
         };
     }, []);
 
-    // Keeps the current chip visible on phones without scrolling the page itself.
-    useEffect(() => {
-        const chips = chipsRef.current;
-        const chip = chips?.children[active] as HTMLElement | undefined;
-        if (chips && chip) chips.scrollTo({ left: chip.offsetLeft - (chips.clientWidth - chip.offsetWidth) / 2, behavior: reducedMotion ? "auto" : "smooth" });
-    }, [active, reducedMotion]);
-
     useEffect(() => {
         if (!autoplay || !inView || hovered || lightboxOpen) return;
         const timer = window.setTimeout(() => goTo(active + 1), AUTOPLAY_MS);
@@ -186,7 +178,7 @@ function Gallery({ device }: { device: DeviceKind }) {
                             alt=""
                             width={shot.width}
                             height={shot.height}
-                            sizes={device === "desktop" ? "(max-width: 768px) 88vw, 860px" : landscape ? "(max-width: 640px) 88vw, 600px" : "280px"}
+                            sizes={device === "desktop" ? "(max-width: 768px) 92vw, min(88vw, 1360px)" : landscape ? "min(88vw, 880px)" : "(max-width: 640px) 78vw, 340px"}
                             draggable={false}
                         />
                     );
@@ -222,32 +214,22 @@ function Gallery({ device }: { device: DeviceKind }) {
                         <p>
                             <strong>{copy[active].name}</strong>
                             <span>{active + 1}/{shots.length}</span>
+                            {!reducedMotion && (
+                                <button
+                                    type="button"
+                                    className="shots-play"
+                                    aria-label={t(playing ? "pause" : "play")}
+                                    onClick={() => setPlaying((p) => !p)}
+                                >
+                                    {playing ? <Pause size={14} /> : <Play size={14} />}
+                                </button>
+                            )}
                         </p>
                         <p>{copy[active].desc}</p>
                     </div>
                     <button type="button" className="shots-nav" aria-label={t("next")} onClick={() => choose(active + 1)}>
                         <ChevronRight size={20} />
                     </button>
-                </div>
-
-                <div className="shots-index">
-                    <div className="shots-chips" ref={chipsRef}>
-                        {copy.map(({ name }, i) => (
-                            <button key={name} type="button" aria-current={i === active} onClick={() => choose(i)}>
-                                {name}
-                            </button>
-                        ))}
-                    </div>
-                    {!reducedMotion && (
-                        <button
-                            type="button"
-                            className="shots-play"
-                            aria-label={t(playing ? "pause" : "play")}
-                            onClick={() => setPlaying((p) => !p)}
-                        >
-                            {playing ? <Pause size={15} /> : <Play size={15} />}
-                        </button>
-                    )}
                 </div>
             </div>
 

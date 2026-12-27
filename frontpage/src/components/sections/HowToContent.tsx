@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { BrandIcon } from "@/components/ui/BrandIcons";
+import DialogText from "@/components/ui/DialogText";
+import GameMenu from "@/components/ui/GameMenu";
 import Mascot from "@/components/ui/Mascot";
 import { localizePath } from "@/lib/locale-paths";
 import { PAGES } from "@/lib/pages";
@@ -53,15 +55,18 @@ export default function HowToContent() {
                         <div className="ask-stage">
                             <Mascot name="wondering" size={390} eager className="is-active" />
                         </div>
-                        <nav className="ask-options" aria-label={t("steps_label")}>
-                            {steps.map((step, i) => (
-                                <a key={step.title} href={`#step-${i + 1}`}><span>{i + 1}</span>{step.title}</a>
-                            ))}
-                        </nav>
+                        <GameMenu
+                            label={t("steps_label")}
+                            items={steps.map((step, i) => ({
+                                key: step.title,
+                                href: `#step-${i + 1}`,
+                                label: <><b>{i + 1}</b>{step.title}</>,
+                            }))}
+                        />
                         <div className="ask-box">
                             <div className="ask-answer">
                                 <strong className="ask-tag">AnimeCaos</strong>
-                                <p>{t("greeting")}</p>
+                                <DialogText text={t("greeting")} />
                             </div>
                         </div>
                     </div>

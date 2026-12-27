@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 
 /** Intrinsic sizes of the files in public/mascot (trimmed to the artwork). */
@@ -27,12 +28,60 @@ interface MascotProps {
     className?: string;
 }
 
+/** The "?" over the wondering mascot, drawn in her image's coordinates.
+ *  The groups turn the axes so it hops along its own tilt, from the point where the dot rests on her hair. */
+function HoppingQuestion() {
+    return (
+        <svg className="mascot-extra" viewBox="0 0 634 640" aria-hidden="true">
+            <g transform="translate(190 143) rotate(-25)">
+                <g className="question-hop">
+                    <g className="question-squash">
+                        <g transform="rotate(25) translate(-184 -129)">
+                            <image href="/mascot/question-dot.webp" x="167" y="83" width="54" height="48" />
+                        </g>
+                        <g transform="translate(0 -44)">
+                            <g className="question-head">
+                                <g transform="translate(0 44) rotate(25) translate(-184 -129)">
+                                    <image href="/mascot/question-hook.webp" x="96" y="0" width="120" height="100" />
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </svg>
+    );
+}
+
+/** The loading dots beside the waiting mascot: a bright head and its trail, going round. */
+function LoadingDots() {
+    return (
+        <svg className="mascot-extra" viewBox="0 0 633 640" aria-hidden="true">
+            <g transform="translate(544 169)">
+                <g className="loading-ring">
+                    {["#363636", "#6d6b69", "#dadad8"].map((shade, i) => (
+                        <circle key={shade} r="15.5" cy="-37" transform={`rotate(${i * 68})`} fill={shade} stroke="#000" strokeWidth="6" />
+                    ))}
+                </g>
+            </g>
+        </svg>
+    );
+}
+
+/** Mascots with a moving part: it is cut out of `<name>-body.webp` and drawn on top. */
+const MOVING: Partial<Record<MascotName, () => ReactNode>> = {
+    wondering: HoppingQuestion,
+    waiting: LoadingDots,
+};
+
 /** Decorative: the text around it always says what matters, so it stays out of the accessibility tree. */
 export default function Mascot({ name, size, sizes, eager = false, className = "" }: MascotProps) {
     const [width, height] = MASCOTS[name];
-    return (
+    const Moving = MOVING[name];
+    const classes = `mascot ${className}`.trim();
+    const image = (
         <Image
-            src={`/mascot/${name}.webp`}
+            src={`/mascot/${Moving ? `${name}-body` : name}.webp`}
             alt=""
             width={width}
             height={height}
@@ -40,7 +89,14 @@ export default function Mascot({ name, size, sizes, eager = false, className = "
             loading={eager ? "eager" : "lazy"}
             fetchPriority={eager ? "high" : undefined}
             draggable={false}
-            className={`mascot ${className}`.trim()}
+            className={Moving ? undefined : classes}
         />
+    );
+    if (!Moving) return image;
+    return (
+        <span className={`${classes} mascot-moving`} style={{ aspectRatio: `${width} / ${height}` }}>
+            {image}
+            <Moving />
+        </span>
     );
 }

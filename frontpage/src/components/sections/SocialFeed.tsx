@@ -1,70 +1,25 @@
 "use client";
 
 import Script from "next/script";
-import { Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Instagram, Twitter } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-// Newest first.
-const TWITTER_POSTS: string[] = [
-    "https://x.com/getanimecaos/status/2113003500531863716",
-    "https://x.com/getanimecaos/status/2112763834502926785",
-    "https://x.com/getanimecaos/status/2046959792153932043",
-    "https://x.com/getanimecaos/status/2045256971670970830",
-    "https://x.com/getanimecaos/status/2033694315550040305",
-    "https://x.com/getanimecaos/status/2033693067526525116",
-];
-
-// Newest first. Use the canonical /p/ or /reel/ permalink: embed.js appends "embed/" to it,
-// and the username-prefixed form (/getanimecaos/p/...) renders an empty 2px iframe.
-const INSTAGRAM_POSTS: string[] = [
-    "https://www.instagram.com/reel/De-G7XBzQrc/",
-    "https://www.instagram.com/p/Dew83U7G6Ks/",
-    "https://www.instagram.com/p/DeuSNWRG_zG/",
-    "https://www.instagram.com/p/Der7cJcGQhj/",
-];
-
-const TWITTER_TWEET_IDS: string[] = TWITTER_POSTS
-    .map((url) => url.match(/status\/(\d+)/)?.[1] ?? "")
-    .filter(Boolean);
-
-const TWITTER_HANDLE = "getanimecaos";
 const INSTAGRAM_HANDLE = "getanimecaos";
 
-type TwitterCreateTweet = (
-    tweetId: string,
-    target: HTMLElement,
-    options: {
-        align: "center";
-        theme: "dark";
-        dnt: boolean;
-        conversation: "none";
-        width: number;
-        cards: "hidden";
-    }
-) => Promise<HTMLElement | null>;
-
-type SocialWindow = Window & {
-    twttr?: {
-        widgets?: {
-            createTweet?: TwitterCreateTweet;
-        };
-    };
-    instgrm?: {
-        Embeds?: {
-            process: () => void;
-        };
+type Twttr = {
+    ready: (callback: (twttr: Twttr) => void) => void;
+    widgets: {
+        createTweet: (id: string, target: HTMLElement, options: Record<string, string | boolean>) => Promise<HTMLElement | undefined>;
     };
 };
 
-/** One manga panel: network name and arrows on top, the current post, and the follow button. */
-function NetworkPanel({ name, icon, href, index, total, onGo, children }: {
+/** One manga panel: the network's name, its latest posts and the follow button. */
+function NetworkPanel({ name, icon, handle, href, children }: {
     name: string;
     icon: ReactNode;
+    handle: string;
     href: string;
-    index: number;
-    total: number;
-    onGo: (index: number) => void;
     children: ReactNode;
 }) {
     const t = useTranslations("social");
@@ -73,13 +28,7 @@ function NetworkPanel({ name, icon, href, index, total, onGo, children }: {
             <div className="manga-network-bar">
                 {icon}
                 <h3>{name}</h3>
-                <span aria-live="polite">{index + 1}/{total}</span>
-                <button type="button" onClick={() => onGo(index - 1)} aria-label={`${t("prev")} (${name})`}>
-                    <ChevronLeft size={20} />
-                </button>
-                <button type="button" onClick={() => onGo(index + 1)} aria-label={`${t("next")} (${name})`}>
-                    <ChevronRight size={20} />
-                </button>
+                <span>@{handle}</span>
             </div>
             <div className="manga-network-view">{children}</div>
             <a className="manga-network-follow" href={href} target="_blank" rel="noopener noreferrer">
@@ -89,99 +38,44 @@ function NetworkPanel({ name, icon, href, index, total, onGo, children }: {
     );
 }
 
-export default function SocialFeed() {
+/** Posts from X, one under the other, each drawn by X's own widget. */
+function XPosts({ ids, load }: { ids: string[]; load: boolean }) {
     const t = useTranslations("social");
-    const twitterSlidesRef = useRef<(HTMLDivElement | null)[]>([]);
+    const locale = useLocale();
+    const feedRef = useRef<HTMLDivElement>(null);
+    const [scriptReady, setScriptReady] = useState(false);
 
+    useEffect(() => {
+        const twttr = (window as Window & { twttr?: Twttr }).twttr;
+        const feed = feedRef.current;
+        if (!scriptReady || !twttr || !feed) return;
+        twttr.ready(({ widgets }) => {
+            for (const slot of feed.querySelectorAll<HTMLElement>("[data-post]:not([data-state])")) {
+                slot.dataset.state = "loading";
+                widgets
+                    .createTweet(slot.dataset.post!, slot, { theme: "dark", dnt: true, conversation: "none", align: "center", lang: locale })
+                    // A deleted post resolves to nothing and leaves no gap.
+                    .then((post) => { slot.dataset.state = post ? "ready" : "missing"; })
+                    .catch(() => { slot.dataset.state = "missing"; });
+            }
+        });
+    }, [ids, locale, scriptReady]);
+
+    return (
+        <>
+            <div className="x-feed" ref={feedRef} role="region" aria-label={t("posts", { network: "Twitter" })} tabIndex={0}>
+                {ids.map((id) => <div key={id} data-post={id} />)}
+            </div>
+            {load && <Script src="https://platform.twitter.com/widgets.js" strategy="afterInteractive" onReady={() => setScriptReady(true)} />}
+        </>
+    );
+}
+
+export default function SocialFeed({ xHandle, xPosts }: { xHandle: string; xPosts: string[] }) {
+    const t = useTranslations("social");
     const sectionRef = useRef<HTMLElement>(null);
-    // The networks' scripts only load once the visitor gets close to the section.
+    // The networks' own code only loads once the visitor gets close to the section.
     const [near, setNear] = useState(false);
-    const [twIdx, setTwIdx] = useState(0);
-    const [igIdx, setIgIdx] = useState(0);
-
-    const twitterTotal = TWITTER_TWEET_IDS.length;
-    const instagramTotal = INSTAGRAM_POSTS.length;
-
-    const fitTweetIntoSquare = useCallback((slot: HTMLDivElement, tweetElement: HTMLElement) => {
-        const attemptFit = (retry: number) => {
-            const slotRect = slot.getBoundingClientRect();
-            const tweetWidth = tweetElement.offsetWidth;
-            const tweetHeight = tweetElement.offsetHeight;
-
-            if (!slotRect.width || !slotRect.height || !tweetWidth || !tweetHeight) {
-                if (retry < 8) {
-                    window.setTimeout(() => attemptFit(retry + 1), 120);
-                }
-                return;
-            }
-
-            const scale = Math.min(
-                1,
-                slotRect.width / tweetWidth,
-                slotRect.height / tweetHeight,
-            );
-
-            tweetElement.style.transformOrigin = "center center";
-            tweetElement.style.transform = `scale(${scale})`;
-        };
-
-        attemptFit(0);
-    }, []);
-
-    const renderTwitterTweet = useCallback(async (index: number) => {
-        const attemptRender = async (retry: number): Promise<void> => {
-            const twttr = (window as SocialWindow).twttr;
-            const tweetId = TWITTER_TWEET_IDS[index];
-            const slot = twitterSlidesRef.current[index];
-            const createTweet = twttr?.widgets?.createTweet;
-
-            if (!tweetId || !slot || !createTweet || slot.dataset.rendered === "1") return;
-
-            try {
-                slot.innerHTML = "";
-                const tweetElement = await createTweet(tweetId, slot, {
-                    align: "center",
-                    theme: "dark",
-                    dnt: true,
-                    conversation: "none",
-                    width: Math.max(250, slot.clientWidth),
-                    cards: "hidden",
-                });
-                if (tweetElement) {
-                    tweetElement.style.width = "100%";
-                    tweetElement.style.maxWidth = "100%";
-                    fitTweetIntoSquare(slot, tweetElement);
-                    window.setTimeout(() => fitTweetIntoSquare(slot, tweetElement), 200);
-                    window.setTimeout(() => fitTweetIntoSquare(slot, tweetElement), 700);
-                }
-                slot.dataset.rendered = "1";
-            } catch {
-                if (retry < 3) {
-                    window.setTimeout(() => {
-                        void attemptRender(retry + 1);
-                    }, 900);
-                }
-            }
-        };
-
-        await attemptRender(0);
-    }, [fitTweetIntoSquare]);
-
-    const processInstagramEmbeds = useCallback(() => {
-        const attemptProcess = (retry: number) => {
-            const instgrm = (window as SocialWindow).instgrm;
-            if (!instgrm?.Embeds?.process) {
-                if (retry < 6) {
-                    window.setTimeout(() => attemptProcess(retry + 1), 450);
-                }
-                return;
-            }
-
-            instgrm.Embeds.process();
-        };
-
-        attemptProcess(0);
-    }, []);
 
     useEffect(() => {
         const section = sectionRef.current;
@@ -192,59 +86,8 @@ export default function SocialFeed() {
             watcher.disconnect();
         }, { rootMargin: "800px 0px" });
         watcher.observe(section);
-
-        // Instagram inserts its frames without a title, which screen readers need.
-        const titles = new MutationObserver(() => {
-            section.querySelectorAll<HTMLIFrameElement>("iframe:not([title])").forEach((frame) => { frame.title = "Instagram"; });
-        });
-        titles.observe(section, { childList: true, subtree: true });
-
-        return () => {
-            watcher.disconnect();
-            titles.disconnect();
-        };
+        return () => watcher.disconnect();
     }, []);
-
-    useEffect(() => {
-        if (!near) return;
-        let tries = 0;
-        const maxTries = 8;
-
-        const timer = window.setInterval(() => {
-            tries += 1;
-            void renderTwitterTweet(twIdx);
-
-            const rendered = !!twitterSlidesRef.current[twIdx]?.dataset.rendered;
-            if (rendered || tries >= maxTries) {
-                window.clearInterval(timer);
-            }
-        }, 1000);
-
-        void renderTwitterTweet(twIdx);
-
-        return () => window.clearInterval(timer);
-    }, [near, renderTwitterTweet, twIdx]);
-
-    useEffect(() => {
-        if (near) processInstagramEmbeds();
-    }, [igIdx, near, processInstagramEmbeds]);
-
-    useEffect(() => {
-        const onResize = () => {
-            twitterSlidesRef.current.forEach((slot) => {
-                if (!slot) return;
-                const tweet = slot.querySelector(".twitter-tweet") as HTMLElement | null;
-                if (!tweet) return;
-                fitTweetIntoSquare(slot, tweet);
-            });
-        };
-
-        window.addEventListener("resize", onResize);
-        return () => window.removeEventListener("resize", onResize);
-    }, [fitTweetIntoSquare]);
-
-    const goTwitter = (i: number) => setTwIdx((i + twitterTotal) % twitterTotal);
-    const goInstagram = (i: number) => setIgIdx((i + instagramTotal) % instagramTotal);
 
     return (
         <section className="manga-section" ref={sectionRef}>
@@ -254,52 +97,21 @@ export default function SocialFeed() {
                     <p>{t("sub")}</p>
                 </div>
 
-                <NetworkPanel
-                    name="Twitter"
-                    icon={<Twitter size={22} aria-hidden="true" />}
-                    href={`https://x.com/${TWITTER_HANDLE}`}
-                    index={twIdx}
-                    total={twitterTotal}
-                    onGo={goTwitter}
-                >
-                    {TWITTER_TWEET_IDS.map((tweetId, i) => (
-                        <div key={tweetId} className={`manga-slide${i === twIdx ? " is-active" : ""}`}>
-                            <div className="manga-tweet" ref={(el) => { twitterSlidesRef.current[i] = el; }} />
-                        </div>
-                    ))}
+                <NetworkPanel name="Twitter" icon={<Twitter size={22} aria-hidden="true" />} handle={xHandle} href={`https://x.com/${xHandle}`}>
+                    <XPosts ids={xPosts} load={near} />
                 </NetworkPanel>
 
-                <NetworkPanel
-                    name="Instagram"
-                    icon={<Instagram size={22} aria-hidden="true" />}
-                    href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
-                    index={igIdx}
-                    total={instagramTotal}
-                    onGo={goInstagram}
-                >
-                    {INSTAGRAM_POSTS.map((url, i) => (
-                        <div key={url} className={`manga-slide${i === igIdx ? " is-active" : ""}`}>
-                            <blockquote
-                                className="instagram-media"
-                                data-instgrm-permalink={url}
-                                data-instgrm-version="14"
-                                style={{ margin: 0, width: "100%" }}
-                            />
-                        </div>
-                    ))}
+                <NetworkPanel name="Instagram" icon={<Instagram size={22} aria-hidden="true" />} handle={INSTAGRAM_HANDLE} href={`https://www.instagram.com/${INSTAGRAM_HANDLE}/`}>
+                    {/* The profile, not single posts: Instagram itself always puts the newest ones first. */}
+                    {near && (
+                        <iframe
+                            src={`https://www.instagram.com/${INSTAGRAM_HANDLE}/embed/`}
+                            title={t("posts", { network: "Instagram" })}
+                            scrolling="no"
+                        />
+                    )}
                 </NetworkPanel>
             </div>
-
-            {near && (
-                <>
-                    <Script
-                        src="https://platform.twitter.com/widgets.js"
-                        strategy="afterInteractive"
-                        onLoad={() => void renderTwitterTweet(twIdx)}
-                    />
-                    <Script src="https://www.instagram.com/embed.js" strategy="afterInteractive" onLoad={processInstagramEmbeds} />
-                </>
-            )}
         </section>
     );
 }

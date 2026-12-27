@@ -8,6 +8,11 @@ import HomeStart from "@/components/sections/HomeStart";
 import Screenshots from "@/components/sections/Screenshots";
 import SocialFeed from "@/components/sections/SocialFeed";
 import Stats from "@/components/sections/Stats";
+import { getLatestXPosts, X_HANDLE } from "@/lib/social/x";
+
+async function LatestPosts() {
+    return <SocialFeed xHandle={X_HANDLE} xPosts={await getLatestXPosts()} />;
+}
 
 /**
  * The home page answers a new visitor's questions in order: what is it, what does it do, what does it look like,
@@ -37,7 +42,7 @@ export default function HomeContent({ locale }: { locale: string }) {
             <HomeStart />
             <Stats />
             <HomeInside />
-            <SocialFeed />
+            <LatestPosts />
             <AskMascot />
         </>
     );

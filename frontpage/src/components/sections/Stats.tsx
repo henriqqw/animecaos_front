@@ -9,6 +9,7 @@ import { usePrefersReducedMotion } from "@/lib/device";
 import { localizePath } from "@/lib/locale-paths";
 import { PAGES } from "@/lib/pages";
 import { useTotalDownloads } from "@/lib/release/context";
+import BillStub from "./BillStub";
 
 type CountParts = {
     prefix: string;
@@ -87,27 +88,32 @@ export default function Stats() {
                     </div>
                 </div>
                 <div className="bill-paper">
-                    <p className="bill-shop">AnimeCaos</p>
-                    <p className="bill-note">{t("receipt_note")}</p>
-                    <dl>
-                        {items.map(({ label, value }) => {
-                            const parsed = parseCountValue(value);
-                            return (
-                                <div key={label}>
-                                    <dt>{label}</dt>
-                                    <dd>{parsed ? <CountUp {...parsed} /> : value}</dd>
-                                </div>
-                            );
-                        })}
-                        <div>
-                            <dt>{t("downloads")}</dt>
-                            <dd><CountUp end={downloads} suffix="+" /></dd>
-                        </div>
-                        <div className="bill-total">
-                            <dt>{t("total")}</dt>
-                            <dd>{t("total_val")}</dd>
-                        </div>
-                    </dl>
+                    <BillStub>
+                        <p className="bill-shop">AnimeCaos</p>
+                        <p className="bill-note">{t("receipt_note")}</p>
+                        <p className="bill-cut" aria-hidden="true">{t("receipt_cut")}</p>
+                    </BillStub>
+                    <div className="bill-body">
+                        <dl>
+                            {items.map(({ label, value }) => {
+                                const parsed = parseCountValue(value);
+                                return (
+                                    <div key={label}>
+                                        <dt>{label}</dt>
+                                        <dd>{parsed ? <CountUp {...parsed} /> : value}</dd>
+                                    </div>
+                                );
+                            })}
+                            <div>
+                                <dt>{t("downloads")}</dt>
+                                <dd><CountUp end={downloads} suffix="+" /></dd>
+                            </div>
+                            <div className="bill-total">
+                                <dt>{t("total")}</dt>
+                                <dd>{t("total_val")}</dd>
+                            </div>
+                        </dl>
+                    </div>
                 </div>
             </div>
         </section>

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import FloatingActions from "@/components/layout/FloatingActions";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/layout/JsonLd";
 import Navbar from "@/components/layout/Navbar";
@@ -39,6 +40,7 @@ export default async function PageWrapper({ children, locale, page }: PageWrappe
                 {page && <NextStep from={page} />}
             </main>
             <Footer locale={locale} />
+            <FloatingActions downloadHref={page === "download" ? "#download-all" : localizePath(locale, PAGES.download)} />
         </div>
     );
 }
